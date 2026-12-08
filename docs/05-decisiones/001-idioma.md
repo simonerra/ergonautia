@@ -11,7 +11,7 @@ El dominio lo pensamos y conversamos en español, pero el código se escribe en 
 
 | Capa | Idioma | Cómo |
 |---|---|---|
-| Conversación, documentación, historias e issues | Español | Con las palabras del glosario de [`dominio.md`](../dominio.md) |
+| Conversación, documentación, historias e issues | Español | Con las palabras del [glosario del dominio](../02-dominio/01-glosario.md) |
 | Código (clases, métodos, variables, eventos, tablas) | Inglés | Cada término del glosario tiene **una sola traducción fija**, en la columna «En código». No se inventan sinónimos |
 | Commits | Inglés | Conventional Commits |
 | Interfaz | Varios idiomas (i18n) | Los textos salen de archivos de traducción por clave (por ejemplo, `application.stage.submitted`), separados de los nombres del código. Español primero |
