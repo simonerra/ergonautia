@@ -8,8 +8,8 @@ Hoy Ergonautia solo muestra una lista vacía: no hay forma de que nazca una post
 
 ## What Changes
 
-- **Navegación (nuevo módulo):** la persona registra un aviso de interés con empresa, cargo, enlace y texto. El aviso se guarda completo, para no perderlo si el portal lo borra.
-- **Navegación → Postulaciones:** al marcar un aviso de interés se publica el domain event `JobPostingShortlisted`. Es la policy del big picture: «un aviso se marca de interés → se crea su postulación».
+- **Avisos (nuevo módulo):** la persona registra un aviso de interés con empresa, cargo, enlace y texto. El aviso se guarda completo, para no perderlo si el portal lo borra.
+- **Avisos → Postulaciones:** al marcar un aviso de interés se publica el domain event `JobPostingShortlisted`. Es la policy del big picture: «un aviso se marca de interés → se crea su postulación».
 - **Postulaciones:** escucha `JobPostingShortlisted` y crea la postulación en *Interesado*, con su **Origen** apuntando al aviso. Un mismo aviso nunca genera dos postulaciones (R9).
 - **API:** `POST /api/job-postings`.
 - **Interfaz:** una pantalla para registrar el aviso, y la lista de postulaciones muestra los estados en español.
@@ -18,7 +18,7 @@ Hoy Ergonautia solo muestra una lista vacía: no hay forma de que nazca una post
 
 ### New Capabilities
 
-- `navigation/job-postings`: registrar avisos de interés y conservar su información.
+- `job-postings/job-postings`: registrar avisos de interés y conservar su información.
 - `applications/application-creation`: el nacimiento de una postulación desde un aviso de interés y su aparición en la lista.
 
 ### Modified Capabilities
@@ -29,7 +29,7 @@ Ninguna.
 
 | Bounded context | Aggregate | Qué cambia |
 |---|---|---|
-| Navegación (`navigation`) | Aviso (`JobPosting`) | Nuevo: se crea el módulo y el aggregate |
+| Avisos (`job-postings`) | Aviso (`JobPosting`) | Nuevo: se crea el módulo y el aggregate |
 | Postulaciones (`applications`) | Postulación (`Application`) | Nace con un **Origen** (`Origin`) |
 
 ## Fuera de alcance
@@ -41,7 +41,7 @@ Ninguna.
 
 ## Impact
 
-- **Backend:** nuevo módulo `ergonautia.navigation`; cambios en `ergonautia.applications`; dos migraciones de Flyway.
+- **Backend:** nuevo módulo `ergonautia.jobpostings`; cambios en `ergonautia.applications`; dos migraciones de Flyway.
 - **API:** nuevo endpoint `POST /api/job-postings`; se actualizan `api/openapi.yaml` y la colección de Postman.
-- **Frontend:** nueva carpeta `src/app/navigation/` con el formulario; nombres de estado en español en la lista.
+- **Frontend:** nueva carpeta `src/app/job-postings/` con el formulario; nombres de estado en español en la lista.
 - **Tests:** unitarios de los dos aggregates y casos de uso, integración con PostgreSQL y un e2e del flujo completo.

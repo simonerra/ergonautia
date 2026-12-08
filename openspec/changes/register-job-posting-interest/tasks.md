@@ -2,23 +2,23 @@
 
 Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código mínimo para que pase), **refactor**. Rotamos driver y navigator en cada ciclo (ping-pong).
 
-## 1. Navegación: domain
+## 1. Avisos: domain
 
-- [ ] 1.1 Red/green: `JobPosting.shortlist(company, role, url, description)` crea un aviso con los cuatro datos y un id nuevo; verifica `JobPostingTest` (escenario «Aviso con todos sus datos»)
+- [x] 1.1 Red/green: `JobPosting.shortlist(company, role, url, description)` crea un aviso con los cuatro datos y un id nuevo; verifica `JobPostingTest` (escenario «Aviso con todos sus datos»)
 - [ ] 1.2 Red/green: enlace y texto son opcionales, y empresa y cargo se guardan sin espacios sobrantes; verifica `JobPostingTest`
 - [ ] 1.3 Red/green: empresa o cargo vacíos lanzan `IllegalArgumentException` con el mensaje en español; verifica `JobPostingTest`
 - [ ] 1.4 Red/green: un enlace que no empieza con `http://` o `https://` se rechaza; verifica `JobPostingTest`
 
-## 2. Navegación: caso de uso
+## 2. Avisos: caso de uso
 
-- [ ] 2.1 Crear los outbound ports `JobPostingRepository` y `DomainEventPublisher`, y el record `JobPostingShortlisted` en `ergonautia.navigation`; verifica que compila y que `ArchitectureTest` pasa
+- [ ] 2.1 Crear los outbound ports `JobPostingRepository` y `DomainEventPublisher`, y el record `JobPostingShortlisted` en `ergonautia.jobpostings`; verifica que compila y que `ArchitectureTest` pasa
 - [ ] 2.2 Red/green: `ShortlistJobPosting` guarda el aviso, publica `JobPostingShortlisted` con id, empresa y cargo, y devuelve el id; verifica `ShortlistJobPostingTest` con fakes en memoria
 - [ ] 2.3 Red/green: si el aviso es inválido, no guarda ni publica nada; verifica `ShortlistJobPostingTest`
 
-## 3. Navegación: infrastructure
+## 3. Avisos: infrastructure
 
 - [ ] 3.1 Migración `V2__create_job_posting.sql`, `JobPostingJpaEntity`, repository de Spring Data y `JobPostingPersistenceAdapter`; verifica que la app arranca con `ddl-auto: validate`
-- [ ] 3.2 `SpringDomainEventPublisher` y `NavigationConfiguration` (registra `ShortlistJobPosting` como bean); verifica que `ArchitectureTest` pasa
+- [ ] 3.2 `SpringDomainEventPublisher` y `JobPostingsConfiguration` (registra `ShortlistJobPosting` como bean); verifica que `ArchitectureTest` pasa
 - [ ] 3.3 Red/green: `POST /api/job-postings` responde `201` con `Location` y el id; verifica `JobPostingsApiIT`
 - [ ] 3.4 Red/green: datos inválidos responden `400` con `ProblemDetail` y el mensaje en español; verifica `JobPostingsApiIT`
 
@@ -48,7 +48,7 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 ## 8. End-to-end y cierre
 
 - [ ] 8.1 Red/green: e2e «registrar un aviso y verlo en la lista»: llenar el formulario y ver «Backend Developer · Acme» con «Interesado»; verifica `npm test` en `e2e/`
-- [ ] 8.2 Actualiza el árbol de módulos en `docs/04-arquitectura/README.md` (ya existe `navigation`); verifica que `./mvnw verify` y todos los tests del frontend y e2e pasan
+- [ ] 8.2 Actualiza el árbol de módulos en `docs/04-arquitectura/README.md` (ya existe `jobpostings`); verifica que `./mvnw verify` y todos los tests del frontend y e2e pasan
 
 ## Workflow follow-up
 

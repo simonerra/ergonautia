@@ -4,8 +4,8 @@ Un **bounded context** es una parte del dominio donde cada palabra tiene un solo
 
 | Bounded context | En código | Subdomain | Conceptos | Fases |
 |---|---|---|---|---|
-| **Postulaciones** | `applications` | **Core** | Postulante, Postulación, Etapa, Entrevista, Prueba técnica, Seguimiento, Feedback, Adjunto, Carta oferta, Contrapropuesta | 3, 4 y 5 |
-| **Navegación** | `navigation` | Supporting | Aviso, Portal, Compatibilidad, Invitación | 2 |
+| **Postulaciones** | `applications` | **Core** | Postulante, Postulación, Invitación, Etapa, Entrevista, Prueba técnica, Seguimiento, Feedback, Adjunto, Carta oferta, Contrapropuesta | 3, 4 y 5 |
+| **Avisos** | `job-postings` | Supporting | Aviso, Portal, Compatibilidad | 2 |
 | **Búsqueda** | `job-search` | Supporting | Buscador, Búsqueda, Preferencias | 1 y 6 |
 | **Documentos** | `documents` | Supporting | CV base, CV adaptado, Carta de presentación, Respuesta tipo | 1 y 3 |
 | **Recordatorios** | `reminders` | Generic | Recordatorio, notificación | Todas |

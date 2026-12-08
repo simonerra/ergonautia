@@ -10,13 +10,13 @@ skinparam rectangle {
 left to right direction
 
 rectangle "**Postulaciones**\n<<core>>\n//applications//" as APP #b2f2bb
-rectangle "**Navegación**\n<<supporting>>\n//navigation//" as NAV #ffec99
+rectangle "**Avisos**\n<<supporting>>\n//job-postings//" as NAV #ffec99
 rectangle "**Búsqueda**\n<<supporting>>\n//job-search//" as JS #99e9f2
 rectangle "**Documentos**\n<<supporting>>\n//documents//" as DOC #eebefa
 rectangle "**Recordatorios**\n<<generic>>\n//reminders//" as REM #e9ecef
 cloud "**IA externa**\n<<generic>>" as AI #ffc9c9
 
-NAV --> APP : Aviso marcado de interés /\nInvitación aceptada\n→ crea postulación
+NAV --> APP : Aviso marcado de interés\n→ crea postulación
 JS --> APP : búsqueda actual
 APP --> JS : Contrato firmado\n→ termina la búsqueda
 DOC --> APP : CV asociado

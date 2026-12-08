@@ -11,8 +11,8 @@ El tablero se edita en VS Code con la extensión Excalidraw (`docs/diagramas/eve
 | # | Fase | Empieza con | Qué pasa |
 |---|---|---|---|
 | 1 | Configuración de la búsqueda | Búsqueda iniciada | La persona define qué busca y prepara su CV base |
-| 2 | Navegación | Aviso encontrado | Encuentra avisos (o recibe invitaciones), evalúa la compatibilidad y descarta los que no sirven. Termina cuando marca un aviso de interés |
-| 3 | Postulación | Postulación enviada | Prepara y envía la postulación; espera respuesta y hace seguimiento |
+| 2 | Exploración de avisos | Aviso encontrado | Encuentra avisos, evalúa la compatibilidad y descarta los que no sirven. Termina cuando marca un aviso de interés |
+| 3 | Postulación | Postulación enviada | Prepara y envía la postulación (o registra la invitación de un reclutador); espera respuesta y hace seguimiento |
 | 4 | Proceso de selección | Reclutador contactó | Entrevistas y pruebas por etapas, hasta quedar seleccionada o no |
 | 5 | Negociación | Carta oferta recibida | Recibe la carta oferta, negocia y decide |
 | 6 | Cierre | Contrato firmado | Termina la búsqueda |
@@ -39,14 +39,14 @@ El tablero se edita en VS Code con la extensión Excalidraw (`docs/diagramas/eve
 | Configuración de la búsqueda | Búsqueda iniciada | `JobSearchStarted` |
 | | Preferencias definidas | `SearchPreferencesDefined` |
 | | CV base cargado | `BaseResumeUploaded` |
-| Navegación | Aviso encontrado | `JobPostingFound` |
+| Exploración de avisos | Aviso encontrado | `JobPostingFound` |
 | | Compatibilidad evaluada | `FitEvaluated` |
 | | Aviso descartado | `JobPostingDiscarded` |
 | | Aviso marcado de interés | `JobPostingShortlisted` |
-| | Invitación de reclutador recibida | `RecruiterInvitationReceived` |
+| Postulación | Invitación de reclutador recibida | `RecruiterInvitationReceived` |
 | | Invitación aceptada | `RecruiterInvitationAccepted` |
 | | Invitación declinada | `RecruiterInvitationDeclined` |
-| Postulación | CV adaptado | `ResumeTailored` |
+| | CV adaptado | `ResumeTailored` |
 | | Carta de presentación redactada | `CoverLetterWritten` |
 | | Postulación creada | `ApplicationCreated` |
 | | CV asociado | `ResumeAttached` |
@@ -92,8 +92,8 @@ Los problemas que hoy tiene quien busca trabajo, y cómo podría resolverlos Erg
 
 | Fase | Problema | Oportunidad |
 |---|---|---|
-| Navegación | El aviso se borra del portal y se pierde la información | Guardar una copia completa del aviso |
-| Navegación | Evaluar si se es compatible con cada aviso toma tiempo | La IA evalúa la compatibilidad con el CV |
+| Exploración de avisos | El aviso se borra del portal y se pierde la información | Guardar una copia completa del aviso |
+| Exploración de avisos | Evaluar si se es compatible con cada aviso toma tiempo | La IA evalúa la compatibilidad con el CV |
 | Postulación | Adaptar el CV para cada postulación es manual y repetitivo | La IA propone el CV adaptado |
 | Postulación | No se recuerda qué CV ni qué sueldo se envió | Guardar lo enviado en cada postulación |
 | Postulación | La información queda repartida entre portales, correo y notas | Todo el historial de la postulación en un solo lugar |
@@ -109,11 +109,12 @@ Los problemas que hoy tiene quien busca trabajo, y cómo podría resolverlos Erg
 - **La búsqueda es parte del dominio**, pero implícita: se crea sola y solo tendrá pantalla propia cuando haga falta.
 - **El feedback llega al terminar el proceso**, no después de cada entrevista.
 - **La persona se llama según el contexto:** «buscador» en su búsqueda y «postulante» en una postulación. Es una pista de que hay al menos dos bounded contexts.
-- **Una postulación nace de un aviso o de una invitación.** Si nace de una invitación, puede no tener aviso y entra directo al proceso de selección.
+- **Una postulación nace de un aviso o de una invitación.** Si nace de una invitación, no necesita un aviso: guarda lo que informa el reclutador y empieza en estado *Invitado*, para poder evaluarla y darle seguimiento antes de aceptarla o declinarla.
 - **Las etapas del proceso no son una lista fija:** cada postulación tiene las suyas, y se agregan a medida que aparecen. Se pueden **sugerir nombres** (RR. HH., técnica, final), pero la persona los cambia libremente.
-- **Una invitación y un aviso del mismo empleo son una sola postulación:** si llega una invitación para un aviso ya guardado, se unen.
+- **Una invitación y un aviso del mismo empleo son una sola postulación:** si llega una invitación para un empleo que ya tiene postulación, se registra en ella.
+- **Las invitaciones viven en Postulaciones, no en Avisos.** Un aviso es público: la persona lo encuentra en un portal. Una invitación es personal: un reclutador la contacta, y eso ya es el comienzo de un proceso.
 - **«Compatibilidad» reemplaza a «calce»**, que no era claro.
-- **El contexto y la fase 2 se llaman «Navegación»** (`navigation`), igual en la interfaz y en el código, para que el ubiquitous language sea uno solo y acompañe la marca. Para evitar confusiones, en el frontend el ruteo y los menús nunca se llaman *navigation*: se usan `routes` y `menu`.
-- **La navegación termina cuando un aviso se marca de interés:** ahí nace la postulación.
+- **El contexto se llama «Avisos» (`job-postings`) y la fase 2, «Exploración de avisos».** El contexto es un sustantivo (lo que maneja) y la fase es una actividad (lo que hace la persona). Antes los dos se llamaban «Navegación», y eso confundía.
+- **La exploración de avisos termina cuando un aviso se marca de interés:** ahí nace la postulación.
 - **Documentos tiene lo que la persona crea y reutiliza** (CV, cartas, respuestas tipo). Lo que solo existe dentro de una postulación (prueba técnica entregada, pantallazos, respuestas enviadas) es un **adjunto** y vive en Postulaciones. Prueba: si tiene sentido sin la postulación, va a Documentos.
 - **Postulaciones es el dominio principal** y **la negociación vive dentro de Postulaciones**: la carta oferta es parte del ciclo de vida de una postulación. Se separaría solo si crece mucho (por ejemplo, un comparador de cartas oferta).

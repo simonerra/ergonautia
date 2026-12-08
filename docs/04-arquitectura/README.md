@@ -24,7 +24,7 @@ La API es un **monolito modular** con Spring Modulith: cada [bounded context](..
 backend/src/main/java/ergonautia/
 ├── ErgonautiaApplication.java
 ├── applications/      Postulaciones (core)
-├── navigation/        Navegación
+├── jobpostings/       Avisos
 ├── jobsearch/         Búsqueda
 ├── documents/         Documentos
 ├── reminders/         Recordatorios
@@ -67,7 +67,7 @@ Domain y application son Java plano, sin anotaciones de Spring. Lombok sí se pe
 Se verifican con tests de Spring Modulith y ArchUnit: si una regla se rompe, el build falla.
 
 - **Un módulo no importa el domain de otro.** Se referencia por id (por ejemplo, el `Origin` guarda el id del aviso).
-- **Las policies entre contextos van por domain events.** Ejemplo: Navegación publica `JobPostingShortlisted`, y Postulaciones lo escucha y ejecuta `CreateApplication`. Los events viajan en memoria, dentro de la misma API, con los application events de Spring Modulith.
+- **Las policies entre contextos van por domain events.** Ejemplo: Avisos publica `JobPostingShortlisted`, y Postulaciones lo escucha y ejecuta `CreateApplication`. Los events viajan en memoria, dentro de la misma API, con los application events de Spring Modulith.
 - **La IA entra solo por el módulo `ai`**, que traduce las respuestas del proveedor a nuestro lenguaje (anti-corruption layer). Cambiar de proveedor no toca otros módulos. Los modos de uso (manual, integrado y administrado) están en [ADR-003](../05-decisiones/003-ia-en-el-producto.md).
 
 ## Datos
@@ -80,4 +80,3 @@ Se verifican con tests de Spring Modulith y ArchUnit: si una regla se rompe, el 
 
 - Una carpeta por bounded context en `frontend/src/app/`, con las pantallas de sus read models.
 - Los textos salen de archivos de traducción por clave ([ADR-001](../05-decisiones/001-idioma.md)).
-- El ruteo y los menús se llaman `routes` y `menu`, nunca `navigation`, para no chocar con el bounded context Navegación.

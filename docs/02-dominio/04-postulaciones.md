@@ -13,7 +13,9 @@ Se lee: 🟩 lo que el postulante mira → 🟨 quién actúa → 🟦 command �
 | Flujo | Command | En código | Produce |
 |---|---|---|---|
 | Nace la postulación | Crear postulación | `CreateApplication` | Postulación creada (interesado) |
-| | Crear postulación desde invitación | `CreateApplicationFromInvitation` | Postulación creada (en proceso) |
+| | Crear postulación desde invitación | `CreateApplicationFromInvitation` | Postulación creada (invitado) |
+| | Aceptar invitación | `AcceptRecruiterInvitation` | Invitación aceptada |
+| | Declinar invitación | `DeclineRecruiterInvitation` | Invitación declinada |
 | Preparar y registrar el envío | Definir expectativa de sueldo | `SetSalaryExpectation` | Expectativa de sueldo definida |
 | | Asociar CV | `AttachResume` | CV asociado |
 | | Registrar envío | `RegisterSubmission` | Postulación enviada |
@@ -63,7 +65,7 @@ Fuente: [`aggregate-postulacion.puml`](../diagramas/postulaciones/aggregate-post
 
 - **Este diseño es un punto de partida, no un contrato.** Se ajusta cuando el código y los tests muestren algo distinto.
 - **Un solo aggregate**, porque casi todas las reglas cruzan sus partes (por ejemplo, no se agenda una entrevista en una postulación cerrada). Si con el uso alguna parte crece mucho (por ejemplo, las entrevistas), se puede separar después.
-- **Las referencias a otros contextos son solo identificadores**, guardados como value objects: el **Origen** (el aviso o la invitación, de Navegación) y el **CV enviado** (Documentos). La postulación no copia sus datos ni sus reglas.
+- **Las referencias a otros contextos son solo identificadores**, guardados como value objects: el **Origen** cuando es un aviso (de Avisos) y el **CV enviado** (Documentos). La invitación, en cambio, vive dentro de la postulación con lo que informa el reclutador. La postulación no copia sus datos ni sus reglas.
 - **CV enviado** puede ser el CV base o uno adaptado. Su id apunta a una versión exacta: en Documentos, cada versión guardada de un CV tiene su propio id, así que si después se edita el CV, la postulación sigue mostrando lo que realmente se mandó.
 - **Envío** (fecha y canal) es un value object que aparece al registrar el envío. El aviso no va ahí sino en el **Origen**, porque la postulación ya lo conoce desde *Interesado*, antes de enviarse.
 - **Value object:** se define por sus datos y no cambia; para cambiarlo se reemplaza (la expectativa de sueldo, el feedback). **Entity:** tiene identidad propia y cambia con el tiempo (una entrevista que se reprograma).
@@ -77,6 +79,7 @@ Fuente: [`states-postulacion.puml`](../diagramas/postulaciones/states-postulacio
 | Estado | En código | Significa |
 |---|---|---|
 | Interesado | `Interested` | El postulante marcó el aviso de interés; todavía no postula |
+| Invitado | `Invited` | Un reclutador invitó al postulante; todavía no decide si sigue |
 | Enviada | `Submitted` | El postulante registró que postuló |
 | En proceso | `InProgress` | La empresa respondió: hay contacto, entrevistas o pruebas |
 | Con carta oferta | `OfferReceived` | Hay una carta oferta abierta |
@@ -102,5 +105,5 @@ Lo que el aggregate nunca permite. Cada regla será al menos un test automatizad
 | R6 | Los nombres de las etapas son libres; una etapa se marca superada una sola vez |
 | R7 | La marca **«sin respuesta»** se pone tras 3 meses sin novedades en *Enviada*, se quita con cualquier novedad y **nunca** cambia el estado |
 | R8 | El **feedback** solo se registra en un estado final |
-| R9 | **Una postulación por empleo:** si llega una invitación para un aviso que ya tiene postulación, se une a ella en vez de crear otra (se verifica al crear) |
+| R9 | **Una postulación por empleo:** si llega una invitación para un empleo que ya tiene postulación, se registra en ella en vez de crear otra (se verifica al crear) |
 | R10 | Al pasar a un **estado final**, la etapa abierta se **cierra sola** (sin quedar superada): una postulación terminada no tiene etapas abiertas |

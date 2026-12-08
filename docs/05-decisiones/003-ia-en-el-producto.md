@@ -33,7 +33,7 @@ Reglas:
 1. Core sin IA: registrar y seguir postulaciones.
 2. IA en modo manual: valida los prompts y su valor sin costo.
 3. IA integrada: compatibilidad, CV adaptado y preparación de entrevistas.
-4. Búsqueda de ofertas con búsqueda web (Navegación).
+4. Búsqueda de avisos con búsqueda web (Avisos).
 5. Modo administrado: solo si más adelante se necesita.
 
 ## Consecuencias

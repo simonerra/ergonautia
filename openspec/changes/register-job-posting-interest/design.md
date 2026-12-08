@@ -10,7 +10,7 @@
 ## Goals / Non-Goals
 
 **Goals:**
-- Crear el módulo `navigation` con la misma estructura hexagonal que `applications`.
+- Crear el módulo `jobpostings` con la misma estructura hexagonal que `applications`.
 - Comunicar los dos módulos solo con un domain event, sin que uno importe el domain del otro.
 
 **Non-Goals:**
@@ -19,16 +19,16 @@
 
 ## Decisions
 
-### 1. El event vive en la API pública de Navegación
+### 1. El event vive en la API pública de Avisos
 
-`JobPostingShortlisted(UUID jobPostingId, String company, String role)` es un `record` en el paquete raíz `ergonautia.navigation`. Para Spring Modulith, el paquete raíz de un módulo es su API pública; los subpaquetes son internos.
+`JobPostingShortlisted(UUID jobPostingId, String company, String role)` es un `record` en el paquete raíz `ergonautia.jobpostings`. Para Spring Modulith, el paquete raíz de un módulo es su API pública; los subpaquetes son internos.
 
-- Postulaciones importa solo ese record. `ArchitectureTest` falla si importa algo de `navigation.domain` o de `navigation.infrastructure`.
+- Postulaciones importa solo ese record. `ArchitectureTest` falla si importa algo de `jobpostings.domain` o de `jobpostings.infrastructure`.
 - *Alternativa descartada:* un paquete `shared` con todos los events. Mezcla contextos y nadie es dueño del contrato.
 
 ### 2. El caso de uso publica el event a través de un port
 
-`ShortlistJobPosting` (en `navigation/application/usecase`) guarda el aviso con el port `JobPostingRepository` y publica el event con el port `DomainEventPublisher` (los dos en `navigation/application/port/out`). El adapter `SpringDomainEventPublisher` (en `infrastructure/out/events`) usa el `ApplicationEventPublisher` de Spring.
+`ShortlistJobPosting` (en `jobpostings/application/usecase`) guarda el aviso con el port `JobPostingRepository` y publica el event con el port `DomainEventPublisher` (los dos en `jobpostings/application/port/out`). El adapter `SpringDomainEventPublisher` (en `infrastructure/out/events`) usa el `ApplicationEventPublisher` de Spring.
 
 - Así application sigue en Java plano, y en los tests unitarios el publisher es un fake que guarda los events.
 - *Alternativa descartada:* que el aggregate registre sus events (`AbstractAggregateRoot` de Spring Data). Acopla el domain a Spring.
@@ -55,21 +55,21 @@ En Postulaciones, `JobPostingShortlistedListener` (en `applications/infrastructu
 
 ### 6. Empresa y cargo se copian a la postulación
 
-La postulación guarda la empresa y el cargo que trae el event; el enlace y el texto quedan solo en Navegación.
+La postulación guarda la empresa y el cargo que trae el event; el enlace y el texto quedan solo en Avisos.
 
-- La lista de postulaciones los necesita, y así no hay que consultar a Navegación por cada fila.
+- La lista de postulaciones los necesita, y así no hay que consultar a Avisos por cada fila.
 - Es una copia para mostrar, no un dato del que dependan reglas. Si el aviso cambia (no hay edición en esta story), la postulación conserva lo que la persona vio al marcarlo.
 - *Alternativa descartada:* un read model que junte los dos contextos. Es más correcto, pero es demasiado para la primera story.
 
 ### 7. API y validación
 
 - `POST /api/job-postings` con `{ company, role, url, description }` → `201 Created`, header `Location` y `{ "id": "..." }`.
-- Las reglas viven en el aggregate `JobPosting` (lanza `IllegalArgumentException`). Un `@RestControllerAdvice` en `navigation/infrastructure/in/web` lo traduce a `400` con `ProblemDetail` y el mensaje en español.
+- Las reglas viven en el aggregate `JobPosting` (lanza `IllegalArgumentException`). Un `@RestControllerAdvice` en `jobpostings/infrastructure/in/web` lo traduce a `400` con `ProblemDetail` y el mensaje en español.
 - *Alternativa descartada:* Bean Validation (`@NotBlank`) en el request. Duplicaría las reglas fuera del dominio.
 
 ### 8. Frontend
 
-- `src/app/navigation/`: `JobPostingsService` (`POST /api/job-postings`) y `RegisterJobPostingPage` en la ruta `/avisos/nuevo`, con Reactive Forms.
+- `src/app/job-postings/`: `JobPostingsService` (`POST /api/job-postings`) y `RegisterJobPostingPage` en la ruta `/avisos/nuevo`, con Reactive Forms.
 - La lista de postulaciones gana un botón «Registrar aviso» y muestra el estado en español con un mapa `ApplicationStatus → etiqueta` en `src/app/applications/`.
 - Tras guardar, la interfaz vuelve a `/`, que vuelve a pedir la lista.
 
