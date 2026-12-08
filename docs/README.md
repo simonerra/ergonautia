@@ -7,7 +7,7 @@
 | `03-proceso/` | *(próximamente)* Cómo trabajamos: metodología, definición de listo y de terminado |
 | `04-arquitectura/` | *(próximamente)* Arquitectura del sistema |
 | [`05-decisiones/`](05-decisiones/) | Decisiones importantes (ADR), una por archivo |
-| [`diagramas/`](diagramas/) | Pizarras de Event Storming (Excalidraw) y diagramas PlantUML con su imagen |
+| [`diagramas/`](diagramas/) | Todo lo visual, por tema: `event-storming/` (pizarras Excalidraw), `contextos/` y `postulaciones/` (PlantUML con su imagen) |
 
 ## Convenciones
 

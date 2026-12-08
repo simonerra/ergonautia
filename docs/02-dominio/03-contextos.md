@@ -17,8 +17,8 @@ Un **contexto delimitado** es una parte del dominio donde cada palabra tiene un 
 
 ## Mapa de contextos
 
-![Mapa de contextos](../diagramas/mapa-contextos.svg)
+![Mapa de contextos](../diagramas/contextos/mapa-contextos.svg)
 
-Fuente: [`docs/diagramas/mapa-contextos.puml`](../diagramas/mapa-contextos.puml) (PlantUML).
+Fuente: [`docs/diagramas/contextos/mapa-contextos.puml`](../diagramas/contextos/mapa-contextos.puml) (PlantUML).
 
 Las flechas van del contexto que entrega información al que la usa. La **IA** entra siempre por una *capa anticorrupción*: un adaptador que traduce lo que responde el proveedor a nuestro lenguaje, para que cambiar de proveedor no toque el dominio.

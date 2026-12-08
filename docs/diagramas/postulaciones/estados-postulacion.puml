@@ -1,0 +1,61 @@
+@startuml estados-postulacion
+!pragma layout smetana
+title Estados de una postulación
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #ebfbee
+  BorderColor #2b8a3e
+  RoundCorner 16
+}
+hide empty description
+
+state "Interesado" as Interesado
+state "Enviada" as Enviada : marca «sin respuesta»\n(no cambia el estado)
+state "En proceso" as EnProceso
+state "Con carta oferta" as ConCarta
+state "Aceptada" as Aceptada
+
+state "Contratada" as Contratada #b2f2bb
+state "Rechazada" as Rechazada #e9ecef
+state "Cancelada" as Cancelada #e9ecef
+state "Retirada" as Retirada #e9ecef
+state "Declinada" as Declinada #e9ecef
+state "Cerrada" as Cerrada #e9ecef
+
+[*] --> Interesado : Crear postulación\n(desde un aviso)
+[*] --> EnProceso : Crear postulación\ndesde invitación
+
+Interesado --> Enviada : Registrar envío
+Interesado --> Cerrada : Cerrar postulación
+
+Enviada --> EnProceso : Registrar contacto /\nAgendar entrevista
+Enviada --> Rechazada : Registrar rechazo
+Enviada --> Retirada : Retirar postulación
+Enviada --> Cerrada : Cerrar postulación
+
+EnProceso --> ConCarta : Registrar carta oferta
+EnProceso --> Rechazada : Registrar rechazo
+EnProceso --> Cancelada : Registrar cancelación
+EnProceso --> Retirada : Retirar postulación
+
+ConCarta --> Aceptada : Aceptar carta oferta
+ConCarta --> Declinada : Declinar carta oferta
+ConCarta --> Cancelada : Registrar cancelación
+
+Aceptada --> Contratada : Registrar contrato firmado
+
+Contratada --> [*]
+Rechazada --> [*]
+Cancelada --> [*]
+Retirada --> [*]
+Declinada --> [*]
+Cerrada --> [*]
+
+legend right
+  Verde: estados abiertos.
+  Gris: cierres sin éxito.
+  En un estado final solo se puede
+  registrar feedback.
+endlegend
+@enduml

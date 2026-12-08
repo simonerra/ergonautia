@@ -15,7 +15,7 @@ Se lee: 🟩 lo que el postulante mira → 🟨 quién actúa → 🟦 comando �
 | Nace la postulación | Crear postulación | `CreateApplication` | Postulación creada (interesado) |
 | | Crear postulación desde invitación | `CreateApplicationFromInvitation` | Postulación creada (en proceso) |
 | Preparar y registrar el envío | Definir expectativa de sueldo | `SetSalaryExpectation` | Expectativa de sueldo definida |
-| | Asociar CV adaptado | `AttachTailoredResume` | CV asociado |
+| | Asociar CV | `AttachResume` | CV asociado |
 | | Registrar envío | `RegisterSubmission` | Postulación enviada |
 | | Registrar confirmación | `RegisterAcknowledgement` | Postulación confirmada por el portal |
 | Esperar y hacer seguimiento | Registrar seguimiento | `RegisterFollowUp` | Seguimiento enviado |
@@ -50,3 +50,57 @@ Se lee: 🟩 lo que el postulante mira → 🟨 quién actúa → 🟦 comando �
 | Calendario de entrevistas | Las entrevistas agendadas |
 | Postulaciones sin novedades | Las que conviene seguir |
 | Cartas oferta recibidas | Comparar y decidir |
+
+## Diseño
+
+### Agregado
+
+![Agregado Postulación](../diagramas/postulaciones/agregado-postulacion.svg)
+
+Fuente: [`agregado-postulacion.puml`](../diagramas/postulaciones/agregado-postulacion.puml).
+
+**Postulación** es la **raíz del agregado** (*aggregate root*): todo cambio entra por ella, y ella hace cumplir las reglas. Las etapas, entrevistas, pruebas, seguimientos, cartas oferta y adjuntos viven **dentro** de la postulación y no se modifican por fuera.
+
+- **Este diseño es un punto de partida, no un contrato.** Se ajusta cuando el código y las pruebas muestren algo distinto.
+- **Un solo agregado**, porque casi todas las reglas cruzan sus partes (por ejemplo, no se agenda una entrevista en una postulación cerrada). Si con el uso alguna parte crece mucho (por ejemplo, las entrevistas), se puede separar después.
+- **Las referencias a otros contextos son solo identificadores**, guardados como objetos de valor: el **Origen** (el aviso o la invitación, de Navegación) y el **CV enviado** (Documentos). La postulación no copia sus datos ni sus reglas.
+- **CV enviado** puede ser el CV base o uno adaptado. Su id apunta a una versión exacta: en Documentos, cada versión guardada de un CV tiene su propio id, así que si después se edita el CV, la postulación sigue mostrando lo que realmente se mandó.
+- **Envío** (fecha y canal) es un objeto de valor que aparece al registrar el envío. El aviso no va ahí sino en el **Origen**, porque la postulación ya lo conoce desde *Interesado*, antes de enviarse.
+- **Objeto de valor** (*value object*): se define por sus datos y no cambia; para cambiarlo se reemplaza (la expectativa de sueldo, el feedback). **Entidad** (*entity*): tiene identidad propia y cambia con el tiempo (una entrevista que se reprograma).
+
+### Estados
+
+![Estados de una postulación](../diagramas/postulaciones/estados-postulacion.svg)
+
+Fuente: [`estados-postulacion.puml`](../diagramas/postulaciones/estados-postulacion.puml).
+
+| Estado | En código | Significa |
+|---|---|---|
+| Interesado | `Interested` | El postulante marcó el aviso de interés; todavía no postula |
+| Enviada | `Submitted` | El postulante registró que postuló |
+| En proceso | `InProgress` | La empresa respondió: hay contacto, entrevistas o pruebas |
+| Con carta oferta | `OfferReceived` | Hay una carta oferta abierta |
+| Aceptada | `OfferAccepted` | El postulante aceptó la carta oferta |
+| Contratada | `Hired` | Se firmó el contrato. **Final** |
+| Rechazada | `Rejected` | La empresa rechazó la postulación. **Final** |
+| Cancelada | `Cancelled` | La empresa canceló el proceso o retiró la carta oferta. **Final** |
+| Retirada | `Withdrawn` | El postulante se retiró del proceso. **Final** |
+| Declinada | `OfferDeclined` | El postulante declinó la carta oferta. **Final** |
+| Cerrada | `Closed` | El postulante la cerró (sin respuesta o ya no le interesa). **Final** |
+
+### Reglas (invariantes)
+
+Lo que el agregado nunca permite. Cada regla será al menos una prueba automatizada.
+
+| # | Regla |
+|---|---|
+| R1 | Una postulación en un estado final no acepta más comandos, salvo **Registrar feedback** |
+| R2 | El envío se registra **una sola vez** y solo desde *Interesado* |
+| R3 | Entrevistas, pruebas técnicas y etapas solo se registran en *Enviada* o *En proceso*. Si se registran en *Enviada*, la postulación pasa a *En proceso* |
+| R4 | Reprogramar una entrevista guarda la fecha anterior en el historial |
+| R5 | Hay **a lo más una carta oferta abierta** a la vez; las contrapropuestas cuelgan de ella |
+| R6 | Los nombres de las etapas son libres; una etapa se marca superada una sola vez |
+| R7 | La marca **«sin respuesta»** se pone tras 3 meses sin novedades en *Enviada*, se quita con cualquier novedad y **nunca** cambia el estado |
+| R8 | El **feedback** solo se registra en un estado final |
+| R9 | **Una postulación por empleo:** si llega una invitación para un aviso que ya tiene postulación, se une a ella en vez de crear otra (se verifica al crear) |
+| R10 | Al pasar a un **estado final**, la etapa abierta se **cierra sola** (sin quedar superada): una postulación terminada no tiene etapas abiertas |

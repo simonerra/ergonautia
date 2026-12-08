@@ -35,8 +35,7 @@ Ninguna por ahora.
 
 ## Pendientes para después
 
-- **Estado de la postulación** (interesado, enviada, en proceso, cerrada…): se define en el diseño de Postulaciones, junto con su diagrama de estados.
-- **Cómo se registra un aviso** (pegando el texto a mano o con IA): son dos comandos distintos para el mismo evento «Aviso encontrado». Se ve en el nivel de proceso (paso 2).
+- **Cómo se registra un aviso** (pegando el texto a mano o con IA): son dos comandos distintos para el mismo evento «Aviso encontrado». Se decide cuando se construya el contexto Navegación.
 - **Primer uso:** pedir preferencias y CV al empezar, que se pueda omitir y qué funciones quedan bloqueadas sin ellos. Va al backlog como historias de interfaz.
 - **Crear el CV dentro de Ergonautia con plantillas y formatos.** Va al backlog del contexto Documentos.
 - **Pausar una búsqueda** (la persona ya tiene trabajo, pero no quiere cerrar todo). Se decide cuando se construya el contexto Búsqueda.
@@ -44,4 +43,4 @@ Ninguna por ahora.
 
 ## Próximos pasos
 
-1. **Diseño de Postulaciones:** agregados, reglas (invariantes) y diagrama de estados de la postulación.
+El dominio queda listo como punto de partida. Los demás contextos se modelan en detalle (proceso y diseño) recién cuando se construyan, y lo ya modelado se ajusta con lo que muestre el código.

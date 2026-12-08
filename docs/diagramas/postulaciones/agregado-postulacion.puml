@@ -1,0 +1,85 @@
+@startuml agregado-postulacion
+!pragma layout smetana
+title Agregado Postulación
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #fff3bf
+  BorderColor #495057
+}
+hide empty methods
+
+class "Postulación" as Application <<aggregate root>> {
+  id
+  estado: uno de 11 fijos
+  sinRespuesta: sí / no
+}
+class "Envío" as Submission <<value object>> {
+  fecha
+  canal
+}
+class "Origen" as Origin <<value object>> {
+  tipo: aviso | invitación
+  id del aviso o invitación
+}
+class "Expectativa de sueldo" as Salary <<value object>> {
+  monto
+  moneda
+  tipo: bruto | líquido
+}
+class "CV enviado" as ResumeRef <<value object>> {
+  tipo: base | adaptado
+  id del CV
+}
+class "Etapa" as Stage <<entity>> {
+  nombre: texto libre
+  orden
+  estado: abierta | superada | cerrada
+}
+class "Entrevista" as Interview <<entity>> {
+  fecha y hora
+  tipo
+  con quién
+  enlace
+  realizada: sí / no
+}
+class "Prueba técnica" as Assessment <<entity>> {
+  recibida el
+  plazo
+  entregada el
+}
+class "Seguimiento" as FollowUp <<entity>> {
+  fecha
+  canal
+  mensaje
+}
+class "Carta oferta" as Offer <<entity>> {
+  condiciones
+  recibida el
+  estado: recibida | aceptada | declinada
+}
+class "Contrapropuesta" as Counter <<entity>> {
+  condiciones
+  enviada el
+}
+class "Adjunto" as Attachment <<entity>> {
+  archivo o nota
+}
+class "Feedback" as Feedback <<value object>> {
+  texto
+  recibido el
+}
+
+Application *-- "1" Origin
+Application *-- "0..1" Submission
+Application *-- "0..1" Salary
+Application *-- "0..1" ResumeRef
+Application *-- "0..*" Stage
+Stage *-- "0..*" Interview
+Stage *-- "0..*" Assessment
+Application *-- "0..*" FollowUp
+Application *-- "0..*" Offer
+Offer *-- "0..*" Counter
+Application *-- "0..*" Attachment
+Application *-- "0..1" Feedback
+@enduml

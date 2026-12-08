@@ -49,7 +49,7 @@ El tablero se edita en VS Code con la extensión Excalidraw (`docs/diagramas/eve
 | Postulación | CV adaptado | `ResumeTailored` |
 | | Carta de presentación redactada | `CoverLetterWritten` |
 | | Postulación creada | `ApplicationCreated` |
-| | CV asociado | `TailoredResumeAttached` |
+| | CV asociado | `ResumeAttached` |
 | | Expectativa de sueldo definida | `SalaryExpectationSet` |
 | | Postulación enviada | `ApplicationSubmitted` |
 | | Postulación confirmada por el portal | `ApplicationAcknowledged` |
