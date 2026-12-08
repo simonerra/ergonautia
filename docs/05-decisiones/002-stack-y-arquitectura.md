@@ -1,6 +1,6 @@
 # ADR-002: Stack y arquitectura
 
-- **Estado:** aceptada
+- **Estado:** aceptada. La base de datos la reemplaza [ADR-004](004-postgresql-con-docker.md) y el acceso a datos, [ADR-005](005-spring-data-jpa-y-lombok.md)
 - **Fecha:** 2026-12-08
 
 ## Contexto
@@ -34,8 +34,8 @@ Antes del walking skeleton hay que decidir con qué se construye Ergonautia y c�
 |---|---|
 | Backend | Java LTS, Spring Boot, API REST |
 | Módulos | Spring Modulith: un módulo por bounded context, verificado con tests |
-| Base de datos | SQLite, en un archivo dentro de la carpeta de datos de la persona |
-| Acceso a datos | Spring Data JDBC, solo dentro de los adapters de persistencia; migraciones con Flyway |
+| Base de datos | ~~SQLite, en un archivo dentro de la carpeta de datos de la persona~~ PostgreSQL en Docker ([ADR-004](004-postgresql-con-docker.md)) |
+| Acceso a datos | ~~Spring Data JDBC~~ Spring Data JPA ([ADR-005](005-spring-data-jpa-y-lombok.md)), solo dentro de los adapters de persistencia; migraciones con Flyway |
 | API | OpenAPI (springdoc); el cliente TypeScript del frontend se genera desde ahí |
 | Frontend | Angular, Angular CDK (drag and drop) |
 | Tests | JUnit 5 y AssertJ (unit), Spring Boot Test (integración), ArchUnit y Spring Modulith (reglas de arquitectura), Playwright (end-to-end) |

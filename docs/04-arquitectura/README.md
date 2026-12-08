@@ -14,7 +14,7 @@ Todo corre en el computador de la persona (**local-first**). La única conexión
 |---|---|
 | **Web** (`frontend/`) | La interfaz en Angular. Habla solo con la API, con un cliente generado desde OpenAPI |
 | **API** (`backend/`) | Spring Boot. Contiene los bounded contexts y escucha solo en `127.0.0.1` |
-| **Base de datos** | Un archivo SQLite en la carpeta de datos de la persona, nunca en el repositorio |
+| **Base de datos** | PostgreSQL en Docker, con los datos en un volumen, nunca en el repositorio ([ADR-004](../05-decisiones/004-postgresql-con-docker.md)) |
 
 ## Un módulo por bounded context
 
@@ -42,16 +42,25 @@ Fuente: [`hexagonal-module.puml`](../diagramas/architecture/hexagonal-module.pum
 
 ```
 applications/
-├── domain/            Aggregate, entities, value objects, domain events, ports (interfaces de repository)
-├── application/       Un caso de uso por command, y las queries de los read models
-└── infrastructure/    Adapters: controllers HTTP, repositories con Spring Data JDBC
+├── domain/                   Aggregate, entities, value objects, domain events
+├── application/
+│   ├── usecase/              Un caso de uso por command o query (clases concretas)
+│   └── port/out/             Outbound ports: lo que la aplicación necesita de afuera (repository)
+└── infrastructure/
+    ├── in/web/               Inbound adapters: controllers HTTP
+    ├── out/persistence/      Outbound adapters: Spring Data JPA y entidades JPA
+    └── config/               Registra los casos de uso como beans
 ```
 
 | Capa | Depende de | Ejemplo |
 |---|---|---|
 | **Domain** | Nada: ni Spring, ni la base de datos, ni otros módulos | `Application.registerSubmission()` hace cumplir R2 |
-| **Application** | Domain | `RegisterSubmission` carga la postulación, llama al aggregate y la guarda |
-| **Infrastructure** | Application y domain | `JdbcApplicationRepository` implementa el port `ApplicationRepository` |
+| **Application** | Domain | El caso de uso `ListApplications` usa el outbound port `ApplicationRepository` |
+| **Infrastructure** | Application y domain | `ApplicationsController` llama al caso de uso; `ApplicationPersistenceAdapter` implementa el outbound port con Spring Data JPA |
+
+Solo hay **outbound ports**, en `application/port/out`: invierten la dependencia para que application no dependa de la base de datos. No hay inbound ports: el controller ya depende hacia adentro, así que llama directo a la clase del caso de uso. El domain queda como modelo puro.
+
+Domain y application son Java plano, sin anotaciones de Spring. Lombok sí se permite, porque desaparece al compilar. Los casos de uso se registran como beans en `infrastructure/config`, con una clase `@Configuration` por módulo (por ejemplo, `ApplicationsConfiguration`). El test `ArchitectureTest` (ArchUnit) hace fallar el build si domain o application importan Spring, `java.sql` o `jakarta`, si application depende de infrastructure o si domain depende de las capas de afuera. La persistencia sigue [ADR-005](../05-decisiones/005-spring-data-jpa-y-lombok.md).
 
 ## Reglas entre módulos
 
@@ -63,8 +72,9 @@ Se verifican con tests de Spring Modulith y ArchUnit: si una regla se rompe, el 
 
 ## Datos
 
-- La base de datos y los archivos (CV, adjuntos) viven en una carpeta de datos de la persona, fuera del repositorio. La ruta se configura y tiene un valor por defecto por sistema operativo.
-- Los tests usan siempre una carpeta temporal.
+- La base de datos es un PostgreSQL en Docker (`backend/compose.yaml`). Sus datos viven en el volumen `ergonautia-data`, fuera del repositorio.
+- Los archivos (CV, adjuntos) vivirán en una carpeta de datos de la persona, también fuera del repositorio.
+- Los tests y los end-to-end usan siempre un PostgreSQL desechable de Testcontainers, nunca los datos reales.
 
 ## Frontend
 
