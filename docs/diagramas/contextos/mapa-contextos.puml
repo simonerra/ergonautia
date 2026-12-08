@@ -19,7 +19,7 @@ cloud "**IA externa**\n<<genérico>>" as AI #ffc9c9
 NAV --> APP : Aviso marcado de interés /\nInvitación aceptada\n→ crea postulación
 JS --> APP : búsqueda actual
 APP --> JS : Contrato firmado\n→ termina la búsqueda
-DOC --> APP : CV adaptado asociado
+DOC --> APP : CV asociado
 JS --> NAV : preferencias
 DOC --> NAV : CV base
 APP --> REM : fechas próximas
