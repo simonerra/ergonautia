@@ -1,10 +1,10 @@
-# Panorama general
+# Big picture
 
-![Event Storming: panorama general](../diagramas/event-storming/panorama-general.excalidraw.svg)
+![Event Storming: big picture](../diagramas/event-storming/big-picture.excalidraw.svg)
 
-El tablero se edita en VS Code con la extensión Excalidraw (`docs/diagramas/event-storming/panorama-general.excalidraw.svg`). Los post-its están en la biblioteca `docs/diagramas/event-storming/event-storming.excalidrawlib`.
+El tablero se edita en VS Code con la extensión Excalidraw (`docs/diagramas/event-storming/big-picture.excalidraw.svg`). Los sticky notes están en la biblioteca `docs/diagramas/event-storming/event-storming.excalidrawlib`.
 
-**Cómo leerlo:** de izquierda a derecha es el tiempo. Los carriles, de arriba abajo, son: actores y sistemas, camino principal, variantes y ciclos, cierres sin éxito, problemas y oportunidades. El borde grueso marca un **evento bisagra**, que abre una fase.
+**Cómo leerlo:** de izquierda a derecha es el tiempo. Los carriles, de arriba abajo, son: actores y sistemas, camino principal, variantes y ciclos, cierres sin éxito, problemas y oportunidades. El borde grueso marca un **pivotal event**, que abre una fase.
 
 ## Fases de una búsqueda
 
@@ -78,7 +78,7 @@ El tablero se edita en VS Code con la extensión Excalidraw (`docs/diagramas/eve
 
 ↺ = se puede repetir.
 
-## Políticas
+## Policies
 
 | Cuando… | Entonces… |
 |---|---|
@@ -108,12 +108,12 @@ Los problemas que hoy tiene quien busca trabajo, y cómo podría resolverlos Erg
 - **Aviso y carta oferta son cosas distintas.** «Oferta» a secas no se usa, porque es ambiguo.
 - **La búsqueda es parte del dominio**, pero implícita: se crea sola y solo tendrá pantalla propia cuando haga falta.
 - **El feedback llega al terminar el proceso**, no después de cada entrevista.
-- **La persona se llama según el contexto:** «buscador» en su búsqueda y «postulante» en una postulación. Es una pista de que hay al menos dos contextos delimitados.
+- **La persona se llama según el contexto:** «buscador» en su búsqueda y «postulante» en una postulación. Es una pista de que hay al menos dos bounded contexts.
 - **Una postulación nace de un aviso o de una invitación.** Si nace de una invitación, puede no tener aviso y entra directo al proceso de selección.
 - **Las etapas del proceso no son una lista fija:** cada postulación tiene las suyas, y se agregan a medida que aparecen. Se pueden **sugerir nombres** (RR. HH., técnica, final), pero la persona los cambia libremente.
 - **Una invitación y un aviso del mismo empleo son una sola postulación:** si llega una invitación para un aviso ya guardado, se unen.
 - **«Compatibilidad» reemplaza a «calce»**, que no era claro.
-- **El contexto y la fase 2 se llaman «Navegación»** (`navigation`), igual en la interfaz y en el código, para que el lenguaje ubicuo sea uno solo y acompañe la marca. Para evitar confusiones, en el frontend el ruteo y los menús nunca se llaman *navigation*: se usan `routes` y `menu`.
+- **El contexto y la fase 2 se llaman «Navegación»** (`navigation`), igual en la interfaz y en el código, para que el ubiquitous language sea uno solo y acompañe la marca. Para evitar confusiones, en el frontend el ruteo y los menús nunca se llaman *navigation*: se usan `routes` y `menu`.
 - **La navegación termina cuando un aviso se marca de interés:** ahí nace la postulación.
 - **Documentos tiene lo que la persona crea y reutiliza** (CV, cartas, respuestas tipo). Lo que solo existe dentro de una postulación (prueba técnica entregada, pantallazos, respuestas enviadas) es un **adjunto** y vive en Postulaciones. Prueba: si tiene sentido sin la postulación, va a Documentos.
 - **Postulaciones es el dominio principal** y **la negociación vive dentro de Postulaciones**: la carta oferta es parte del ciclo de vida de una postulación. Se separaría solo si crece mucho (por ejemplo, un comparador de cartas oferta).

@@ -1,4 +1,4 @@
-@startuml estados-postulacion
+@startuml states-postulacion
 !pragma layout smetana
 title Estados de una postulación
 skinparam defaultFontName Arial

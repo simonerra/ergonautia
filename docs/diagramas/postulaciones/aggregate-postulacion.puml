@@ -1,6 +1,6 @@
-@startuml agregado-postulacion
+@startuml aggregate-postulacion
 !pragma layout smetana
-title Agregado Postulación
+title Aggregate Postulación
 skinparam defaultFontName Arial
 skinparam shadowing false
 skinparam class {
