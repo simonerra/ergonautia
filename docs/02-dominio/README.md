@@ -35,7 +35,7 @@ Ninguna por ahora.
 
 ## Pendientes para después
 
-- **Cómo se registra un aviso** (pegando el texto a mano o con IA): son dos commands distintos para el mismo event «Aviso encontrado». Se decide cuando se construya el contexto Navegación.
+- **Cómo se registra un aviso** (a mano, pegando el texto, o con la búsqueda web de la IA según [ADR-003](../05-decisiones/003-ia-en-el-producto.md)): son commands distintos para el mismo event «Aviso encontrado». El detalle se modela cuando se construya Navegación.
 - **Primer uso:** pedir preferencias y CV al empezar, que se pueda omitir y qué funciones quedan bloqueadas sin ellos. Va al backlog como user stories de interfaz.
 - **Crear el CV dentro de Ergonautia con plantillas y formatos.** Va al backlog del contexto Documentos.
 - **Pausar una búsqueda** (la persona ya tiene trabajo, pero no quiere cerrar todo). Se decide cuando se construya el contexto Búsqueda.

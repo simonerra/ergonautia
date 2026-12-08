@@ -42,4 +42,4 @@ Y que prefieren que sus datos queden bajo su control.
 - La búsqueda completa vive en Ergonautia: no hace falta otra herramienta para seguirla.
 - En cualquier momento se sabe qué toca hacer en cada postulación, y ningún seguimiento se pasa.
 - Se puede responder "¿qué le envié y qué hablé con esta empresa?" en segundos.
-- Cada postulación enviada parte de una evaluación de calce y lleva un CV adaptado a esa oferta.
+- Cada postulación enviada parte de una evaluación de compatibilidad y lleva un CV adaptado a esa oferta.
