@@ -1,16 +1,16 @@
-# Postulaciones (contexto principal)
+# Postulaciones (core domain)
 
-## Nivel de proceso
+## Process level
 
-![Nivel de proceso de Postulaciones](../diagramas/event-storming/proceso-postulaciones.excalidraw.svg)
+![Process level de Postulaciones](../diagramas/event-storming/process-level-postulaciones.excalidraw.svg)
 
-Se lee: 🟩 lo que el postulante mira → 🟨 quién actúa → 🟦 comando → 🟧 evento → 🟪 política.
+Se lee: 🟩 lo que el postulante mira → 🟨 quién actúa → 🟦 command → 🟧 event → 🟪 policy.
 
-**Casi todos los comandos son «Registrar…»:** Ergonautia no actúa en el mundo (no envía postulaciones ni contacta a nadie). Registra hechos que ocurren afuera y ayuda a no perderlos.
+**Casi todos los commands son «Registrar…»:** Ergonautia no actúa en el mundo (no envía postulaciones ni contacta a nadie). Registra hechos que ocurren afuera y ayuda a no perderlos.
 
-### Comandos
+### Commands
 
-| Flujo | Comando | En código | Produce |
+| Flujo | Command | En código | Produce |
 |---|---|---|---|
 | Nace la postulación | Crear postulación | `CreateApplication` | Postulación creada (interesado) |
 | | Crear postulación desde invitación | `CreateApplicationFromInvitation` | Postulación creada (en proceso) |
@@ -40,7 +40,7 @@ Se lee: 🟩 lo que el postulante mira → 🟨 quién actúa → 🟦 comando �
 | | Declinar carta oferta | `DeclineJobOffer` | Carta oferta declinada |
 | | Registrar contrato firmado | `RegisterContractSigned` | Contrato firmado |
 
-### Modelos de lectura
+### Read models
 
 | Modelo | Para qué |
 |---|---|
@@ -51,28 +51,28 @@ Se lee: 🟩 lo que el postulante mira → 🟨 quién actúa → 🟦 comando �
 | Postulaciones sin novedades | Las que conviene seguir |
 | Cartas oferta recibidas | Comparar y decidir |
 
-## Diseño
+## Design level
 
-### Agregado
+### Aggregate
 
-![Agregado Postulación](../diagramas/postulaciones/agregado-postulacion.svg)
+![Aggregate Postulación](../diagramas/postulaciones/aggregate-postulacion.svg)
 
-Fuente: [`agregado-postulacion.puml`](../diagramas/postulaciones/agregado-postulacion.puml).
+Fuente: [`aggregate-postulacion.puml`](../diagramas/postulaciones/aggregate-postulacion.puml).
 
-**Postulación** es la **raíz del agregado** (*aggregate root*): todo cambio entra por ella, y ella hace cumplir las reglas. Las etapas, entrevistas, pruebas, seguimientos, cartas oferta y adjuntos viven **dentro** de la postulación y no se modifican por fuera.
+**Postulación** es el **aggregate root**: todo cambio entra por ella, y ella hace cumplir las reglas. Las etapas, entrevistas, pruebas, seguimientos, cartas oferta y adjuntos viven **dentro** de la postulación y no se modifican por fuera.
 
-- **Este diseño es un punto de partida, no un contrato.** Se ajusta cuando el código y las pruebas muestren algo distinto.
-- **Un solo agregado**, porque casi todas las reglas cruzan sus partes (por ejemplo, no se agenda una entrevista en una postulación cerrada). Si con el uso alguna parte crece mucho (por ejemplo, las entrevistas), se puede separar después.
-- **Las referencias a otros contextos son solo identificadores**, guardados como objetos de valor: el **Origen** (el aviso o la invitación, de Navegación) y el **CV enviado** (Documentos). La postulación no copia sus datos ni sus reglas.
+- **Este diseño es un punto de partida, no un contrato.** Se ajusta cuando el código y los tests muestren algo distinto.
+- **Un solo aggregate**, porque casi todas las reglas cruzan sus partes (por ejemplo, no se agenda una entrevista en una postulación cerrada). Si con el uso alguna parte crece mucho (por ejemplo, las entrevistas), se puede separar después.
+- **Las referencias a otros contextos son solo identificadores**, guardados como value objects: el **Origen** (el aviso o la invitación, de Navegación) y el **CV enviado** (Documentos). La postulación no copia sus datos ni sus reglas.
 - **CV enviado** puede ser el CV base o uno adaptado. Su id apunta a una versión exacta: en Documentos, cada versión guardada de un CV tiene su propio id, así que si después se edita el CV, la postulación sigue mostrando lo que realmente se mandó.
-- **Envío** (fecha y canal) es un objeto de valor que aparece al registrar el envío. El aviso no va ahí sino en el **Origen**, porque la postulación ya lo conoce desde *Interesado*, antes de enviarse.
-- **Objeto de valor** (*value object*): se define por sus datos y no cambia; para cambiarlo se reemplaza (la expectativa de sueldo, el feedback). **Entidad** (*entity*): tiene identidad propia y cambia con el tiempo (una entrevista que se reprograma).
+- **Envío** (fecha y canal) es un value object que aparece al registrar el envío. El aviso no va ahí sino en el **Origen**, porque la postulación ya lo conoce desde *Interesado*, antes de enviarse.
+- **Value object:** se define por sus datos y no cambia; para cambiarlo se reemplaza (la expectativa de sueldo, el feedback). **Entity:** tiene identidad propia y cambia con el tiempo (una entrevista que se reprograma).
 
 ### Estados
 
-![Estados de una postulación](../diagramas/postulaciones/estados-postulacion.svg)
+![Estados de una postulación](../diagramas/postulaciones/states-postulacion.svg)
 
-Fuente: [`estados-postulacion.puml`](../diagramas/postulaciones/estados-postulacion.puml).
+Fuente: [`states-postulacion.puml`](../diagramas/postulaciones/states-postulacion.puml).
 
 | Estado | En código | Significa |
 |---|---|---|
@@ -88,9 +88,9 @@ Fuente: [`estados-postulacion.puml`](../diagramas/postulaciones/estados-postulac
 | Declinada | `OfferDeclined` | El postulante declinó la carta oferta. **Final** |
 | Cerrada | `Closed` | El postulante la cerró (sin respuesta o ya no le interesa). **Final** |
 
-### Reglas (invariantes)
+### Invariants
 
-Lo que el agregado nunca permite. Cada regla será al menos una prueba automatizada.
+Lo que el aggregate nunca permite. Cada regla será al menos un test automatizado.
 
 | # | Regla |
 |---|---|

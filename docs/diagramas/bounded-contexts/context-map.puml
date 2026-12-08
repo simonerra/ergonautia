@@ -1,0 +1,35 @@
+@startuml context-map
+!pragma layout smetana
+title Context map · Ergonautia
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam rectangle {
+  RoundCorner 16
+  BorderColor #495057
+}
+left to right direction
+
+rectangle "**Postulaciones**\n<<core>>\n//applications//" as APP #b2f2bb
+rectangle "**Navegación**\n<<supporting>>\n//navigation//" as NAV #ffec99
+rectangle "**Búsqueda**\n<<supporting>>\n//job-search//" as JS #99e9f2
+rectangle "**Documentos**\n<<supporting>>\n//documents//" as DOC #eebefa
+rectangle "**Recordatorios**\n<<generic>>\n//reminders//" as REM #e9ecef
+cloud "**IA externa**\n<<generic>>" as AI #ffc9c9
+
+NAV --> APP : Aviso marcado de interés /\nInvitación aceptada\n→ crea postulación
+JS --> APP : búsqueda actual
+APP --> JS : Contrato firmado\n→ termina la búsqueda
+DOC --> APP : CV asociado
+JS --> NAV : preferencias
+DOC --> NAV : CV base
+APP --> REM : fechas próximas
+AI ..> NAV : anti-corruption layer
+AI ..> DOC : anti-corruption layer
+
+legend right
+  Flecha: va del bounded context que entrega
+  información al que la usa.
+  Punteada: entra por una
+  anti-corruption layer (adaptador).
+endlegend
+@enduml
