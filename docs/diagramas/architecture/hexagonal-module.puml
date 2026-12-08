@@ -1,0 +1,31 @@
+@startuml hexagonal-module
+!pragma layout smetana
+title Hexagonal · módulo applications
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam componentStyle rectangle
+left to right direction
+
+package "Driving adapters\n(infrastructure)" #e7f5ff {
+  [ApplicationsController\nHTTP] as ctrl
+  [Listener de domain events\nde otros contextos] as listen
+}
+package "Application\n(casos de uso)" #fff9db {
+  [RegisterSubmission\nScheduleInterview\n...] as uc
+}
+package "Domain" #ebfbee {
+  [Application\naggregate root] as agg
+  [ApplicationRepository\nport] as port
+}
+package "Driven adapters\n(infrastructure)" #e7f5ff {
+  [JdbcApplicationRepository] as repo
+}
+database "SQLite" as db
+
+ctrl --> uc : command
+listen --> uc : command
+uc --> agg : aplica la regla
+uc --> port : carga y guarda
+port <|.. repo : implementa
+repo --> db
+@enduml
