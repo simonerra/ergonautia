@@ -1,0 +1,16 @@
+package ergonautia.applications.infrastructure.config;
+
+import ergonautia.applications.application.port.out.ApplicationRepository;
+import ergonautia.applications.application.usecase.ListApplications;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+/** Wires the framework-free use cases of the application layer as Spring beans. */
+@Configuration
+class ApplicationsConfiguration {
+
+    @Bean
+    ListApplications listApplications(ApplicationRepository repository) {
+        return new ListApplications(repository);
+    }
+}

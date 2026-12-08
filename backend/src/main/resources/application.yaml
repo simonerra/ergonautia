@@ -1,0 +1,12 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+
+spring:
+  application:
+    name: ergonautia
+  # The database comes from compose.yaml: Spring Boot starts it and connects by itself.
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # Flyway owns the schema; Hibernate only checks that the entities match it.
