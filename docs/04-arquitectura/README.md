@@ -59,7 +59,7 @@ Se verifican con tests de Spring Modulith y ArchUnit: si una regla se rompe, el 
 
 - **Un módulo no importa el domain de otro.** Se referencia por id (por ejemplo, el `Origin` guarda el id del aviso).
 - **Las policies entre contextos van por domain events.** Ejemplo: Navegación publica `JobPostingShortlisted`, y Postulaciones lo escucha y ejecuta `CreateApplication`. Los events viajan en memoria, dentro de la misma API, con los application events de Spring Modulith.
-- **La IA entra solo por el módulo `ai`**, que traduce las respuestas del proveedor a nuestro lenguaje (anti-corruption layer). Cambiar de proveedor no toca otros módulos. Los modos de uso (manual, integrado y cloud) están en [ADR-003](../05-decisiones/003-ia-en-el-producto.md).
+- **La IA entra solo por el módulo `ai`**, que traduce las respuestas del proveedor a nuestro lenguaje (anti-corruption layer). Cambiar de proveedor no toca otros módulos. Los modos de uso (manual, integrado y administrado) están en [ADR-003](../05-decisiones/003-ia-en-el-producto.md).
 
 ## Datos
 

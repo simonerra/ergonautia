@@ -20,7 +20,7 @@ La IA entra en **tres modos**, todos detrás del módulo `ai` (anti-corruption l
 |---|---|---|
 | **Manual** | Ergonautia arma el prompt; la persona lo copia a su IA y pega la respuesta | Ninguno extra: usa su suscripción |
 | **Integrado** | Un botón llama al proveedor con **Spring AI**, con la API key de la persona o con **Ollama** (modelo local) | Pago por uso, o gratis con Ollama |
-| **Ergonautia Cloud** *(futuro comercial)* | Suscripción con cuota de uso; las llamadas pasan por un servicio de Ergonautia | Suscripción mensual |
+| **Administrado** *(futuro)* | Las llamadas pasan por un servicio de Ergonautia que guarda la key y entrega una cuota de uso | Según la cuota |
 
 Reglas:
 1. **Sin scraping.** Ergonautia nunca recorre portales por su cuenta. La búsqueda de ofertas usa solo la búsqueda web del proveedor de IA o fuentes oficiales (API, RSS, correos de alertas).
@@ -34,11 +34,11 @@ Reglas:
 2. IA en modo manual: valida los prompts y su valor sin costo.
 3. IA integrada: compatibilidad, CV adaptado y preparación de entrevistas.
 4. Búsqueda de ofertas con búsqueda web (Navegación).
-5. Ergonautia Cloud: solo si el producto se valida y se decide comercializar.
+5. Modo administrado: solo si más adelante se necesita.
 
 ## Consecuencias
 
 - ✅ Cada persona elige según su bolsillo; cambiar de proveedor es cambiar un adapter.
 - ✅ El modo manual entrega valor desde temprano, sin pagar API.
 - ⚠️ La búsqueda web trae duplicados y avisos antiguos: hay que filtrar y deduplicar.
-- ⚠️ Antes de comercializar, revisar con un abogado los términos del proveedor de IA y de los portales.
+- ⚠️ Antes de ofrecer la búsqueda de ofertas a otras personas, revisar los términos del proveedor de IA y de los portales.
