@@ -5,9 +5,9 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 ## 1. Avisos: domain
 
 - [x] 1.1 Red/green: `JobPosting.shortlist(company, role, url, description)` crea un aviso con los cuatro datos y un id nuevo; verifica `JobPostingTest` (escenario «Aviso con todos sus datos»)
-- [ ] 1.2 Red/green: enlace y texto son opcionales, y empresa y cargo se guardan sin espacios sobrantes; verifica `JobPostingTest`
-- [ ] 1.3 Red/green: empresa o cargo vacíos lanzan `IllegalArgumentException` con el mensaje en español; verifica `JobPostingTest`
-- [ ] 1.4 Red/green: un enlace que no empieza con `http://` o `https://` se rechaza; verifica `JobPostingTest`
+- [x] 1.2 Red/green: enlace y texto son opcionales, y empresa y cargo se guardan sin espacios sobrantes; verifica `JobPostingTest`
+- [x] 1.3 Red/green: empresa o cargo vacíos lanzan `IllegalArgumentException` con el mensaje en español; verifica `JobPostingTest`
+- [x] 1.4 Red/green: un enlace que no empieza con `http://` o `https://` se rechaza; verifica `JobPostingTest`
 
 ## 2. Avisos: caso de uso
 
