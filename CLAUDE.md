@@ -57,8 +57,16 @@ Si algo no calza en esta tabla, pregúntame dónde va.
 ## Datos
 
 - Los datos personales (base de datos, CV, exportaciones) **nunca** se suben al repositorio.
-- Los tests usan siempre una carpeta de datos temporal, nunca los datos reales.
+- Los tests usan siempre una base de datos desechable (Testcontainers), nunca los datos reales.
 
 ## Comandos
 
-*Se definen con el walking skeleton: instalar, ejecutar, testear y verificar.*
+| Qué | Comando |
+|---|---|
+| Ejecutar la API (con Docker abierto) | `cd backend && ./mvnw spring-boot:run` |
+| Ejecutar la interfaz | `cd frontend && npm install && npm start` |
+| Tests rápidos del backend: dominio y arquitectura (`*Test`, sin Docker) | `cd backend && ./mvnw test` |
+| Todos los tests del backend: además, integración con PostgreSQL (`*IT`, con Docker) | `cd backend && ./mvnw verify` |
+| Tests del frontend | `cd frontend && npm test -- --watch=false` |
+| Tests end-to-end | `cd e2e && npm test` |
+| Nueva propuesta de OpenSpec | `/openspec-propose` |

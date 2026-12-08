@@ -1,0 +1,24 @@
+schema: spec-driven
+
+context: |
+  Language: es
+  All artifacts must be written in es.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Proyecto: Ergonautia, una plataforma local-first para gestionar la búsqueda de empleo y las postulaciones.
+  Antes de proponer, lee CLAUDE.md, docs/02-dominio/01-glosario.md y docs/04-arquitectura/README.md.
+  Conceptos de teoría en inglés (aggregate, value object, command, domain event, read model); términos del negocio en español, como en el glosario.
+  Código, nombres de clases y commits en inglés. Specs, docs y UI en español.
+  Stack: ver docs/05-decisiones/002-stack-y-arquitectura.md. Monolito modular con Spring Modulith, un módulo por bounded context y hexagonal dentro de cada módulo. Domain y application son Java plano, sin Spring.
+
+rules:
+  proposal:
+    - Una proposal por user story, con el enlace a su issue de GitHub
+    - Indica el bounded context y el aggregate que toca
+    - Declara qué queda fuera de alcance
+  specs:
+    - Cada scenario se puede convertir directo en un test
+    - Si aplica una invariante del dominio, cítala por su código (R1 a R10)
+  tasks:
+    - Ordena las tareas en ciclos de TDD - test que falla, código mínimo, refactor
+    - Incluye un test e2e de Playwright cuando la story cambia la UI

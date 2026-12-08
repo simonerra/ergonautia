@@ -1,1 +1,10 @@
 legacy/
+
+# Build y dependencias
+target/
+node_modules/
+dist/
+.angular/
+test-results/
+playwright-report/
+build/

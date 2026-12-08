@@ -6,26 +6,28 @@ skinparam shadowing false
 skinparam componentStyle rectangle
 left to right direction
 
-package "Driving adapters\n(infrastructure)" #e7f5ff {
-  [ApplicationsController\nHTTP] as ctrl
+package "Inbound adapters\ninfrastructure/in" #e7f5ff {
+  [ApplicationsController\nin/web] as ctrl
   [Listener de domain events\nde otros contextos] as listen
 }
-package "Application\n(casos de uso)" #fff9db {
-  [RegisterSubmission\nScheduleInterview\n...] as uc
+package "Application" #fff9db {
+  [ListApplications\nusecase] as svc
+  [ApplicationRepository\nport/out] as pout
 }
 package "Domain" #ebfbee {
   [Application\naggregate root] as agg
-  [ApplicationRepository\nport] as port
 }
-package "Driven adapters\n(infrastructure)" #e7f5ff {
-  [JdbcApplicationRepository] as repo
+package "Outbound adapters\ninfrastructure/out" #e7f5ff {
+  [ApplicationPersistenceAdapter\nout/persistence] as adapter
+  [SpringDataApplicationRepository\nSpring Data JPA] as jpa
 }
-database "SQLite" as db
+database "PostgreSQL" as db
 
-ctrl --> uc : command
-listen --> uc : command
-uc --> agg : aplica la regla
-uc --> port : carga y guarda
-port <|.. repo : implementa
-repo --> db
+ctrl --> svc : llama
+listen --> svc : llama
+svc --> agg : aplica la regla
+svc --> pout : carga y guarda
+pout <|.. adapter : implementa
+adapter --> jpa
+jpa --> db
 @enduml

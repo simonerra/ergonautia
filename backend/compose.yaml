@@ -1,0 +1,18 @@
+# Local PostgreSQL for development. `./mvnw spring-boot:run` starts it and connects by itself.
+# The data lives in the ergonautia-data volume, never in the repository.
+name: ergonautia
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ergonautia
+      POSTGRES_USER: ergonautia
+      POSTGRES_PASSWORD: ergonautia
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ergonautia-data:/var/lib/postgresql
+
+volumes:
+  ergonautia-data:

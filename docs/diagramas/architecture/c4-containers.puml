@@ -8,13 +8,13 @@ Person(person, "Persona", "Busca trabajo y gestiona sus postulaciones")
 System_Boundary(pc, "Computador de la persona") {
   Container(web, "Web", "Angular", "Interfaz en el navegador")
   Container(api, "API", "Spring Boot", "Bounded contexts con arquitectura hexagonal. Escucha en 127.0.0.1")
-  ContainerDb(db, "Base de datos", "SQLite", "Archivo en la carpeta de datos de la persona")
+  ContainerDb(db, "Base de datos", "PostgreSQL en Docker", "Datos en un volumen de Docker")
 }
 
 System_Ext(ai, "Proveedor de IA", "Solo con permiso de la persona")
 
 Rel(person, web, "Usa")
 Rel(web, api, "Llama", "HTTP/JSON")
-Rel(api, db, "Lee y escribe", "Spring Data JDBC")
+Rel(api, db, "Lee y escribe", "Spring Data JPA")
 Rel(api, ai, "Pide evaluaciones y borradores", "HTTPS")
 @enduml
