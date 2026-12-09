@@ -21,21 +21,24 @@
 
 ### 1. El event vive en la API pública de Avisos
 
-`JobPostingShortlisted(UUID jobPostingId, String company, String role)` es un `record` en el paquete raíz `ergonautia.jobpostings`. Para Spring Modulith, el paquete raíz de un módulo es su API pública; los subpaquetes son internos.
+`JobPostingMarkedOfInterest(UUID jobPostingId, String company, String role)` es un `record` en `ergonautia.jobpostings.events`. Para Spring Modulith, los subpaquetes de un módulo son internos, salvo los que se declaran públicos como *named interface*: `events` lo hace con `@NamedInterface("events")` en su `package-info.java`.
+
+- Los events se nombran en pasado y sin sufijo: la carpeta `events` ya dice qué son.
+- *Alternativa descartada:* dejarlo en el paquete raíz, que es público por defecto. Funciona, pero la raíz se llena de archivos y no dice qué son.
 
 - Postulaciones importa solo ese record. `ArchitectureTest` falla si importa algo de `jobpostings.domain` o de `jobpostings.infrastructure`.
 - *Alternativa descartada:* un paquete `shared` con todos los events. Mezcla contextos y nadie es dueño del contrato.
 
 ### 2. El caso de uso publica el event a través de un port
 
-`ShortlistJobPosting` (en `jobpostings/application/usecase`) guarda el aviso con el port `JobPostingRepository` y publica el event con el port `DomainEventPublisher` (los dos en `jobpostings/application/port/out`). El adapter `SpringDomainEventPublisher` (en `infrastructure/out/events`) usa el `ApplicationEventPublisher` de Spring.
+`MarkJobPostingOfInterest` (en `jobpostings/application/usecase`) guarda el aviso con el port `JobPostingRepository` y publica el event con el port `DomainEventPublisher` (los dos en `jobpostings/application/port/out`). El adapter `SpringDomainEventPublisher` (en `infrastructure/out/events`) usa el `ApplicationEventPublisher` de Spring.
 
 - Así application sigue en Java plano, y en los tests unitarios el publisher es un fake que guarda los events.
 - *Alternativa descartada:* que el aggregate registre sus events (`AbstractAggregateRoot` de Spring Data). Acopla el domain a Spring.
 
 ### 3. Listener síncrono, en la misma transacción
 
-En Postulaciones, `JobPostingShortlistedListener` (en `applications/infrastructure/in/events`) escucha con `@EventListener` y llama al caso de uso `CreateApplication`. Todo corre dentro de la transacción de `ShortlistJobPosting`.
+En Postulaciones, `JobPostingMarkedOfInterestListener` (en `applications/infrastructure/in/events`) escucha con `@EventListener` y llama al caso de uso `CreateApplication`. Todo corre dentro de la transacción de `MarkJobPostingOfInterest`.
 
 - Cuando `POST /api/job-postings` responde, la postulación ya existe. La interfaz puede volver a la lista sin esperas, y el e2e es determinista.
 - Si crear la postulación falla, el aviso tampoco se guarda: no quedan avisos de interés sin postulación.
@@ -43,7 +46,7 @@ En Postulaciones, `JobPostingShortlistedListener` (en `applications/infrastructu
 
 ### 4. Origen como value object
 
-`Origin(OriginType type, UUID id)` en `applications/domain`, con `OriginType { JOB_POSTING, INVITATION }`. Nace con `Origin.jobPosting(id)`. `Application.interestedIn(origin, company, role)` reemplaza a la factory actual.
+`Origin(OriginType type, UUID id)` en `applications/domain`, con `OriginType { JOB_POSTING, INVITATION }`. Nace con `Origin.jobPosting(id)`. `Application.fromJobPosting(origin, company, role)` reemplaza a la factory actual `interestedIn`: el nombre dice de dónde nace la postulación, y más adelante tendrá su par `fromInvitation(...)`.
 
 - En la base: columnas `origin_type` y `origin_id` en `application`, con `UNIQUE (origin_type, origin_id)`.
 
