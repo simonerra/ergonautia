@@ -11,6 +11,7 @@ skinparam state {
 hide empty description
 
 state "Interesado" as Interesado
+state "Invitado" as Invitado
 state "Enviada" as Enviada : marca «sin respuesta»\n(no cambia el estado)
 state "En proceso" as EnProceso
 state "Con carta oferta" as ConCarta
@@ -24,7 +25,10 @@ state "Declinada" as Declinada #e9ecef
 state "Cerrada" as Cerrada #e9ecef
 
 [*] --> Interesado : Crear postulación\n(desde un aviso)
-[*] --> EnProceso : Crear postulación\ndesde invitación
+[*] --> Invitado : Crear postulación\ndesde invitación
+
+Invitado --> EnProceso : Aceptar invitación
+note right of Invitado : Declinar invitación:\nestado final por definir
 
 Interesado --> Enviada : Registrar envío
 Interesado --> Cerrada : Cerrar postulación

@@ -19,6 +19,10 @@ rules:
   specs:
     - Cada scenario se puede convertir directo en un test
     - Si aplica una invariante del dominio, cítala por su código (R1 a R10)
+  design:
+    - Nombra los commands y domain events nuevos; todos deben estar en el glosario antes de aprobar
+    - Si agrega una migración de base de datos, indica qué pasa con las filas que ya existen
   tasks:
-    - Ordena las tareas en ciclos de TDD - test que falla, código mínimo, refactor
+    - Ordena las tareas outside-in (double loop TDD) - primero el acceptance test que falla, luego de afuera hacia adentro (infrastructure, application, domain)
+    - Cada tarea es un ciclo de TDD - test que falla, código mínimo, refactor
     - Incluye un test e2e de Playwright cuando la story cambia la UI

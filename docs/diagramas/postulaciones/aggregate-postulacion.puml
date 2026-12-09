@@ -11,7 +11,7 @@ hide empty methods
 
 class "Postulación" as Application <<aggregate root>> {
   id
-  estado: uno de 11 fijos
+  estado: uno de 12 fijos
   sinRespuesta: sí / no
 }
 class "Envío" as Submission <<value object>> {

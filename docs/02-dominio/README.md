@@ -35,11 +35,13 @@ Ninguna por ahora.
 
 ## Pendientes para después
 
-- **Cómo se registra un aviso** (a mano, pegando el texto, o con la búsqueda web de la IA según [ADR-003](../05-decisiones/003-ia-en-el-producto.md)): son commands distintos para el mismo event «Aviso encontrado». El detalle se modela cuando se construya Navegación.
+- **Cómo se registra un aviso** (a mano, pegando el texto, o con la búsqueda web de la IA según [ADR-003](../05-decisiones/003-ia-en-el-producto.md)): son commands distintos para el mismo event «Aviso encontrado». El detalle se modela cuando se construya Avisos.
 - **Primer uso:** pedir preferencias y CV al empezar, que se pueda omitir y qué funciones quedan bloqueadas sin ellos. Va al backlog como user stories de interfaz.
 - **Crear el CV dentro de Ergonautia con plantillas y formatos.** Va al backlog del contexto Documentos.
 - **Pausar una búsqueda** (la persona ya tiene trabajo, pero no quiere cerrar todo). Se decide cuando se construya el contexto Búsqueda.
-- **Más vocabulario de marca en la interfaz** (además de «Navegación»). Se define con el diseño de la interfaz y, si un término entra al dominio, pasa primero por el glosario.
+- **Declinar una invitación:** la postulación nace como *Invitado*, pero falta decidir a qué estado final pasa si se declina. Se decide con la user story de invitaciones.
+- **Compatibilidad de una invitación:** hoy Compatibilidad vive en Avisos y evalúa avisos. Si también evalúa invitaciones, hay que ver dónde vive.
+- **Más vocabulario de marca en la interfaz** (por ejemplo, «Navegación», que dejó de ser el nombre de un contexto). Se define con el diseño de la interfaz y, si un término entra al dominio, pasa primero por el glosario.
 
 ## Próximos pasos
 

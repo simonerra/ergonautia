@@ -34,6 +34,7 @@ Lo que cambia de estado va en el **board**; el conocimiento que dura va en el **
 | Visión | `docs/01-producto/` |
 | Dominio: glosario, contextos, diseño | `docs/02-dominio/` |
 | Metodología | `docs/03-proceso/` |
+| Retrospectivas | `docs/03-proceso/retrospectives/iteration-NN.md` (una por iteration) |
 | Arquitectura | `docs/04-arquitectura/` |
 | Decisiones importantes | `docs/05-decisiones/` (un ADR por archivo) |
 | Diagramas | `docs/diagramas/<tema>/`: PlantUML (`.puml` y su `.svg`) o Excalidraw |

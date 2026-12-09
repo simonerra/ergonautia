@@ -10,12 +10,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.web.servlet.MockMvc;
 
 /** Integration test: the whole slice, from HTTP to a throwaway PostgreSQL. Runs with Failsafe in `verify`. */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
+@Sql(statements = "TRUNCATE application, job_posting") // the ITs share one database: start each test empty
 class ApplicationsApiIT {
 
     @Autowired
