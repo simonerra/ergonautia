@@ -24,8 +24,8 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 4. Postulaciones: domain
 
-- [ ] 4.1 Red/green: value object `Origin` con `Origin.jobPosting(id)`; dos orígenes con el mismo tipo e id son iguales; verifica `OriginTest`
-- [ ] 4.2 Red/green: `Application.fromJobPosting(origin, company, role)` nace en *Interesado* con su Origen; reemplaza la factory `interestedIn` y ajusta `ApplicationTest`
+- [x] 4.1 Red/green: value object `Origin` con `Origin.jobPosting(id)`; dos orígenes con el mismo tipo e id son iguales; verifica `OriginTest`
+- [x] 4.2 Red/green: `Application.fromJobPosting(jobPostingId, company, role)` nace en *Interesado* con su Origen; reemplaza la factory `interestedIn` y ajusta `ApplicationTest`
 
 ## 5. Postulaciones: caso de uso
 

@@ -47,7 +47,7 @@ En Postulaciones, `JobPostingMarkedOfInterestListener` (en `applications/infrast
 
 ### 4. Origen como value object
 
-`Origin(OriginType type, UUID id)` en `applications/domain`, con `OriginType { JOB_POSTING, INVITATION }`. Nace con `Origin.jobPosting(id)`. `Application.fromJobPosting(origin, company, role)` reemplaza a la factory actual `interestedIn`: el nombre dice de dónde nace la postulación, y más adelante tendrá su par `fromInvitation(...)`.
+`Origin(OriginType type, UUID id)` en `applications/domain`, con `OriginType { JOB_POSTING, INVITATION }`. Nace con `Origin.jobPosting(id)`. `Application.fromJobPosting(jobPostingId, company, role)` reemplaza a la factory actual `interestedIn`: el nombre dice de dónde nace la postulación, y por eso recibe solo el id del aviso y arma el Origen por dentro (no se puede pasar un Origen de otro tipo). Más adelante tendrá su par `fromInvitation(...)`.
 
 - En la base: columnas `origin_type` y `origin_id` en `application`, con `UNIQUE (origin_type, origin_id)`.
 
