@@ -14,7 +14,7 @@ public final class Application {
 
     private Application(UUID id, Origin origin, String company, String role, ApplicationStatus status) {
         this.id = Objects.requireNonNull(id);
-        this.origin = origin;
+        this.origin = Objects.requireNonNull(origin);
         this.company = requireText(company, "company");
         this.role = requireText(role, "role");
         this.status = Objects.requireNonNull(status);
@@ -26,9 +26,9 @@ public final class Application {
                 ApplicationStatus.INTERESTED);
     }
 
-    /** Rebuilds an existing application from storage. The origin is not stored yet: task 6.1 adds it. */
-    public static Application restore(UUID id, String company, String role, ApplicationStatus status) {
-        return new Application(id, null, company, role, status);
+    /** Rebuilds an existing application from storage. */
+    public static Application restore(UUID id, Origin origin, String company, String role, ApplicationStatus status) {
+        return new Application(id, origin, company, role, status);
     }
 
     private static String requireText(String value, String name) {

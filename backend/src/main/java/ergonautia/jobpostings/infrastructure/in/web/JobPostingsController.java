@@ -6,6 +6,7 @@ import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,7 +21,9 @@ class JobPostingsController {
 
     private final MarkJobPostingOfInterest markJobPostingOfInterest;
 
+    /** One transaction: the job posting and its application (created by a listener) are saved together, or neither. */
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
+    @Transactional
     ResponseEntity<CreatedJobPosting> markOfInterest(@RequestBody JobPostingRequest request) {
         UUID id = markJobPostingOfInterest.execute(request.company(), request.role(), request.url(),
                 request.description());

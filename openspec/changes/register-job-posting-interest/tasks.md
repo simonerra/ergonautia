@@ -34,9 +34,9 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 6. Postulaciones: infrastructure
 
-- [ ] 6.1 Migración `V3__add_origin_to_application.sql` con `UNIQUE (origin_type, origin_id)`; actualiza `ApplicationJpaEntity` y el adapter con `save` y `existsByOrigin`; verifica que la app arranca con `ddl-auto: validate`
-- [ ] 6.2 `JobPostingMarkedOfInterestListener` (`@EventListener`) llama a `CreateApplication`, y se registra en `ApplicationsConfiguration`; verifica que `ArchitectureTest` pasa
-- [ ] 6.3 Red/green: registrar un aviso por la API deja su postulación en `GET /api/applications` en estado `INTERESTED`; verifica `RegisterJobPostingFlowIT`
+- [x] 6.1 Migración `V3__add_origin_to_application.sql` con `UNIQUE (origin_type, origin_id)`; actualiza `ApplicationJpaEntity` y el adapter con `save` y `existsByOrigin`; verifica que la app arranca con `ddl-auto: validate`
+- [x] 6.2 `JobPostingMarkedOfInterestListener` (`@EventListener`) llama a `CreateApplication`, y se registra en `ApplicationsConfiguration`; verifica que `ArchitectureTest` pasa
+- [x] 6.3 Red/green: registrar un aviso por la API deja su postulación en `GET /api/applications` en estado `INTERESTED`; verifica `RegisterJobPostingFlowIT`
 - [ ] 6.4 Actualiza `api/openapi.yaml` y agrega «Registrar aviso» a la colección de Postman; verifica que la petición de Postman responde `201`
 
 ## 7. Frontend

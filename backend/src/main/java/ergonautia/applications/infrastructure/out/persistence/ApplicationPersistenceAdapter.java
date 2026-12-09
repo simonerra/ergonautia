@@ -21,15 +21,16 @@ class ApplicationPersistenceAdapter implements ApplicationRepository {
 
     @Override
     public void save(Application application) {
-        throw new UnsupportedOperationException("Not yet: task 6.1 adds the origin columns");
+        repository.save(ApplicationJpaEntity.from(application));
     }
 
     @Override
     public boolean existsByOrigin(Origin origin) {
-        throw new UnsupportedOperationException("Not yet: task 6.1 adds the origin columns");
+        return repository.existsByOriginTypeAndOriginId(origin.type(), origin.id());
     }
 
     private static Application toDomain(ApplicationJpaEntity entity) {
-        return Application.restore(entity.getId(), entity.getCompany(), entity.getRole(), entity.getStatus());
+        return Application.restore(entity.getId(), new Origin(entity.getOriginType(), entity.getOriginId()),
+                entity.getCompany(), entity.getRole(), entity.getStatus());
     }
 }
