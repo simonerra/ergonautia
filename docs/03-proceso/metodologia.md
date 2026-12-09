@@ -18,6 +18,7 @@ Cómo trabajamos en Ergonautia. El objetivo es doble: construir el producto y **
 - **Duran 1 día.** La *Iteration 0* es la preparación: visión, dominio, metodología, arquitectura, backlog y walking skeleton.
 - **Planning, al empezar:** se eligen del backlog las issues del día y se les asigna la iteration actual. Aparecen solas en el board, en *Por hacer*.
 - **Retrospective, al terminar:** tres preguntas: *¿qué funcionó?, ¿qué no?, ¿qué cambio?* Si sale un cambio concreto, se crea una issue o se ajusta este documento.
+  Cada retro queda en [`retrospectives/iteration-NN.md`](retrospectives/), a partir de la [plantilla](retrospectives/template.md).
 - **Lo que no se terminó** pasa a la iteration siguiente.
 
 ## Niveles de trabajo
@@ -53,9 +54,9 @@ Una issue está en el **backlog** cuando no tiene iteration, y está **planifica
 
 Todo lo que lleva código se especifica con **OpenSpec** (SDD): la spec vive en un solo lugar, el repositorio, y lo que no está ahí no se construye.
 
-1. **Specify.** Se crea el change en `openspec/changes/<change>/`: `proposal.md` (por qué y qué), `specs/` (requirements con sus scenarios), `design.md` (qué cambia en el dominio y en la arquitectura) y `tasks.md` (los pasos). La IA escribe el borrador; la persona lo corrige y lo **aprueba**. Si aparece un término nuevo del dominio, entra primero al [glosario](../02-dominio/01-glosario.md).
+1. **Specify.** Se crea el change en `openspec/changes/<change>/`: `proposal.md` (por qué y qué), `specs/` (requirements con sus scenarios), `design.md` (qué cambia en el dominio y en la arquitectura) y `tasks.md` (los pasos). La IA escribe el borrador; la persona lo corrige y lo **aprueba**. Si aparece un término nuevo del dominio, entra primero al [glosario](../02-dominio/01-glosario.md); antes de aprobar se revisa que cada command y domain event nuevo esté ahí.
 2. **Acceptance test.** Un scenario se convierte en un test que falla.
-3. **TDD ping-pong.** *Red → green → refactor*, cambiando de driver en cada vuelta: uno escribe el test que falla y el otro el código mínimo para que pase. Nunca se escribe código de producción sin un test que falle. Las tasks se marcan en `tasks.md` a medida que se completan.
+3. **TDD ping-pong.** *Red → green → refactor*, cambiando de driver en cada vuelta: uno escribe el test que falla y el otro el código mínimo para que pase. Se trabaja **outside-in** (*double loop TDD*): el acceptance test del paso 2 es el loop de afuera, y se baja capa por capa, *infrastructure → application → domain*, con tests unitarios hasta que pasa. Partir por lo que se ve da contexto para entender las capas de adentro. Nunca se escribe código de producción sin un test que falle. Las tasks se marcan en `tasks.md` a medida que se completan.
 4. **Archive.** El change se archiva: sus requirements pasan a `openspec/specs/`, la spec viva de lo que hace el sistema.
 5. **Review.** Pull request con su diff revisado.
 6. **Integrate.** Merge cuando se cumple la Definition of Done.
