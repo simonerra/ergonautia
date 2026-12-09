@@ -11,8 +11,8 @@ import org.junit.jupiter.params.provider.ValueSource;
 class JobPostingTest {
 
     @Test
-    void shortlistsAPostingWithAllItsData() {
-        JobPosting posting = JobPosting.shortlist("Acme", "Backend Developer", "https://acme.com/empleos/42",
+    void createsAPostingOfInterestWithAllItsData() {
+        JobPosting posting = JobPosting.ofInterest("Acme", "Backend Developer", "https://acme.com/empleos/42",
                 "Buscamos backend con Java");
 
         assertThat(posting.id()).isNotNull();
@@ -23,8 +23,8 @@ class JobPostingTest {
     }
 
     @Test
-    void shortlistsAPostingWithoutUrlOrDescription() {
-        JobPosting posting = JobPosting.shortlist("Acme", "Backend Developer", null, null);
+    void createsAPostingOfInterestWithoutUrlOrDescription() {
+        JobPosting posting = JobPosting.ofInterest("Acme", "Backend Developer", null, null);
 
         assertThat(posting.company()).isEqualTo("Acme");
         assertThat(posting.role()).isEqualTo("Backend Developer");
@@ -34,7 +34,7 @@ class JobPostingTest {
 
     @Test
     void stripsExtraSpacesFromCompanyAndRole() {
-        JobPosting posting = JobPosting.shortlist("  Acme  ", " Backend Developer ", null, null);
+        JobPosting posting = JobPosting.ofInterest("  Acme  ", " Backend Developer ", null, null);
 
         assertThat(posting.company()).isEqualTo("Acme");
         assertThat(posting.role()).isEqualTo("Backend Developer");
@@ -44,7 +44,7 @@ class JobPostingTest {
     @NullAndEmptySource
     @ValueSource(strings = "   ")
     void rejectsAPostingWithoutCompany(String company) {
-        assertThatThrownBy(() -> JobPosting.shortlist(company, "Backend Developer", null, null))
+        assertThatThrownBy(() -> JobPosting.ofInterest(company, "Backend Developer", null, null))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Falta la empresa");
     }
@@ -53,7 +53,7 @@ class JobPostingTest {
     @NullAndEmptySource
     @ValueSource(strings = "   ")
     void rejectsAPostingWithoutRole(String role) {
-        assertThatThrownBy(() -> JobPosting.shortlist("Acme", role, null, null))
+        assertThatThrownBy(() -> JobPosting.ofInterest("Acme", role, null, null))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Falta el cargo");
     }
@@ -61,21 +61,21 @@ class JobPostingTest {
     @ParameterizedTest
     @ValueSource(strings = {"acme empleos", "ftp://acme.com/empleos/42"})
     void rejectsAnInvalidUrl(String url) {
-        assertThatThrownBy(() -> JobPosting.shortlist("Acme", "Backend Developer", url, null))
+        assertThatThrownBy(() -> JobPosting.ofInterest("Acme", "Backend Developer", url, null))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("El enlace no es válido");
     }
 
     @Test
     void acceptsAnHttpUrl() {
-        JobPosting posting = JobPosting.shortlist("Acme", "Backend Developer", "http://acme.com/empleos/42", null);
+        JobPosting posting = JobPosting.ofInterest("Acme", "Backend Developer", "http://acme.com/empleos/42", null);
 
         assertThat(posting.url()).isEqualTo("http://acme.com/empleos/42");
     }
 
     @Test
     void treatsABlankUrlAsMissing() {
-        JobPosting posting = JobPosting.shortlist("Acme", "Backend Developer", "   ", null);
+        JobPosting posting = JobPosting.ofInterest("Acme", "Backend Developer", "   ", null);
 
         assertThat(posting.url()).isNull();
     }

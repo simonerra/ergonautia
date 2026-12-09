@@ -9,8 +9,8 @@ Hoy Ergonautia solo muestra una lista vacía: no hay forma de que nazca una post
 ## What Changes
 
 - **Avisos (nuevo módulo):** la persona registra un aviso de interés con empresa, cargo, enlace y texto. El aviso se guarda completo, para no perderlo si el portal lo borra.
-- **Avisos → Postulaciones:** al marcar un aviso de interés se publica el domain event `JobPostingShortlisted`. Es la policy del big picture: «un aviso se marca de interés → se crea su postulación».
-- **Postulaciones:** escucha `JobPostingShortlisted` y crea la postulación en *Interesado*, con su **Origen** apuntando al aviso. Un mismo aviso nunca genera dos postulaciones (R9).
+- **Avisos → Postulaciones:** al marcar un aviso de interés se publica el domain event `JobPostingMarkedOfInterest`. Es la policy del big picture: «un aviso se marca de interés → se crea su postulación».
+- **Postulaciones:** escucha `JobPostingMarkedOfInterest` y crea la postulación en *Interesado*, con su **Origen** apuntando al aviso. Un mismo aviso nunca genera dos postulaciones (R9).
 - **API:** `POST /api/job-postings`.
 - **Interfaz:** una pantalla para registrar el aviso, y la lista de postulaciones muestra los estados en español.
 

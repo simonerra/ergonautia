@@ -42,7 +42,7 @@ El tablero se edita en VS Code con la extensión Excalidraw (`docs/diagramas/eve
 | Exploración de avisos | Aviso encontrado | `JobPostingFound` |
 | | Compatibilidad evaluada | `FitEvaluated` |
 | | Aviso descartado | `JobPostingDiscarded` |
-| | Aviso marcado de interés | `JobPostingShortlisted` |
+| | Aviso marcado de interés | `JobPostingMarkedOfInterest` |
 | Postulación | Invitación de reclutador recibida | `RecruiterInvitationReceived` |
 | | Invitación aceptada | `RecruiterInvitationAccepted` |
 | | Invitación declinada | `RecruiterInvitationDeclined` |

@@ -19,7 +19,7 @@ public final class JobPosting {
         this.description = description;
     }
 
-    public static JobPosting shortlist(String company, String role, String url, String description) {
+    public static JobPosting ofInterest(String company, String role, String url, String description) {
         return new JobPosting(UUID.randomUUID(), required(company, "Falta la empresa"),
                 required(role, "Falta el cargo"), validUrl(url), description);
     }

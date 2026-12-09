@@ -20,6 +20,13 @@ Los términos están agrupados por [bounded context](03-bounded-contexts.md), en
 | **Portal** | `JobBoard` | Sitio donde se publican avisos (LinkedIn, Get on Board, etc.) |
 | **Compatibilidad** | `Fit` | Qué tan compatible es un aviso con la persona (alta, media, baja) y por qué |
 
+### Acciones
+
+| Acción | En código | Qué significa |
+|---|---|---|
+| **Marcar de interés** | `ofInterest`, `MarkJobPostingOfInterest`, `JobPostingMarkedOfInterest` | La persona decide que un aviso le interesa. El aviso queda *de interés* (`of interest`) y nace su postulación en estado *Interesado* (`interested`): el aviso es de interés; la persona está interesada |
+| **Descartar** | `discard`, `JobPostingDiscarded` | La persona decide que un aviso no le sirve |
+
 ## Documentos (`documents`)
 
 | Término | En código | Qué significa |
