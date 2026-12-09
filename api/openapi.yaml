@@ -8,6 +8,32 @@ servers:
 - url: http://127.0.0.1:8080
   description: Generated server url
 paths:
+  /api/job-postings:
+    post:
+      tags:
+      - job-postings-controller
+      summary: Marcar un aviso de interés
+      description: Registra el aviso y crea su postulación en estado INTERESTED.
+      operationId: markOfInterest
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JobPostingRequest"
+        required: true
+      responses:
+        "201":
+          description: Aviso registrado. El header Location apunta al aviso.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreatedJobPosting"
+        "400":
+          description: "Aviso inválido: el detalle dice qué falta, en español."
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
   /api/applications:
     get:
       tags:
@@ -24,6 +50,41 @@ paths:
                   $ref: "#/components/schemas/ApplicationSummary"
 components:
   schemas:
+    JobPostingRequest:
+      type: object
+      properties:
+        company:
+          type: string
+        role:
+          type: string
+        url:
+          type: string
+        description:
+          type: string
+    ProblemDetail:
+      type: object
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+          format: int32
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri
+        properties:
+          type: object
+          additionalProperties: {}
+    CreatedJobPosting:
+      type: object
+      properties:
+        id:
+          type: string
     ApplicationSummary:
       type: object
       properties:

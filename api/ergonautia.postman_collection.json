@@ -12,6 +12,60 @@
   ],
   "item": [
     {
+      "name": "Avisos",
+      "item": [
+        {
+          "name": "Marcar aviso de interés",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company\": \"Acme\",\n  \"role\": \"Backend Developer\",\n  \"url\": \"https://acme.com/empleos/42\",\n  \"description\": \"Buscamos backend con Java\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/job-postings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "job-postings"
+              ]
+            },
+            "description": "Registra un aviso de interés y crea su postulación en estado INTERESTED. Empresa y cargo son obligatorios; enlace y texto, opcionales. Si los datos no son válidos responde 400 con el motivo en español."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('responde 201', () => pm.response.to.have.status(201));",
+                  "pm.test('devuelve el id', () => pm.expect(pm.response.json().id).to.be.a('string'));",
+                  "pm.test('trae el header Location', () => pm.response.to.have.header('Location'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Postulaciones",
       "item": [
         {
