@@ -37,13 +37,14 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 - [x] 6.1 Migración `V3__add_origin_to_application.sql` con `UNIQUE (origin_type, origin_id)`; actualiza `ApplicationJpaEntity` y el adapter con `save` y `existsByOrigin`; verifica que la app arranca con `ddl-auto: validate`
 - [x] 6.2 `JobPostingMarkedOfInterestListener` (`@EventListener`) llama a `CreateApplication`, y se registra en `ApplicationsConfiguration`; verifica que `ArchitectureTest` pasa
 - [x] 6.3 Red/green: registrar un aviso por la API deja su postulación en `GET /api/applications` en estado `INTERESTED`; verifica `RegisterJobPostingFlowIT`
-- [ ] 6.4 Actualiza `api/openapi.yaml` y agrega «Registrar aviso» a la colección de Postman; verifica que la petición de Postman responde `201`
+- [x] 6.4 Actualiza `api/openapi.yaml` y agrega «Registrar aviso» a la colección de Postman; verifica que la petición de Postman responde `201`
 
 ## 7. Frontend
 
-- [ ] 7.1 Red/green: `JobPostingsService.register()` hace `POST /api/job-postings`; verifica `job-postings.service.spec.ts` con `HttpTestingController`
-- [ ] 7.2 Red/green: `RegisterJobPostingPage` en `/avisos/nuevo` no envía sin empresa o cargo, y al guardar vuelve a `/`; verifica `register-job-posting-page.spec.ts`
-- [ ] 7.3 Red/green: la lista muestra el estado en español («Interesado») y un botón «Registrar aviso»; verifica `applications-page.spec.ts`
+- [x] 7.1 Red/green: `JobPostingsService.register()` hace `POST /api/job-postings`; verifica `job-postings.service.spec.ts` con `HttpTestingController`
+- [x] 7.2 Red/green: `RegisterJobPostingPage` en `/avisos/nuevo` no envía sin empresa o cargo, y al guardar vuelve a `/`; verifica `register-job-posting-page.spec.ts`
+- [x] 7.3 Red/green: la lista muestra el estado en español («Interesado») y un botón «Registrar aviso»; verifica `applications-page.spec.ts`
+- [x] 7.4 Red/green: si la API rechaza el aviso (`400`), el formulario muestra el motivo (`detail` del `ProblemDetail`) bajo el formulario y no navega; verifica `register-job-posting-page.spec.ts`
 
 ## 8. End-to-end y cierre
 
