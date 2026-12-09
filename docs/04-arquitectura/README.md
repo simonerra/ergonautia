@@ -49,6 +49,7 @@ applications/
 │   └── port/out/             Outbound ports: lo que la aplicación necesita de afuera (repository)
 └── infrastructure/
     ├── in/web/               Inbound adapters: controllers HTTP
+    ├── in/events/            Inbound adapters: escuchan domain events de otros módulos
     ├── out/persistence/      Outbound adapters: Spring Data JPA y entidades JPA
     ├── out/messaging/        Outbound adapters: publican los domain events con Spring
     └── config/               Registra los casos de uso como beans

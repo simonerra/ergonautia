@@ -48,8 +48,8 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 8. End-to-end y cierre
 
-- [ ] 8.1 Red/green: e2e «registrar un aviso y verlo en la lista»: llenar el formulario y ver «Backend Developer · Acme» con «Interesado»; verifica `npm test` en `e2e/`
-- [ ] 8.2 Actualiza el árbol de módulos en `docs/04-arquitectura/README.md` (ya existe `jobpostings`); verifica que `./mvnw verify` y todos los tests del frontend y e2e pasan
+- [x] 8.1 Red/green: e2e «registrar un aviso y verlo en la lista»: llenar el formulario y ver «Backend Developer · Acme» con «Interesado»; verifica `npm test` en `e2e/`
+- [x] 8.2 Actualiza el árbol de módulos en `docs/04-arquitectura/README.md` (ya existe `jobpostings`); verifica que `./mvnw verify` y todos los tests del frontend y e2e pasan
 
 ## Workflow follow-up
 
