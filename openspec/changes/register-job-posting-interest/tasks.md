@@ -17,8 +17,8 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 3. Avisos: infrastructure
 
-- [ ] 3.1 Migración `V2__create_job_posting.sql`, `JobPostingJpaEntity`, repository de Spring Data y `JobPostingPersistenceAdapter`; verifica que la app arranca con `ddl-auto: validate`
-- [ ] 3.2 `SpringDomainEventPublisher` y `JobPostingsConfiguration` (registra `MarkJobPostingOfInterest` como bean); verifica que `ArchitectureTest` pasa
+- [x] 3.1 Migración `V2__create_job_posting.sql`, `JobPostingJpaEntity`, repository de Spring Data y `JobPostingPersistenceAdapter`; verifica que la app arranca con `ddl-auto: validate`
+- [x] 3.2 `SpringDomainEventPublisher` y `JobPostingsConfiguration` (registra `MarkJobPostingOfInterest` como bean); verifica que `ArchitectureTest` pasa
 - [ ] 3.3 Red/green: `POST /api/job-postings` responde `201` con `Location` y el id; verifica `JobPostingsApiIT`
 - [ ] 3.4 Red/green: datos inválidos responden `400` con `ProblemDetail` y el mensaje en español; verifica `JobPostingsApiIT`
 

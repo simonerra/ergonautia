@@ -42,13 +42,15 @@ Fuente: [`hexagonal-module.puml`](../diagramas/architecture/hexagonal-module.pum
 
 ```
 applications/
-├── domain/                   Aggregate, entities, value objects, domain events
+├── events/                   Domain events que otros módulos escuchan: API pública (@NamedInterface)
+├── domain/                   Aggregate, entities, value objects
 ├── application/
 │   ├── usecase/              Un caso de uso por command o query (clases concretas)
 │   └── port/out/             Outbound ports: lo que la aplicación necesita de afuera (repository)
 └── infrastructure/
     ├── in/web/               Inbound adapters: controllers HTTP
     ├── out/persistence/      Outbound adapters: Spring Data JPA y entidades JPA
+    ├── out/messaging/        Outbound adapters: publican los domain events con Spring
     └── config/               Registra los casos de uso como beans
 ```
 

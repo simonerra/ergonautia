@@ -24,6 +24,7 @@
 `JobPostingMarkedOfInterest(UUID jobPostingId, String company, String role)` es un `record` en `ergonautia.jobpostings.events`. Para Spring Modulith, los subpaquetes de un módulo son internos, salvo los que se declaran públicos como *named interface*: `events` lo hace con `@NamedInterface("events")` en su `package-info.java`.
 
 - Los events se nombran en pasado y sin sufijo: la carpeta `events` ya dice qué son.
+- Todos los events de Avisos implementan la `sealed interface JobPostingEvent`, que lista los permitidos. El port `DomainEventPublisher` recibe `JobPostingEvent`, no `Object`: el compilador impide publicar algo que no sea un event del módulo.
 - *Alternativa descartada:* dejarlo en el paquete raíz, que es público por defecto. Funciona, pero la raíz se llena de archivos y no dice qué son.
 
 - Postulaciones importa solo ese record. `ArchitectureTest` falla si importa algo de `jobpostings.domain` o de `jobpostings.infrastructure`.
@@ -31,7 +32,7 @@
 
 ### 2. El caso de uso publica el event a través de un port
 
-`MarkJobPostingOfInterest` (en `jobpostings/application/usecase`) guarda el aviso con el port `JobPostingRepository` y publica el event con el port `DomainEventPublisher` (los dos en `jobpostings/application/port/out`). El adapter `SpringDomainEventPublisher` (en `infrastructure/out/events`) usa el `ApplicationEventPublisher` de Spring.
+`MarkJobPostingOfInterest` (en `jobpostings/application/usecase`) guarda el aviso con el port `JobPostingRepository` y publica el event con el port `DomainEventPublisher` (los dos en `jobpostings/application/port/out`). El adapter `SpringDomainEventPublisher` (en `infrastructure/out/messaging`) usa el `ApplicationEventPublisher` de Spring.
 
 - Así application sigue en Java plano, y en los tests unitarios el publisher es un fake que guarda los events.
 - *Alternativa descartada:* que el aggregate registre sus events (`AbstractAggregateRoot` de Spring Data). Acopla el domain a Spring.
