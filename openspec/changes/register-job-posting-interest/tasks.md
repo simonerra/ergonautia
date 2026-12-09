@@ -29,8 +29,8 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 5. Postulaciones: caso de uso
 
-- [ ] 5.1 Red/green: `CreateApplication` crea la postulación en *Interesado* con su Origen; verifica `CreateApplicationTest` con un repository en memoria
-- [ ] 5.2 Red/green: si ya existe una postulación con ese Origen, no crea otra (R9); verifica `CreateApplicationTest`
+- [x] 5.1 Red/green: `CreateApplication` crea la postulación en *Interesado* con su Origen; verifica `CreateApplicationTest` con un repository en memoria
+- [x] 5.2 Red/green: si ya existe una postulación con ese Origen, no crea otra (R9); verifica `CreateApplicationTest`
 
 ## 6. Postulaciones: infrastructure
 
