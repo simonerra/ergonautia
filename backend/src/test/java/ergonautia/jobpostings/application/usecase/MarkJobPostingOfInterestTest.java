@@ -3,6 +3,7 @@ package ergonautia.jobpostings.application.usecase;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import ergonautia.jobpostings.events.JobPostingEvent;
 import ergonautia.jobpostings.events.JobPostingMarkedOfInterest;
 import ergonautia.jobpostings.application.port.out.DomainEventPublisher;
 import ergonautia.jobpostings.application.port.out.JobPostingRepository;
@@ -54,10 +55,10 @@ class MarkJobPostingOfInterestTest {
     /** Fake of the outbound port: records the events instead of sending them. */
     static class RecordingEventPublisher implements DomainEventPublisher {
 
-        final List<Object> events = new ArrayList<>();
+        final List<JobPostingEvent> events = new ArrayList<>();
 
         @Override
-        public void publish(Object event) {
+        public void publish(JobPostingEvent event) {
             events.add(event);
         }
     }
