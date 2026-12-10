@@ -46,8 +46,8 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 8. End-to-end y cierre
 
-- [ ] 8.1 Red/green: e2e «definir la expectativa y verla en la lista»: registrar un aviso, definir 2500000 CLP líquido y ver «Pide $2.500.000 CLP líquido»; verifica `npm test` en `e2e/`
-- [ ] 8.2 Verificación final: `./mvnw verify`, los tests del frontend y el e2e pasan
+- [x] 8.1 Red/green: e2e «definir la expectativa y verla en la lista»: registrar un aviso, definir 2500000 CLP líquido y ver «Pide $2.500.000 CLP líquido»; verifica `npm test` en `e2e/`
+- [x] 8.2 Verificación final: `./mvnw verify`, los tests del frontend y el e2e pasan
 
 ## Al terminar
 
