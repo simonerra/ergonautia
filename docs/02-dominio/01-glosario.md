@@ -47,6 +47,7 @@ Los términos están agrupados por [bounded context](03-bounded-contexts.md), en
 | **Origen** | `Origin` | De dónde nace una postulación: un aviso (del contexto Avisos) o una invitación (que vive dentro de la postulación) |
 | **Invitación** | `RecruiterInvitation` | Un reclutador contacta a la persona para sumarla a un proceso, sin que ella haya postulado. Crea una postulación en estado *Invitado* |
 | **Envío** | `Submission` | Cuándo y por qué canal se envió una postulación |
+| **Canal** | `channel` | Por dónde se envió una postulación: el portal, el sitio de la empresa, un correo al reclutador, etc. Es parte del envío |
 | **CV enviado** | `SubmittedResume` | El CV que se envió en una postulación: el CV base o uno adaptado, en la versión exacta que se envió |
 | **Expectativa de sueldo** | `SalaryExpectation` | El sueldo mensual que la persona pide en una postulación: monto, moneda y si es bruto o líquido |
 | **Moneda** | `Currency` | En qué moneda está un monto de sueldo: por ahora CLP (peso chileno) o USD (dólar) |
@@ -58,6 +59,7 @@ Los términos están agrupados por [bounded context](03-bounded-contexts.md), en
 | Acción | En código | Qué significa |
 |---|---|---|
 | **Definir expectativa de sueldo** | `setSalaryExpectation`, `SetSalaryExpectation`, `SalaryExpectationSet` | La persona define o cambia lo que pide de sueldo en una postulación. La nueva reemplaza a la anterior |
+| **Registrar envío** | `submit`, `RegisterSubmission`, `ApplicationSubmitted` | La persona registra que envió una postulación, con su fecha y canal. La postulación pasa de *Interesado* a *Enviada* (`submitted`) |
 
 ### Proceso de selección
 
