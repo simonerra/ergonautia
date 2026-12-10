@@ -1,11 +1,10 @@
 # Tasks
 
-Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código mínimo para que pase), **refactor**. Rotamos driver y navigator en cada ciclo (ping-pong). Vamos **outside-in**: primero el acceptance test que falla y después bajamos *infrastructure → application → domain*.
+Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código mínimo para que pase), **refactor**. Rotamos driver y navigator en cada ciclo (ping-pong). Marcamos cada tarea de este archivo al terminarla y hacemos un commit por grupo de tareas. Vamos **outside-in**: primero el acceptance test que falla y después bajamos *infrastructure → application → domain*.
 
 ## Antes de empezar
 
 - [ ] Gestión: la #20 en la iteración actual y en *En curso* (WIP limit de 1) en GitHub Projects, y trabajar en la branch `20-expectativa-de-sueldo`.
-- [ ] Durante todo el trabajo: marcar cada tarea de este archivo al terminarla y hacer un commit por grupo de tareas.
 
 ## 1. Acceptance test (loop de afuera)
 
