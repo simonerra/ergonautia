@@ -12,13 +12,13 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 2. Backend: web (infrastructure)
 
-- [ ] 2.1 Red/green: `ApplicationsController` expone `POST /{id}/submission` (body `SubmissionRequest` en `dto`) y llama a `RegisterSubmission`; verifica `ApplicationsControllerTest` (`204` y la llamada con los datos)
-- [ ] 2.2 Red/green: el body inválido (sin fecha o sin canal) responde `400`, y `IllegalStateException` → `409` y `ApplicationNotFoundException` → `404` ya funcionan para este endpoint; verifica `ApplicationsControllerTest`
+- [x] 2.1 Red/green: `ApplicationsController` expone `POST /{id}/submission` (body `SubmissionRequest` en `dto`) y llama a `RegisterSubmission`; verifica `ApplicationsControllerTest` (`204` y la llamada con los datos)
+- [x] 2.2 Red/green: el body inválido (sin fecha o sin canal) responde `400`, y `IllegalStateException` → `409` y `ApplicationNotFoundException` → `404` ya funcionan para este endpoint; verifica `ApplicationsControllerTest`
 
 ## 3. Backend: caso de uso (application)
 
-- [ ] 3.1 Red/green: `RegisterSubmission` busca la postulación, registra el envío con la fecha de un `Clock` y la guarda; verifica `RegisterSubmissionTest` con un repository en memoria y `Clock.fixed`
-- [ ] 3.2 Red/green: un id desconocido lanza `ApplicationNotFoundException` y no guarda nada; verifica `RegisterSubmissionTest`
+- [x] 3.1 Red/green: `RegisterSubmission` busca la postulación, registra el envío con la fecha de un `Clock` y la guarda; verifica `RegisterSubmissionTest` con un repository en memoria y `Clock.fixed`
+- [x] 3.2 Red/green: un id desconocido lanza `ApplicationNotFoundException` y no guarda nada; verifica `RegisterSubmissionTest`
 
 ## 4. Backend: domain
 
