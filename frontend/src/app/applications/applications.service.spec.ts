@@ -1,0 +1,28 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { ApplicationsService } from './applications.service';
+
+describe('ApplicationsService', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+  });
+
+  it('sets the salary expectation with PUT /api/applications/{id}/salary-expectation', () => {
+    const service = TestBed.inject(ApplicationsService);
+    const http = TestBed.inject(HttpTestingController);
+    const expectation = { amount: 2500000, currency: 'CLP', basis: 'NET' } as const;
+    let done = false;
+
+    service.setSalaryExpectation('42', expectation).subscribe(() => (done = true));
+
+    const request = http.expectOne('/api/applications/42/salary-expectation');
+    expect(request.request.method).toBe('PUT');
+    expect(request.request.body).toEqual(expectation);
+    request.flush(null, { status: 204, statusText: 'No Content' });
+    expect(done).toBe(true);
+    http.verify();
+  });
+});

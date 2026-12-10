@@ -48,8 +48,16 @@ Los términos están agrupados por [bounded context](03-bounded-contexts.md), en
 | **Invitación** | `RecruiterInvitation` | Un reclutador contacta a la persona para sumarla a un proceso, sin que ella haya postulado. Crea una postulación en estado *Invitado* |
 | **Envío** | `Submission` | Cuándo y por qué canal se envió una postulación |
 | **CV enviado** | `SubmittedResume` | El CV que se envió en una postulación: el CV base o uno adaptado, en la versión exacta que se envió |
-| **Expectativa de sueldo** | `SalaryExpectation` | El sueldo que la persona pide en una postulación |
+| **Expectativa de sueldo** | `SalaryExpectation` | El sueldo mensual que la persona pide en una postulación: monto, moneda y si es bruto o líquido |
+| **Moneda** | `Currency` | En qué moneda está un monto de sueldo: por ahora CLP (peso chileno) o USD (dólar) |
+| **Bruto / líquido** | `SalaryBasis` (`GROSS` / `NET`) | Si el monto de una expectativa de sueldo es antes (bruto) o después (líquido) de descuentos legales |
 | **Adjunto** | `Attachment` | Un archivo o nota que pertenece a una postulación: la prueba técnica entregada, pantallazos de conversaciones, las respuestas enviadas en el formulario |
+
+### Acciones
+
+| Acción | En código | Qué significa |
+|---|---|---|
+| **Definir expectativa de sueldo** | `setSalaryExpectation`, `SetSalaryExpectation`, `SalaryExpectationSet` | La persona define o cambia lo que pide de sueldo en una postulación. La nueva reemplaza a la anterior |
 
 ### Proceso de selección
 

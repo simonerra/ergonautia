@@ -17,3 +17,10 @@ export const applicationStatusLabels: Record<string, string> = {
 export function applicationStatusLabel(status: string): string {
   return applicationStatusLabels[status] ?? status;
 }
+
+const finalStatuses = ['HIRED', 'REJECTED', 'CANCELLED', 'WITHDRAWN', 'OFFER_DECLINED', 'CLOSED'];
+
+/** A finished application accepts no more changes (R1). */
+export function isFinalStatus(status: string): boolean {
+  return finalStatuses.includes(status);
+}

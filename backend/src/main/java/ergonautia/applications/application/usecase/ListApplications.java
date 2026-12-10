@@ -1,6 +1,7 @@
 package ergonautia.applications.application.usecase;
 
 import ergonautia.applications.application.port.out.ApplicationRepository;
+import ergonautia.applications.application.readmodel.ApplicationSummary;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 

@@ -2,7 +2,10 @@ package ergonautia.applications.infrastructure.out.persistence;
 
 import ergonautia.applications.domain.Application;
 import ergonautia.applications.domain.ApplicationStatus;
-import ergonautia.applications.domain.OriginType;
+import ergonautia.applications.domain.origin.OriginType;
+import ergonautia.applications.domain.salary.Currency;
+import ergonautia.applications.domain.salary.SalaryBasis;
+import ergonautia.applications.domain.salary.SalaryExpectation;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -41,11 +44,34 @@ class ApplicationJpaEntity {
     @Enumerated(EnumType.STRING)
     private ApplicationStatus status;
 
+    @Column(name = "salary_amount")
+    private Long salaryAmount;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "salary_currency")
+    private Currency salaryCurrency;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "salary_basis")
+    private SalaryBasis salaryBasis;
+
     @Column(name = "created_at", insertable = false, updatable = false)
     private Instant createdAt;
 
     static ApplicationJpaEntity from(Application application) {
+        SalaryExpectation expectation = application.salaryExpectation();
         return new ApplicationJpaEntity(application.id(), application.origin().type(), application.origin().id(),
-                application.company(), application.role(), application.status(), null);
+                application.company(), application.role(), application.status(),
+                expectation == null ? null : expectation.amount(),
+                expectation == null ? null : expectation.currency(),
+                expectation == null ? null : expectation.basis(), null);
+    }
+
+    /** The stored expectation, or null when the person has not defined one. */
+    SalaryExpectation salaryExpectation() {
+        if (salaryAmount == null) {
+            return null;
+        }
+        return new SalaryExpectation(salaryAmount, salaryCurrency, salaryBasis);
     }
 }

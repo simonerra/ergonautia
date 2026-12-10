@@ -41,4 +41,68 @@ describe('ApplicationsPage', () => {
     const link = (fixture.nativeElement as HTMLElement).querySelector<HTMLAnchorElement>('a[href="/avisos/nuevo"]');
     expect(link?.textContent).toContain('Registrar aviso');
   });
+
+  it('offers to define the salary expectation only in applications that are not finished', async () => {
+    const fixture = TestBed.createComponent(ApplicationsPage);
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/applications')
+      .flush([
+        { id: '1', company: 'Acme', role: 'Backend Developer', status: 'INTERESTED', salaryExpectation: null },
+        { id: '2', company: 'Globex', role: 'Frontend Developer', status: 'REJECTED', salaryExpectation: null },
+      ]);
+    await fixture.whenStable();
+
+    const page = fixture.nativeElement as HTMLElement;
+    const open = page.querySelector<HTMLAnchorElement>('a[href="/postulaciones/1/expectativa-sueldo"]');
+    expect(open?.textContent).toContain('Expectativa de sueldo');
+    expect(page.querySelector('a[href="/postulaciones/2/expectativa-sueldo"]')).toBeNull();
+  });
+
+  it('shows what the person asks for when the application has a salary expectation', async () => {
+    const fixture = TestBed.createComponent(ApplicationsPage);
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/applications')
+      .flush([
+        {
+          id: '1',
+          company: 'Acme',
+          role: 'Backend Developer',
+          status: 'INTERESTED',
+          salaryExpectation: { amount: 2500000, currency: 'CLP', basis: 'NET' },
+        },
+      ]);
+    await fixture.whenStable();
+
+    const item = (fixture.nativeElement as HTMLElement).querySelector('li')!;
+    expect(item.textContent).toContain('Pide $2.500.000 CLP líquido');
+  });
+
+  it('shows the gross basis when the salary expectation is gross', async () => {
+    const fixture = TestBed.createComponent(ApplicationsPage);
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/applications')
+      .flush([
+        {
+          id: '1',
+          company: 'Acme',
+          role: 'Backend Developer',
+          status: 'INTERESTED',
+          salaryExpectation: { amount: 3500000, currency: 'USD', basis: 'GROSS' },
+        },
+      ]);
+    await fixture.whenStable();
+
+    const item = (fixture.nativeElement as HTMLElement).querySelector('li')!;
+    expect(item.textContent).toContain('Pide $3.500.000 USD bruto');
+  });
+
+  it('does not say what the person asks for when there is no salary expectation', async () => {
+    const fixture = TestBed.createComponent(ApplicationsPage);
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/applications')
+      .flush([{ id: '1', company: 'Acme', role: 'Backend Developer', status: 'INTERESTED', salaryExpectation: null }]);
+    await fixture.whenStable();
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('li')!.textContent).not.toContain('Pide');
+  });
 });

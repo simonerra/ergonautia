@@ -3,6 +3,7 @@ package ergonautia.applications.infrastructure.config;
 import ergonautia.applications.application.port.out.ApplicationRepository;
 import ergonautia.applications.application.usecase.CreateApplication;
 import ergonautia.applications.application.usecase.ListApplications;
+import ergonautia.applications.application.usecase.SetSalaryExpectation;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -18,5 +19,10 @@ class ApplicationsConfiguration {
     @Bean
     CreateApplication createApplication(ApplicationRepository repository) {
         return new CreateApplication(repository);
+    }
+
+    @Bean
+    SetSalaryExpectation setSalaryExpectation(ApplicationRepository repository) {
+        return new SetSalaryExpectation(repository);
     }
 }

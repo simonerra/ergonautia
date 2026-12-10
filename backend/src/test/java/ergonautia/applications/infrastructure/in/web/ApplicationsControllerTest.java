@@ -1,0 +1,103 @@
+package ergonautia.applications.infrastructure.in.web;
+
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.verify;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import ergonautia.applications.application.exception.ApplicationNotFoundException;
+import ergonautia.applications.application.usecase.ListApplications;
+import ergonautia.applications.application.usecase.SetSalaryExpectation;
+import ergonautia.applications.domain.salary.Currency;
+import ergonautia.applications.domain.salary.SalaryBasis;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
+
+/** The web adapter alone: it translates HTTP into a call to the use case. No Docker, no database. */
+@WebMvcTest(ApplicationsController.class)
+class ApplicationsControllerTest {
+
+    @Autowired
+    MockMvc mvc;
+
+    @MockitoBean
+    ListApplications listApplications;
+
+    @MockitoBean
+    SetSalaryExpectation setSalaryExpectation;
+
+    @Test
+    void putSalaryExpectationCallsTheUseCaseAndRespondsNoContent() throws Exception {
+        UUID id = UUID.randomUUID();
+
+        mvc.perform(put("/api/applications/{id}/salary-expectation", id)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                { "amount": 2500000, "currency": "CLP", "basis": "NET" }
+                                """))
+                .andExpect(status().isNoContent());
+
+        verify(setSalaryExpectation).execute(id, 2_500_000L, Currency.CLP, SalaryBasis.NET);
+    }
+
+    @Test
+    void anInvalidSalaryExpectationIsABadRequestWithTheDomainMessage() throws Exception {
+        UUID id = UUID.randomUUID();
+        doThrow(new IllegalArgumentException("El monto debe ser mayor que cero"))
+                .when(setSalaryExpectation).execute(id, 0L, Currency.CLP, SalaryBasis.NET);
+
+        putSalaryExpectation(id, """
+                { "amount": 0, "currency": "CLP", "basis": "NET" }
+                """)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("El monto debe ser mayor que cero"));
+    }
+
+    @Test
+    void aBodyThatCannotBeReadIsABadRequestInSpanish() throws Exception {
+        putSalaryExpectation(UUID.randomUUID(), """
+                { "amount": 2500000, "currency": "EUR", "basis": "NET" }
+                """)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("El cuerpo de la petición no es válido"));
+    }
+
+    @Test
+    void aFinishedApplicationIsAConflictWithTheDomainMessage() throws Exception {
+        UUID id = UUID.randomUUID();
+        doThrow(new IllegalStateException("La postulación está terminada"))
+                .when(setSalaryExpectation).execute(id, 2_500_000L, Currency.CLP, SalaryBasis.NET);
+
+        putSalaryExpectation(id, """
+                { "amount": 2500000, "currency": "CLP", "basis": "NET" }
+                """)
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail").value("La postulación está terminada"));
+    }
+
+    @Test
+    void anUnknownApplicationIsNotFound() throws Exception {
+        UUID id = UUID.randomUUID();
+        doThrow(new ApplicationNotFoundException(id))
+                .when(setSalaryExpectation).execute(id, 2_500_000L, Currency.CLP, SalaryBasis.NET);
+
+        putSalaryExpectation(id, """
+                { "amount": 2500000, "currency": "CLP", "basis": "NET" }
+                """)
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("No existe la postulación " + id));
+    }
+
+    private ResultActions putSalaryExpectation(UUID id, String body) throws Exception {
+        return mvc.perform(put("/api/applications/{id}/salary-expectation", id)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body));
+    }
+}

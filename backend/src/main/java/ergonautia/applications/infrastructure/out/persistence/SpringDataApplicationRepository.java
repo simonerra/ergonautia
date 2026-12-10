@@ -1,6 +1,6 @@
 package ergonautia.applications.infrastructure.out.persistence;
 
-import ergonautia.applications.domain.OriginType;
+import ergonautia.applications.domain.origin.OriginType;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;

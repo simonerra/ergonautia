@@ -2,7 +2,7 @@ package ergonautia.applications.application.usecase;
 
 import ergonautia.applications.application.port.out.ApplicationRepository;
 import ergonautia.applications.domain.Application;
-import ergonautia.applications.domain.Origin;
+import ergonautia.applications.domain.origin.Origin;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 

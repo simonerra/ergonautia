@@ -1,4 +1,4 @@
-package ergonautia.applications.domain;
+package ergonautia.applications.domain.origin;
 
 /** Where an application comes from. */
 public enum OriginType {

@@ -1,4 +1,4 @@
-package ergonautia.applications.domain;
+package ergonautia.applications.domain.origin;
 
 import java.util.Objects;
 import java.util.UUID;
