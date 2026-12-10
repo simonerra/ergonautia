@@ -58,8 +58,17 @@ public final class Application {
         this.salaryExpectation = salaryExpectation;
     }
 
-    /** Registers that the application was sent. The rules (date, once only) come with the domain tests. */
+    /**
+     * Registers that the application was sent: only once, from interested (R2), and never with a future date.
+     * It changes the status and stores the submission together, or neither.
+     */
     public void submit(Submission submission, LocalDate today) {
+        if (this.status != ApplicationStatus.INTERESTED) {
+            throw new IllegalStateException("La postulación ya fue enviada");
+        }
+        if (submission.submittedOn().isAfter(today)) {
+            throw new IllegalArgumentException("La fecha de envío no puede ser futura");
+        }
         this.submission = submission;
         this.status = ApplicationStatus.SUBMITTED;
     }

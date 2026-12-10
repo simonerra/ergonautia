@@ -7,6 +7,8 @@ import ergonautia.applications.domain.origin.Origin;
 import ergonautia.applications.domain.salary.Currency;
 import ergonautia.applications.domain.salary.SalaryBasis;
 import ergonautia.applications.domain.salary.SalaryExpectation;
+import ergonautia.applications.domain.submission.Submission;
+import java.time.LocalDate;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
@@ -69,5 +71,54 @@ class ApplicationTest {
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessage("La postulación está terminada");
         assertThat(application.salaryExpectation()).isNull();
+    }
+
+    private static final LocalDate TODAY = LocalDate.of(2026, 12, 10);
+
+    @Test
+    void submitMovesAnInterestedApplicationToSubmittedWithItsSubmission() {
+        Application application = Application.fromJobPosting(jobPostingId, "Acme", "Backend Developer");
+        Submission submission = new Submission(LocalDate.of(2026, 12, 9), "LinkedIn");
+
+        application.submit(submission, TODAY);
+
+        assertThat(application.status()).isEqualTo(ApplicationStatus.SUBMITTED);
+        assertThat(application.submission()).isEqualTo(submission);
+    }
+
+    @Test
+    void submitAcceptsAPastDateAndToday() {
+        Application past = Application.fromJobPosting(jobPostingId, "Acme", "Backend Developer");
+        Application today = Application.fromJobPosting(jobPostingId, "Acme", "Backend Developer");
+
+        past.submit(new Submission(LocalDate.of(2026, 12, 1), "LinkedIn"), TODAY);
+        today.submit(new Submission(TODAY, "LinkedIn"), TODAY);
+
+        assertThat(past.status()).isEqualTo(ApplicationStatus.SUBMITTED);
+        assertThat(today.status()).isEqualTo(ApplicationStatus.SUBMITTED);
+    }
+
+    @Test
+    void submitRejectsAFutureDateAndTheApplicationStaysTheSame() {
+        Application application = Application.fromJobPosting(jobPostingId, "Acme", "Backend Developer");
+
+        assertThatThrownBy(() -> application.submit(new Submission(LocalDate.of(2026, 12, 11), "LinkedIn"), TODAY))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("La fecha de envío no puede ser futura");
+        assertThat(application.status()).isEqualTo(ApplicationStatus.INTERESTED);
+        assertThat(application.submission()).isNull();
+    }
+
+    @Test
+    void aSecondSubmissionIsRejectedAndTheFirstOneStays() {
+        Application application = Application.fromJobPosting(jobPostingId, "Acme", "Backend Developer");
+        Submission first = new Submission(LocalDate.of(2026, 12, 9), "LinkedIn");
+        application.submit(first, TODAY);
+
+        assertThatThrownBy(() -> application.submit(new Submission(TODAY, "Correo"), TODAY))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessage("La postulación ya fue enviada");
+        assertThat(application.submission()).isEqualTo(first);
+        assertThat(application.status()).isEqualTo(ApplicationStatus.SUBMITTED);
     }
 }
