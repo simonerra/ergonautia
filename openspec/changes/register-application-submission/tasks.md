@@ -28,8 +28,8 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 5. Base de datos y persistencia
 
-- [ ] 5.1 [datos] Migración `V5__add_submission_to_application.sql` (columnas nullable, con un `CHECK` de que las dos son nulas o las dos tienen valor); `ApplicationJpaEntity` y adapter con el envío (`restore(...)` con `submission`); `Clock` como bean y `RegisterSubmission` en `ApplicationsConfiguration`; verifica que `RegisterSubmissionFlowIT` (1.1) pasa a verde y que `ArchitectureTest` pasa
-- [ ] 5.2 [datos] Filas existentes: la app arranca sobre la base de desarrollo que ya tiene postulaciones, sin borrarla, y ellas quedan con el envío en `NULL`; verifica a mano con `./mvnw spring-boot:run` y `GET /api/applications`
+- [x] 5.1 [datos] Migración `V5__add_submission_to_application.sql` (columnas nullable, con un `CHECK` de que las dos son nulas o las dos tienen valor); `ApplicationJpaEntity` y adapter con el envío (`restore(...)` con `submission`); `Clock` como bean y `RegisterSubmission` en `ApplicationsConfiguration`; verifica que `RegisterSubmissionFlowIT` (1.1) pasa a verde y que `ArchitectureTest` pasa
+- [x] 5.2 [datos] Filas existentes: la app arranca sobre la base de desarrollo que ya tiene postulaciones, sin borrarla, y ellas quedan con el envío en `NULL`; verifica a mano con `./mvnw spring-boot:run` y `GET /api/applications`
 
 ## 6. Contrato de la API y documentación
 
