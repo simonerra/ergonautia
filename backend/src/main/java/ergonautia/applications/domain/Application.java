@@ -15,23 +15,26 @@ public final class Application {
     private final ApplicationStatus status;
     private SalaryExpectation salaryExpectation;
 
-    private Application(UUID id, Origin origin, String company, String role, ApplicationStatus status) {
+    private Application(UUID id, Origin origin, String company, String role, ApplicationStatus status,
+            SalaryExpectation salaryExpectation) {
         this.id = Objects.requireNonNull(id);
         this.origin = Objects.requireNonNull(origin);
         this.company = requireText(company, "company");
         this.role = requireText(role, "role");
         this.status = Objects.requireNonNull(status);
+        this.salaryExpectation = salaryExpectation;
     }
 
     /** A new application, born from a job posting of interest: it always starts interested. */
     public static Application fromJobPosting(UUID jobPostingId, String company, String role) {
         return new Application(UUID.randomUUID(), Origin.jobPosting(jobPostingId), company, role,
-                ApplicationStatus.INTERESTED);
+                ApplicationStatus.INTERESTED, null);
     }
 
     /** Rebuilds an existing application from storage. */
-    public static Application restore(UUID id, Origin origin, String company, String role, ApplicationStatus status) {
-        return new Application(id, origin, company, role, status);
+    public static Application restore(UUID id, Origin origin, String company, String role, ApplicationStatus status,
+            SalaryExpectation salaryExpectation) {
+        return new Application(id, origin, company, role, status, salaryExpectation);
     }
 
     private static String requireText(String value, String name) {

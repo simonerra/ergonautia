@@ -23,7 +23,7 @@ class ApplicationPersistenceAdapter implements ApplicationRepository {
 
     @Override
     public Optional<Application> findById(UUID id) {
-        throw new UnsupportedOperationException("Driven by SetSalaryExpectationFlowIT (task 5.1)");
+        return repository.findById(id).map(ApplicationPersistenceAdapter::toDomain);
     }
 
     @Override
@@ -38,6 +38,6 @@ class ApplicationPersistenceAdapter implements ApplicationRepository {
 
     private static Application toDomain(ApplicationJpaEntity entity) {
         return Application.restore(entity.getId(), new Origin(entity.getOriginType(), entity.getOriginId()),
-                entity.getCompany(), entity.getRole(), entity.getStatus());
+                entity.getCompany(), entity.getRole(), entity.getStatus(), entity.salaryExpectation());
     }
 }

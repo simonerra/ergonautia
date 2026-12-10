@@ -62,7 +62,7 @@ class ApplicationTest {
     @Test
     void rejectsTheSalaryExpectationInAFinalStatus() {
         Application application = Application.restore(UUID.randomUUID(), Origin.jobPosting(jobPostingId), "Acme",
-                "Backend Developer", ApplicationStatus.REJECTED);
+                "Backend Developer", ApplicationStatus.REJECTED, null);
 
         assertThatThrownBy(() -> application
                 .setSalaryExpectation(new SalaryExpectation(2_500_000, Currency.CLP, SalaryBasis.NET)))
