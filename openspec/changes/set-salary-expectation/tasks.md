@@ -51,10 +51,12 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## Al terminar
 
-En el orden en que ocurre:
+En el orden en que ocurre. El archivo va **antes** del PR: así el cambio en `openspec/specs/` se revisa junto con el código, y al hacer el merge la spec vigente ya está al día.
 
-- [ ] `/openspec-verify-change` para revisar que lo implementado calza con la spec (OpenSpec).
-- [ ] Abrir el PR desde `20-expectativa-de-sueldo` a `main` con `Closes #20`, y enlazar este change en la issue #20 (la issue lleva solo la frase de la story y el enlace). En GitHub Projects, la #20 pasa a *En revisión*.
+- [x] `/openspec-verify-change` para revisar que lo implementado calza con la spec (OpenSpec).
+- [x] Ajustar `design.md` a la estructura final del código (carpetas `domain/salary`, `readmodel`, `exception`, `dto` y `api`).
+- [ ] Archivar el change con `/openspec-archive`: sus requirements pasan a `openspec/specs/` y el change a `openspec/changes/archive/` (OpenSpec).
+- [ ] Hacer el commit del archivo y el push de `20-expectativa-de-sueldo` (Git).
+- [ ] Abrir el PR a `main` con `Closes #20` y enlazar el change archivado en la issue #20 (la issue lleva solo la frase de la story y el enlace). En GitHub Projects, la #20 pasa a *En revisión*.
 - [ ] Revisar el diff y los checks, y hacer el merge (borra la branch). La issue se cierra sola y pasa a *Terminado*; si no, moverla.
-- [ ] Después del merge: archivar el change con `/openspec-archive`, para que sus requirements pasen a `openspec/specs/`.
 - [ ] Si no terminó en la iteración: pasa a la siguiente y se anota en la retro.

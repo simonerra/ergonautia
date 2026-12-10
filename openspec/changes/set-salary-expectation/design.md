@@ -30,7 +30,7 @@
 
 ### 1. Expectativa de sueldo como value object
 
-`SalaryExpectation(long amount, Currency currency, SalaryBasis basis)` es un `record` en `applications/domain`, con `enum Currency { CLP, USD }` y `enum SalaryBasis { GROSS, NET }`. Valida que el monto sea mayor que cero y que la moneda y la base no sean nulas.
+`SalaryExpectation(long amount, Currency currency, SalaryBasis basis)` es un `record` en `applications/domain/salary`, con `enum Currency { CLP, USD }` y `enum SalaryBasis { GROSS, NET }`. Valida que el monto sea mayor que cero y que la moneda y la base no sean nulas.
 
 - Es un value object: para cambiarlo se reemplaza entero, como dice el [diseño del aggregate](../../../docs/02-dominio/04-postulaciones.md).
 - **Monto entero (`long`)** en la unidad de la moneda (pesos o dólares), sin decimales: nadie pide sueldo con centavos. *Alternativa:* `BigDecimal` o `javax.money`; más correcto para cálculos, pero aquí solo se guarda y se muestra.
@@ -52,15 +52,15 @@ Si la postulación está en un estado final (`status.isFinal()`), `setSalaryExpe
 
 ### 4. Caso de uso y port
 
-`SetSalaryExpectation.execute(UUID applicationId, long amount, Currency currency, SalaryBasis basis)`: busca con el nuevo `ApplicationRepository.findById`, llama a `setSalaryExpectation` y guarda. Si no existe, lanza `ApplicationNotFoundException` (en `application/usecase`).
+`SetSalaryExpectation.execute(UUID applicationId, long amount, Currency currency, SalaryBasis basis)`: busca con el nuevo `ApplicationRepository.findById`, llama a `setSalaryExpectation` y guarda. Si no existe, lanza `ApplicationNotFoundException` (en `application/exception`).
 
 ### 5. API
 
 `PUT /api/applications/{id}/salary-expectation` con `{ "amount": 2500000, "currency": "CLP", "basis": "NET" }` → `204 No Content`.
 
 - `PUT` porque reemplaza un recurso completo y es idempotente: mandarlo dos veces deja lo mismo.
-- Errores con `ProblemDetail` en un nuevo `ApplicationsErrorHandler`: `IllegalArgumentException` → `400`, `IllegalStateException` → `409`, `ApplicationNotFoundException` → `404`. Una moneda o base desconocida (no deserializa) → `400`.
-- `ApplicationSummary` agrega `salaryExpectation` (`{ amount, currency, basis }` o `null`), para que la lista la muestre.
+- El cuerpo de la petición vive en `in/web/dto` y la documentación OpenAPI, en la interfaz `in/web/api/ApplicationsApi`. Errores con `ProblemDetail` en un nuevo `ApplicationsErrorHandler`: `IllegalArgumentException` → `400`, `IllegalStateException` → `409`, `ApplicationNotFoundException` → `404`. Una moneda o base desconocida (no deserializa) → `400`.
+- `ApplicationSummary` (en `application/readmodel`) agrega `salaryExpectation` (`{ amount, currency, basis }` o `null`), para que la lista la muestre.
 
 ### 6. Frontend
 
