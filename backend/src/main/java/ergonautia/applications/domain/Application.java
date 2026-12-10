@@ -1,5 +1,7 @@
 package ergonautia.applications.domain;
 
+import ergonautia.applications.domain.origin.Origin;
+import ergonautia.applications.domain.salary.SalaryExpectation;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -11,6 +13,7 @@ public final class Application {
     private final String company;
     private final String role;
     private final ApplicationStatus status;
+    private SalaryExpectation salaryExpectation;
 
     private Application(UUID id, Origin origin, String company, String role, ApplicationStatus status) {
         this.id = Objects.requireNonNull(id);
@@ -38,9 +41,15 @@ public final class Application {
         return value.strip();
     }
 
+    /** Defines what the person asks for in this application; a new expectation replaces the previous one. */
+    public void setSalaryExpectation(SalaryExpectation salaryExpectation) {
+        this.salaryExpectation = salaryExpectation;
+    }
+
     public UUID id() { return id; }
     public Origin origin() { return origin; }
     public String company() { return company; }
     public String role() { return role; }
     public ApplicationStatus status() { return status; }
+    public SalaryExpectation salaryExpectation() { return salaryExpectation; }
 }

@@ -37,7 +37,8 @@ Ninguna.
 
 ## Impact
 
-- **Backend:** `SalaryExpectation`, `Currency`, `SalaryBasis` y el método `setSalaryExpectation` en `Application`; caso de uso `SetSalaryExpectation`; `findById` en el repository; migración `V4`; endpoint nuevo y `ApplicationsErrorHandler`.
+- **Backend:** `SalaryExpectation`, `Currency`, `SalaryBasis` y el método `setSalaryExpectation` en `Application`; caso de uso `SetSalaryExpectation`; `findById` en el repositorio; migración `V4`; endpoint nuevo y `ApplicationsErrorHandler`.
 - **API:** se actualizan `api/openapi.yaml` y la colección de Postman; `GET /api/applications` agrega `salaryExpectation`.
+- **Documentación:** se actualiza el diagrama del aggregate (`aggregate-postulacion.puml` y su `.svg`), `docs/02-dominio/04-postulaciones.md` y el árbol de módulos de `docs/04-arquitectura/README.md`.
 - **Frontend:** página `SalaryExpectationPage` y cambios en la lista.
 - **Tests:** acceptance IT del flujo, unitarios de domain y caso de uso, tests del frontend y un e2e.

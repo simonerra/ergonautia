@@ -2,8 +2,10 @@ package ergonautia.applications.infrastructure.out.persistence;
 
 import ergonautia.applications.application.port.out.ApplicationRepository;
 import ergonautia.applications.domain.Application;
-import ergonautia.applications.domain.Origin;
+import ergonautia.applications.domain.origin.Origin;
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -17,6 +19,11 @@ class ApplicationPersistenceAdapter implements ApplicationRepository {
     @Override
     public List<Application> findAll() {
         return repository.findAllByOrderByCreatedAtDesc().stream().map(ApplicationPersistenceAdapter::toDomain).toList();
+    }
+
+    @Override
+    public Optional<Application> findById(UUID id) {
+        throw new UnsupportedOperationException("Driven by SetSalaryExpectationFlowIT (task 4.4)");
     }
 
     @Override

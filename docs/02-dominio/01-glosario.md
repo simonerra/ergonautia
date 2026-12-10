@@ -49,7 +49,8 @@ Los términos están agrupados por [bounded context](03-bounded-contexts.md), en
 | **Envío** | `Submission` | Cuándo y por qué canal se envió una postulación |
 | **CV enviado** | `SubmittedResume` | El CV que se envió en una postulación: el CV base o uno adaptado, en la versión exacta que se envió |
 | **Expectativa de sueldo** | `SalaryExpectation` | El sueldo mensual que la persona pide en una postulación: monto, moneda y si es bruto o líquido |
-| **Bruto / líquido** | `GROSS` / `NET` | Si el monto de una expectativa de sueldo es antes o después de descuentos legales |
+| **Moneda** | `Currency` | En qué moneda está un monto de sueldo: por ahora CLP (peso chileno) o USD (dólar) |
+| **Bruto / líquido** | `SalaryBasis` (`GROSS` / `NET`) | Si el monto de una expectativa de sueldo es antes (bruto) o después (líquido) de descuentos legales |
 | **Adjunto** | `Attachment` | Un archivo o nota que pertenece a una postulación: la prueba técnica entregada, pantallazos de conversaciones, las respuestas enviadas en el formulario |
 
 ### Acciones

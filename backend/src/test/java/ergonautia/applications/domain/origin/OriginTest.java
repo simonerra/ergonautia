@@ -1,4 +1,4 @@
-package ergonautia.applications.domain;
+package ergonautia.applications.domain.origin;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

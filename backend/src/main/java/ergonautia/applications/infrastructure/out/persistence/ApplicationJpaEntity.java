@@ -2,7 +2,7 @@ package ergonautia.applications.infrastructure.out.persistence;
 
 import ergonautia.applications.domain.Application;
 import ergonautia.applications.domain.ApplicationStatus;
-import ergonautia.applications.domain.OriginType;
+import ergonautia.applications.domain.origin.OriginType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

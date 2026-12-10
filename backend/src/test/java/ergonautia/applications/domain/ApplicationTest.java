@@ -3,6 +3,7 @@ package ergonautia.applications.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import ergonautia.applications.domain.origin.Origin;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
