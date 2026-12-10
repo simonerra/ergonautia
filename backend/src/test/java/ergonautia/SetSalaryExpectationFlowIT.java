@@ -17,10 +17,8 @@ import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
- * Acceptance test (outer loop of the double loop TDD): from a job posting of
- * interest to a salary expectation
- * defined on its application, and visible in the list. Spec:
- * openspec/changes/set-salary-expectation.
+ * Acceptance test (outer loop of the double loop TDD): from a job posting of interest to a salary expectation
+ * defined on its application, and visible in the list. Spec: openspec/specs/applications/salary-expectation.
  */
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -34,21 +32,19 @@ class SetSalaryExpectationFlowIT {
     @Test
     void aSalaryExpectationDefinedOnAnApplicationAppearsInTheList() throws Exception {
         mvc.perform(post("/api/job-postings")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content("""
-                        { "company": "Acme", "role": "Backend Developer" }
-                        """))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                { "company": "Acme", "role": "Backend Developer" }
+                                """))
                 .andExpect(status().isCreated());
-
         String applicationId = JsonPath.read(
-                mvc.perform(get("/api/applications")).andReturn().getResponse().getContentAsString(),
-                "$[0].id");
+                mvc.perform(get("/api/applications")).andReturn().getResponse().getContentAsString(), "$[0].id");
 
         mvc.perform(put("/api/applications/{id}/salary-expectation", applicationId)
-                .contentType(MediaType.APPLICATION_JSON)
-                .content("""
-                        { "amount": 2500000, "currency": "CLP", "basis": "NET" }
-                        """))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                { "amount": 2500000, "currency": "CLP", "basis": "NET" }
+                                """))
                 .andExpect(status().isNoContent());
 
         mvc.perform(get("/api/applications"))

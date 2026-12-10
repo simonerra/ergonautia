@@ -55,7 +55,7 @@ En el orden en que ocurre. El archivo va **antes** del PR: así el cambio en `op
 
 - [x] `/openspec-verify-change` para revisar que lo implementado calza con la spec (OpenSpec).
 - [x] Ajustar `design.md` a la estructura final del código (carpetas `domain/salary`, `readmodel`, `exception`, `dto` y `api`).
-- [ ] Archivar el change con `/openspec-archive`: sus requirements pasan a `openspec/specs/` y el change a `openspec/changes/archive/` (OpenSpec).
+- [x] Archivar el change con `/openspec-archive`: sus requirements pasan a `openspec/specs/` y el change a `openspec/changes/archive/` (OpenSpec).
 - [ ] Hacer el commit del archivo y el push de `20-expectativa-de-sueldo` (Git).
 - [ ] Abrir el PR a `main` con `Closes #20` y enlazar el change archivado en la issue #20 (la issue lleva solo la frase de la story y el enlace). En GitHub Projects, la #20 pasa a *En revisión*.
 - [ ] Revisar el diff y los checks, y hacer el merge (borra la branch). La issue se cierra sola y pasa a *Terminado*; si no, moverla.
