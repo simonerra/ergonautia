@@ -41,8 +41,14 @@ public final class Application {
         return value.strip();
     }
 
-    /** Defines what the person asks for in this application; a new expectation replaces the previous one. */
+    /**
+     * Defines what the person asks for in this application; a new expectation replaces the previous one.
+     * A finished application accepts no more commands (R1).
+     */
     public void setSalaryExpectation(SalaryExpectation salaryExpectation) {
+        if (status.isFinal()) {
+            throw new IllegalStateException("La postulación está terminada");
+        }
         this.salaryExpectation = salaryExpectation;
     }
 

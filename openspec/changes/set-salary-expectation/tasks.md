@@ -23,9 +23,9 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 4. Backend: domain
 
-- [ ] 4.1 Red/green: `SalaryExpectation` rechaza monto cero o negativo y moneda o base nulas, con mensajes en español; verifica `SalaryExpectationTest`
-- [ ] 4.2 Red/green: `Application.setSalaryExpectation` la define en *Interesado* sin cambiar el estado, y una nueva reemplaza a la anterior; verifica `ApplicationTest`
-- [ ] 4.3 Red/green: en un estado final se rechaza (R1) y la expectativa queda igual; verifica `ApplicationTest`
+- [x] 4.1 Red/green: `SalaryExpectation` rechaza monto cero o negativo y moneda o base nulas, con mensajes en español; verifica `SalaryExpectationTest`
+- [x] 4.2 Red/green: `Application.setSalaryExpectation` la define en *Interesado* sin cambiar el estado, y una nueva reemplaza a la anterior; verifica `ApplicationTest`
+- [x] 4.3 Red/green: en un estado final se rechaza (R1) y la expectativa queda igual; verifica `ApplicationTest`
 
 ## 5. Base de datos y persistencia
 
