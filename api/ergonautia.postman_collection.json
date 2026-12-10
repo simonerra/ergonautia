@@ -202,6 +202,105 @@
               }
             }
           ]
+        },
+        {
+          "name": "Registrar envío",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"submittedOn\": \"2026-12-09\",\n  \"channel\": \"LinkedIn\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/applications/{{applicationId}}/submission",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "applications",
+                "{{applicationId}}",
+                "submission"
+              ]
+            },
+            "description": "Registra que la persona envió la postulación, con la fecha (no futura) y el canal (texto libre). La postulación pasa de Interesado a Enviada y solo se puede registrar una vez. Usa la variable `applicationId`, que guarda «Listar postulaciones» (corre esa petición primero, con una postulación en Interesado). Responde 204; 400 con datos inválidos, 404 si no existe y 409 si ya fue enviada."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('responde 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Envío con fecha futura",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"submittedOn\": \"2999-01-01\",\n  \"channel\": \"LinkedIn\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/applications/{{applicationId}}/submission",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "applications",
+                "{{applicationId}}",
+                "submission"
+              ]
+            },
+            "description": "Con una fecha futura responde 400 con el motivo en español: «La fecha de envío no puede ser futura». Usa la variable `applicationId`; corre «Listar postulaciones» primero."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('responde 400', () => pm.response.to.have.status(400));",
+                  "pm.test('explica el motivo en español', () => pm.expect(pm.response.json().detail).to.eql('La fecha de envío no puede ser futura'));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
