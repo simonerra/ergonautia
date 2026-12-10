@@ -8,6 +8,48 @@ servers:
 - url: http://127.0.0.1:8080
   description: Generated server url
 paths:
+  /api/applications/{id}/salary-expectation:
+    put:
+      tags:
+      - applications-controller
+      summary: Definir la expectativa de sueldo
+      description: Define el sueldo mensual que la persona pide en la postulación.
+        Una nueva expectativa reemplaza a la anterior.
+      operationId: setSalaryExpectation
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SalaryExpectationRequest"
+        required: true
+      responses:
+        "204":
+          description: Expectativa definida.
+        "400":
+          description: "Datos inválidos: el detalle dice qué falta, en español."
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "404":
+          description: No existe la postulación.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "409":
+          description: La postulación está terminada y no acepta más cambios.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
   /api/job-postings:
     post:
       tags:
@@ -50,17 +92,22 @@ paths:
                   $ref: "#/components/schemas/ApplicationSummary"
 components:
   schemas:
-    JobPostingRequest:
+    SalaryExpectationRequest:
       type: object
       properties:
-        company:
+        amount:
+          type: integer
+          format: int64
+        currency:
           type: string
-        role:
+          enum:
+          - CLP
+          - USD
+        basis:
           type: string
-        url:
-          type: string
-        description:
-          type: string
+          enum:
+          - GROSS
+          - NET
     ProblemDetail:
       type: object
       properties:
@@ -80,6 +127,17 @@ components:
         properties:
           type: object
           additionalProperties: {}
+    JobPostingRequest:
+      type: object
+      properties:
+        company:
+          type: string
+        role:
+          type: string
+        url:
+          type: string
+        description:
+          type: string
     CreatedJobPosting:
       type: object
       properties:
@@ -95,4 +153,16 @@ components:
         role:
           type: string
         status:
+          type: string
+        salaryExpectation:
+          $ref: "#/components/schemas/SalaryExpectationSummary"
+    SalaryExpectationSummary:
+      type: object
+      properties:
+        amount:
+          type: integer
+          format: int64
+        currency:
+          type: string
+        basis:
           type: string

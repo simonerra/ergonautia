@@ -34,8 +34,8 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 6. Contrato de la API y documentación
 
-- [ ] 6.1 Contrato de la API: anota el endpoint en `ApplicationsController` con `@Operation` y `@ApiResponse` (`204`, `400`, `404`, `409`), como en Avisos; regenera `api/openapi.yaml` (el `PUT`, los errores y `salaryExpectation` en la lista); verifica con `git diff api/openapi.yaml`
-- [ ] 6.2 Postman: agrega a la colección «Definir expectativa de sueldo» (`204`) y «Expectativa inválida» (`400`), con sus tests básicos; verifica que las dos peticiones responden lo esperado con la API arriba
+- [x] 6.1 Contrato de la API: anota el endpoint en `ApplicationsController` con `@Operation` y `@ApiResponse` (`204`, `400`, `404`, `409`), como en Avisos; regenera `api/openapi.yaml` (el `PUT`, los errores y `salaryExpectation` en la lista); verifica con `git diff api/openapi.yaml`
+- [x] 6.2 Postman: agrega a la colección «Definir expectativa de sueldo» (`204`) y «Expectativa inválida» (`400`), con sus tests básicos; verifica que las dos peticiones responden lo esperado con la API arriba
 - [ ] 6.3 Documentación, diagramas y glosario: en `docs/02-dominio/01-glosario.md` quedan **Moneda** (`Currency`), **Bruto / líquido** (`SalaryBasis`) y **Definir expectativa de sueldo**, y se revisa que no falte ningún término nuevo del código; en `docs/diagramas/postulaciones/aggregate-postulacion.puml` la expectativa pasa a «monto mensual entero, moneda CLP | USD, tipo bruto | líquido» y se regenera su `.svg`; en `docs/02-dominio/04-postulaciones.md` queda dicho que la expectativa se reemplaza mientras la postulación no esté en un estado final; en `docs/04-arquitectura/README.md` el árbol del módulo agrega `application/exception/`, `application/readmodel/`, `domain/<concepto>/` (origin, salary), `in/web/dto/` y el error handler; verifica que cada archivo se ve bien en la vista previa
 
 ## 7. Frontend

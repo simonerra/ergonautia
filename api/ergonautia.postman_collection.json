@@ -97,7 +97,107 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('responde 200', () => pm.response.to.have.status(200));",
-                  "pm.test('devuelve una lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                  "pm.test('devuelve una lista', () => pm.expect(pm.response.json()).to.be.an('array'));",
+                  "const applications = pm.response.json(); if (applications.length > 0) { pm.collectionVariables.set('applicationId', applications[0].id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Definir expectativa de sueldo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 2500000,\n  \"currency\": \"CLP\",\n  \"basis\": \"NET\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/applications/{{applicationId}}/salary-expectation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "applications",
+                "{{applicationId}}",
+                "salary-expectation"
+              ]
+            },
+            "description": "Define el sueldo mensual que la persona pide en la postulación: monto entero mayor que cero, moneda (CLP o USD) y si es bruto (GROSS) o líquido (NET). Una nueva expectativa reemplaza a la anterior. Usa la variable `applicationId`, que guarda «Listar postulaciones» (corre esa petición primero). Responde 204; 404 si la postulación no existe y 409 si está terminada."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('responde 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Expectativa inválida",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 0,\n  \"currency\": \"CLP\",\n  \"basis\": \"NET\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/applications/{{applicationId}}/salary-expectation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "applications",
+                "{{applicationId}}",
+                "salary-expectation"
+              ]
+            },
+            "description": "Con un monto cero (o negativo) responde 400 con el motivo en español: «El monto debe ser mayor que cero». Usa la variable `applicationId`; corre «Listar postulaciones» primero."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('responde 400', () => pm.response.to.have.status(400));",
+                  "pm.test('explica el motivo en español', () => pm.expect(pm.response.json().detail).to.eql('El monto debe ser mayor que cero'));"
                 ]
               }
             }

@@ -23,8 +23,8 @@ class "Origen" as Origin <<value object>> {
   id del aviso o invitación
 }
 class "Expectativa de sueldo" as Salary <<value object>> {
-  monto
-  moneda
+  monto mensual entero
+  moneda: CLP | USD
   tipo: bruto | líquido
 }
 class "CV enviado" as ResumeRef <<value object>> {
