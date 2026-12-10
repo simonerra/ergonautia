@@ -14,8 +14,8 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 ## 3. Application: caso de uso
 
 - [x] 3.1 Red/green: `SetSalaryExpectation` busca la postulación, define la expectativa y la guarda; verifica `SetSalaryExpectationTest` con un repository en memoria
-- [ ] 3.2 Red/green: un id desconocido lanza `ApplicationNotFoundException` y no guarda nada; verifica `SetSalaryExpectationTest`
-- [ ] 3.3 Red/green: `ApplicationSummary` incluye la expectativa (o `null`); verifica `ListApplicationsTest`
+- [x] 3.2 Red/green: un id desconocido lanza `ApplicationNotFoundException` y no guarda nada; verifica `SetSalaryExpectationTest`
+- [x] 3.3 Red/green: `ApplicationSummary` incluye la expectativa (o `null`); verifica `ListApplicationsTest`
 
 ## 4. Domain e infrastructura de persistencia
 
@@ -35,7 +35,7 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 ## 6. End-to-end y cierre
 
 - [ ] 6.1 Red/green: e2e «definir la expectativa y verla en la lista»: registrar un aviso, definir 2500000 CLP líquido y ver «Pide $2.500.000 CLP líquido»; verifica `npm test` en `e2e/`
-- [ ] 6.2 Documentación y diagramas: en `docs/02-dominio/01-glosario.md` quedan **Moneda** (`Currency`), **Bruto / líquido** (`SalaryBasis`) y **Definir expectativa de sueldo**, y se revisa que no falte ningún término nuevo del código; en `docs/diagramas/postulaciones/aggregate-postulacion.puml` la expectativa pasa a «monto mensual entero, moneda CLP | USD, tipo bruto | líquido» y se regenera su `.svg`; en `docs/02-dominio/04-postulaciones.md` queda dicho que la expectativa se reemplaza mientras la postulación no esté en un estado final; en `docs/04-arquitectura/README.md` el árbol del módulo agrega `application/exception/`, `domain/<concepto>/` (origin, salary), `in/web/dto/` y el error handler; verifica que cada archivo se ve bien en la vista previa
+- [ ] 6.2 Documentación y diagramas: en `docs/02-dominio/01-glosario.md` quedan **Moneda** (`Currency`), **Bruto / líquido** (`SalaryBasis`) y **Definir expectativa de sueldo**, y se revisa que no falte ningún término nuevo del código; en `docs/diagramas/postulaciones/aggregate-postulacion.puml` la expectativa pasa a «monto mensual entero, moneda CLP | USD, tipo bruto | líquido» y se regenera su `.svg`; en `docs/02-dominio/04-postulaciones.md` queda dicho que la expectativa se reemplaza mientras la postulación no esté en un estado final; en `docs/04-arquitectura/README.md` el árbol del módulo agrega `application/exception/`, `application/readmodel/`, `domain/<concepto>/` (origin, salary), `in/web/dto/` y el error handler; verifica que cada archivo se ve bien en la vista previa
 - [ ] 6.3 Verificación final: `./mvnw verify`, los tests del frontend y el e2e pasan
 
 ## Workflow follow-up

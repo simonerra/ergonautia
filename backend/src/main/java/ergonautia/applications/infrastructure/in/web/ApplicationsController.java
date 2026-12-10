@@ -1,6 +1,6 @@
 package ergonautia.applications.infrastructure.in.web;
 
-import ergonautia.applications.application.usecase.ApplicationSummary;
+import ergonautia.applications.application.readmodel.ApplicationSummary;
 import ergonautia.applications.application.usecase.ListApplications;
 import ergonautia.applications.application.usecase.SetSalaryExpectation;
 import ergonautia.applications.infrastructure.in.web.dto.SalaryExpectationRequest;
