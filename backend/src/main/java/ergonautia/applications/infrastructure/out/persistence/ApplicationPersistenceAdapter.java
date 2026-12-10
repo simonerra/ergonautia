@@ -23,7 +23,7 @@ class ApplicationPersistenceAdapter implements ApplicationRepository {
 
     @Override
     public Optional<Application> findById(UUID id) {
-        throw new UnsupportedOperationException("Driven by SetSalaryExpectationFlowIT (task 4.4)");
+        throw new UnsupportedOperationException("Driven by SetSalaryExpectationFlowIT (task 5.1)");
     }
 
     @Override
