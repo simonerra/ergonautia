@@ -2,11 +2,24 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
+export type Currency = 'CLP' | 'USD';
+
+/** Whether the amount is before (gross) or after (net) legal deductions. */
+export type SalaryBasis = 'GROSS' | 'NET';
+
+/** What the person asks for in an application: a monthly amount, its currency and basis. */
+export interface SalaryExpectation {
+  amount: number;
+  currency: Currency;
+  basis: SalaryBasis;
+}
+
 export interface ApplicationSummary {
   id: string;
   company: string;
   role: string;
   status: string;
+  salaryExpectation: SalaryExpectation | null;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -15,5 +28,10 @@ export class ApplicationsService {
 
   list(): Observable<ApplicationSummary[]> {
     return this.http.get<ApplicationSummary[]>('/api/applications');
+  }
+
+  /** Defines the salary expectation of an application; a new one replaces the previous one. */
+  setSalaryExpectation(applicationId: string, expectation: SalaryExpectation): Observable<void> {
+    return this.http.put<void>(`/api/applications/${applicationId}/salary-expectation`, expectation);
   }
 }

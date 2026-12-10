@@ -83,3 +83,7 @@ Si la postulación está en un estado final (`status.isFinal()`), `setSalaryExpe
 ## Pendientes para después
 
 - Cargar la expectativa actual en el formulario cuando exista el detalle (#19).
+- Dar formato (estilos) a las páginas del frontend: hoy no tienen diseño.
+- Ordenar las carpetas del frontend: `applications/` mezcla servicio, páginas y funciones auxiliares; separar por cohesión, como en el backend.
+- Mover las anotaciones de OpenAPI de `JobPostingsController` a una interfaz, como en `ApplicationsApi`.
+- Mensajes de error de `Application` en español (acuerdo de la retro de la iteración 1).

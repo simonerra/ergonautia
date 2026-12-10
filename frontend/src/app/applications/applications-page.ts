@@ -1,8 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { applicationStatusLabel } from './application-status-labels';
+import { applicationStatusLabel, isFinalStatus } from './application-status-labels';
 import { ApplicationsService } from './applications.service';
+import { describeSalaryExpectation } from './salary-expectation-format';
 
 @Component({
   selector: 'app-applications-page',
@@ -16,7 +17,16 @@ import { ApplicationsService } from './applications.service';
       } @else {
         <ul>
           @for (application of list; track application.id) {
-            <li>{{ application.role }} · {{ application.company }} ({{ statusLabel(application.status) }})</li>
+            <li>
+              {{ application.role }} · {{ application.company }} ({{ statusLabel(application.status) }})
+              @if (application.salaryExpectation; as expectation) {
+                · {{ describe(expectation) }}
+              }
+              @if (!isFinal(application.status)) {
+                ·
+                <a [routerLink]="['/postulaciones', application.id, 'expectativa-sueldo']">Expectativa de sueldo</a>
+              }
+            </li>
           }
         </ul>
       }
@@ -28,4 +38,6 @@ import { ApplicationsService } from './applications.service';
 export class ApplicationsPage {
   protected readonly applications = toSignal(inject(ApplicationsService).list());
   protected readonly statusLabel = applicationStatusLabel;
+  protected readonly isFinal = isFinalStatus;
+  protected readonly describe = describeSalaryExpectation;
 }
