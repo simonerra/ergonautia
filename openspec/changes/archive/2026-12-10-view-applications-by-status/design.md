@@ -35,6 +35,7 @@ La interfaz agrupa la lista que ya devuelve `GET /api/applications`. La API no c
 `applicationStatusOrder` (en `application-status-labels.ts`) lista los 12 estados en el orden del ciclo de vida: los abiertos (*Interesado*, *Invitado*, *Enviada*, *En proceso*, *Con carta oferta*, *Aceptada*) y después los finales (*Contratada*, *Rechazada*, *Cancelada*, *Retirada*, *Declinada*, *Cerrada*). Es el mismo orden de la tabla de estados de `04-postulaciones.md`.
 
 - Un estado que no esté en la lista (por ejemplo, uno nuevo del backend que el frontend todavía no conoce) va al final, en su propio grupo, con su nombre tal como llega: no se pierde ninguna postulación.
+- `INVITED` (*Invitado*) está en el orden porque es parte del ciclo de vida, aunque el backend todavía no lo tiene en `ApplicationStatus` (llega con las invitaciones) y la interfaz aún no tiene su nombre en español.
 
 ### 3. La agrupación es una función pura
 
@@ -42,10 +43,14 @@ La interfaz agrupa la lista que ya devuelve `GET /api/applications`. La API no c
 
 ### 4. Cada grupo es una sección con título
 
-`ApplicationsPage` muestra un `<section>` por grupo, con un `<h3>` «Interesado (2)» y debajo la misma `<ul>` de hoy. La sección se nombra por su título (`aria-labelledby`), así un test (o un lector de pantalla) encuentra «el grupo Enviada» por su rol.
+`ApplicationsPage` muestra un `<section>` por grupo, con un `<h3 id="status-<ESTADO>">` «Interesado (2)» y debajo la misma `<ul>` de hoy. La sección se nombra por su título (`aria-labelledby`), así el e2e (o un lector de pantalla) encuentra «el grupo Enviada» con `getByRole('region', { name: … })`.
 
 - **Cada fila se mantiene igual**, incluido «(estado)». Es redundante con el título del grupo, pero mantiene los requirements y los e2e de las stories anteriores sin cambios. Se puede quitar cuando se diseñen las vistas definitivas.
 - Sin postulaciones, se sigue viendo «Aún no hay postulaciones.» y ningún grupo.
+
+### 5. Nombres de empresa únicos en los e2e
+
+Los e2e comparten la base y corren en paralelo. `Acme ${Date.now()}` podía repetirse entre dos tests que empiezan en el mismo milisegundo; ahora usan `Acme ${crypto.randomUUID().slice(0, 8)}`.
 
 ## Risks / Trade-offs
 

@@ -36,15 +36,15 @@ No aplican: esta story no tiene migración ni cambia el backend o la API. (⏸ L
 
 ## 3. Verificación
 
-- [ ] 3.1 [verificación] Verificación final: `./mvnw verify`, los tests del frontend y todos los e2e pasan (con los puertos 8080 y 4200 libres).
+- [x] 3.1 [verificación] Verificación final: `./mvnw verify`, los tests del frontend y todos los e2e pasan (con los puertos 8080 y 4200 libres).
 
 ## Al terminar
 
 Antes de archivar (son casillas, porque ocurren mientras `tasks.md` aún está vivo):
 
-- [ ] [verificación] `/openspec-verify-change` para revisar que lo implementado calza con la spec.
-- [ ] [docs] Ajustar `design.md` a la estructura final del código.
-- [ ] [gestión] Archivar el change: sus requirements pasan a `openspec/specs/` y el change, a `openspec/changes/archive/`.
+- [x] [verificación] `/openspec-verify-change` para revisar que lo implementado calza con la spec.
+- [x] [docs] Ajustar `design.md` a la estructura final del código.
+- [x] [gestión] Archivar el change: sus requirements pasan a `openspec/specs/` y el change, a `openspec/changes/archive/`.
 
 ⏸ **Pausa 4: cierre.** Se revisa el diff completo y se hace el commit: `docs: archive the view applications by status change`.
 
