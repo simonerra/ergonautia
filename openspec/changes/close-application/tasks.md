@@ -52,18 +52,18 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 - [x] 7.1 [docs] `ApplicationsApi` con `@Operation` y `@ApiResponse` (`204`, `400`, `404`, `409`); se regenera `api/openapi.yaml`; verifica con `git diff api/openapi.yaml`.
 - [x] 7.2 [docs] Postman: «Cerrar postulación» (`204`) y «Cerrar dos veces» (`409`), con sus tests básicos; verificación manual con la API arriba.
-- [ ] 7.3 [docs] Dominio: R11 en la tabla de invariants y el Motivo de cierre en `docs/02-dominio/04-postulaciones.md`; el motivo en `aggregate-postulacion.puml` y su `.svg` regenerado; `domain/closing` en el árbol de `docs/04-arquitectura/README.md`; verificación manual en la vista previa.
+- [x] 7.3 [docs] Dominio: R11 en la tabla de invariants y el Motivo de cierre en `docs/02-dominio/04-postulaciones.md`; el motivo en `aggregate-postulacion.puml` y su `.svg` regenerado; `domain/closing` en el árbol de `docs/04-arquitectura/README.md`; verificación manual en la vista previa.
 
 ⏸ **Pausa 2: backend y API.** Corre `./mvnw verify`. Se prueba en Swagger UI (`http://127.0.0.1:8080/swagger-ui.html`) y en Postman, se marcan la 2.2, la 7.2 y la 7.3, se revisa el diff del backend y se hace el commit: `feat: close an application with its reason in the API`.
 
 ## 8. Frontend: servicio y lista
 
-- [ ] 8.1 [funcionalidad] Red/green: `ApplicationsService.closeApplication()` hace `POST /api/applications/{id}/closure`; verifica `applications.service.spec.ts`.
-- [ ] 8.2 [funcionalidad] Red/green: la lista muestra «Cerrar» solo en las filas `INTERESTED` y `SUBMITTED`, con un enlace a `/postulaciones/:id/cierre`; verifica `applications-page.spec.ts`.
+- [x] 8.1 [funcionalidad] Red/green: `ApplicationsService.closeApplication()` hace `POST /api/applications/{id}/closure`; verifica `applications.service.spec.ts`.
+- [x] 8.2 [funcionalidad] Red/green: la lista muestra «Cerrar» solo en las filas `INTERESTED` y `SUBMITTED`, con un enlace a `/postulaciones/:id/cierre`; verifica `applications-page.spec.ts`.
 
 ## 9. Frontend: formulario
 
-- [ ] 9.1 [funcionalidad y validación] Red/green: `CloseApplicationPage` no envía sin motivo, al guardar vuelve a `/` y, si la API responde un error, muestra el `detail`; verifica `close-application-page.spec.ts`.
+- [x] 9.1 [funcionalidad y validación] Red/green: `CloseApplicationPage` no envía sin motivo, al guardar vuelve a `/` y, si la API responde un error, muestra el `detail`; verifica `close-application-page.spec.ts`.
 
 ⏸ **Pausa 3: frontend.** Corren los tests del frontend. Se prueba la pantalla en el navegador (`npm start` y la API arriba), se revisa el diff del frontend y se hace el commit: `feat: add the close application form and link it from the applications list`.
 

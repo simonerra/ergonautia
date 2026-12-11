@@ -121,4 +121,23 @@ describe('ApplicationsPage', () => {
     expect(open?.textContent).toContain('Registrar envío');
     expect(page.querySelector('a[href="/postulaciones/2/envio"]')).toBeNull();
   });
+
+  it('offers to close only interested and submitted applications', async () => {
+    const fixture = TestBed.createComponent(ApplicationsPage);
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/applications')
+      .flush([
+        { id: '1', company: 'Acme', role: 'Backend Developer', status: 'INTERESTED', salaryExpectation: null },
+        { id: '2', company: 'Globex', role: 'Frontend Developer', status: 'SUBMITTED', salaryExpectation: null },
+        { id: '3', company: 'Initech', role: 'QA', status: 'CLOSED', salaryExpectation: null },
+        { id: '4', company: 'Umbrella', role: 'DevOps', status: 'IN_PROGRESS', salaryExpectation: null },
+      ]);
+    await fixture.whenStable();
+
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector<HTMLAnchorElement>('a[href="/postulaciones/1/cierre"]')?.textContent).toContain('Cerrar');
+    expect(page.querySelector('a[href="/postulaciones/2/cierre"]')).not.toBeNull();
+    expect(page.querySelector('a[href="/postulaciones/3/cierre"]')).toBeNull();
+    expect(page.querySelector('a[href="/postulaciones/4/cierre"]')).toBeNull();
+  });
 });
