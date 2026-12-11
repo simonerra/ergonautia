@@ -1,5 +1,6 @@
 package ergonautia.applications.infrastructure.in.web.api;
 
+import ergonautia.applications.application.readmodel.ApplicationDetail;
 import ergonautia.applications.application.readmodel.ApplicationSummary;
 import ergonautia.applications.infrastructure.in.web.dto.ClosureRequest;
 import ergonautia.applications.infrastructure.in.web.dto.SalaryExpectationRequest;
@@ -18,6 +19,15 @@ import org.springframework.http.ResponseEntity;
 public interface ApplicationsApi {
 
     List<ApplicationSummary> list();
+
+    @Operation(summary = "Ver el detalle de una postulación",
+            description = "Devuelve los datos actuales de la postulación: empresa, puesto, estado, envío, "
+                    + "expectativa de sueldo y motivo de cierre. Lo que la postulación no tiene viene como null.")
+    @ApiResponse(responseCode = "200", description = "Detalle de la postulación.")
+    @ApiResponse(responseCode = "404", description = "No existe la postulación.",
+            content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    ApplicationDetail detail(UUID id);
 
     @Operation(summary = "Definir la expectativa de sueldo",
             description = "Define el sueldo mensual que la persona pide en la postulación. "

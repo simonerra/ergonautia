@@ -1,7 +1,9 @@
 package ergonautia.applications.infrastructure.in.web;
 
 import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -9,6 +11,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import ergonautia.applications.application.exception.ApplicationNotFoundException;
 import ergonautia.applications.application.usecase.CloseApplication;
+import ergonautia.applications.application.readmodel.ApplicationDetail;
+import ergonautia.applications.application.readmodel.ApplicationSummary.SalaryExpectationSummary;
+import ergonautia.applications.application.usecase.GetApplicationDetail;
 import ergonautia.applications.application.usecase.ListApplications;
 import ergonautia.applications.application.usecase.RegisterSubmission;
 import ergonautia.applications.application.usecase.SetSalaryExpectation;
@@ -36,6 +41,9 @@ class ApplicationsControllerTest {
     ListApplications listApplications;
 
     @MockitoBean
+    GetApplicationDetail getApplicationDetail;
+
+    @MockitoBean
     SetSalaryExpectation setSalaryExpectation;
 
     @MockitoBean
@@ -43,6 +51,35 @@ class ApplicationsControllerTest {
 
     @MockitoBean
     CloseApplication closeApplication;
+
+    @Test
+    void getDetailRespondsOkWithTheDetailOfTheApplication() throws Exception {
+        UUID id = UUID.randomUUID();
+        when(getApplicationDetail.execute(id)).thenReturn(new ApplicationDetail(id.toString(), "Acme",
+                "Backend Developer", "SUBMITTED", new SalaryExpectationSummary(2_500_000L, "CLP", "NET"),
+                new ApplicationDetail.SubmissionSummary(LocalDate.of(2026, 12, 9), "LinkedIn"), null));
+
+        mvc.perform(get("/api/applications/{id}", id))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(id.toString()))
+                .andExpect(jsonPath("$.company").value("Acme"))
+                .andExpect(jsonPath("$.status").value("SUBMITTED"))
+                .andExpect(jsonPath("$.submission.submittedOn").value("2026-12-09"))
+                .andExpect(jsonPath("$.submission.channel").value("LinkedIn"))
+                .andExpect(jsonPath("$.salaryExpectation.amount").value(2500000))
+                .andExpect(jsonPath("$.closingReason").doesNotExist());
+    }
+
+    @Test
+    void getDetailOfAnUnknownApplicationIsNotFoundWithAProblemDetailInSpanish() throws Exception {
+        UUID id = UUID.randomUUID();
+        when(getApplicationDetail.execute(id)).thenThrow(new ApplicationNotFoundException(id));
+
+        mvc.perform(get("/api/applications/{id}", id))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.title").value("Postulación no encontrada"))
+                .andExpect(jsonPath("$.detail").value("No existe la postulación " + id));
+    }
 
     @Test
     void putSalaryExpectationCallsTheUseCaseAndRespondsNoContent() throws Exception {

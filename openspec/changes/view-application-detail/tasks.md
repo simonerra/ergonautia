@@ -5,14 +5,14 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 ## Antes de empezar
 
 - [ ] Gestión en GitHub: la #19 en la iteration 4 y en *En curso* (WIP limit de 1); branch `19-detalle-postulacion` creada desde `main`.
-- [ ] Documentación: el glosario no necesita términos nuevos (ver `design.md`).
-- [ ] OpenSpec: este change aprobado y enlazado desde la #19.
-- [ ] ⏸ **Pausa 1 (Spec):** `proposal.md`, `specs/`, `design.md` y `tasks.md` revisados y aprobados. Commit: `docs: propose the application detail view change`.
+- [x] Documentación: el glosario no necesita términos nuevos (ver `design.md`).
+- [x] OpenSpec: este change aprobado y enlazado desde la #19.
+- [x] ⏸ **Pausa 1 (Spec):** `proposal.md`, `specs/`, `design.md` y `tasks.md` revisados y aprobados. Commit: `docs: propose the application detail view change`.
 
 ## 1. Acceptance test en rojo
 
-- [ ] 1.1 Red: `ViewApplicationDetailFlowIT` registra un aviso, define una expectativa de 2500000 CLP `NET`, hace `GET /api/applications/{id}` y espera `200` con esos datos. Queda en rojo hasta la tarea 3.1.
-- [ ] 1.2 Red (pendiente): el e2e «ver el detalle desde la lista» se escribe como `fixme`, para que el frontend tenga un objetivo desde el principio.
+- [x] 1.1 Red: `ViewApplicationDetailFlowIT` registra un aviso, define una expectativa de 2500000 CLP `NET`, hace `GET /api/applications/{id}` y espera `200` con esos datos. Queda en rojo hasta la tarea 3.1.
+- [x] 1.2 Red (pendiente): el e2e «ver el detalle desde la lista» se escribe como `fixme`, para que el frontend tenga un objetivo desde el principio.
 
 ## 2. Base de datos
 
@@ -20,20 +20,20 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 3. Backend outside-in
 
-- [ ] 3.1 Red/green (web): `ApplicationsController` expone `GET /{id}` y llama a `GetApplicationDetail`; verifica `ApplicationsControllerTest` (`@WebMvcTest` con el caso de uso simulado: `200` y el cuerpo esperado).
-- [ ] 3.2 Red/green (web): un id desconocido responde `404` con `ProblemDetail` en español; verifica `ApplicationsControllerTest`.
-- [ ] 3.3 Red/green (caso de uso): `GetApplicationDetail` busca la postulación y devuelve `ApplicationDetail`; verifica `GetApplicationDetailTest` con un repository en memoria.
-- [ ] 3.4 Red/green (caso de uso): un id desconocido lanza `ApplicationNotFoundException`; verifica `GetApplicationDetailTest`.
-- [ ] 3.5 Red/green (caso de uso): el detalle muestra envío, expectativa y motivo de cierre, o `null` si no existen; verifica `GetApplicationDetailTest`.
-- [ ] 3.6 Domain: sin cambios en el agregado. Verifica que `ApplicationTest` y `ArchitectureTest` siguen en verde.
-- [ ] 3.7 Adapter de persistencia: el adapter lee las postulaciones existentes con el detalle completo; verifica `ApplicationPersistenceAdapterIT` y que `ViewApplicationDetailFlowIT` (1.1) pasa a verde.
+- [x] 3.1 Red/green (web): `ApplicationsController` expone `GET /{id}` y llama a `GetApplicationDetail`; verifica `ApplicationsControllerTest` (`@WebMvcTest` con el caso de uso simulado: `200` y el cuerpo esperado).
+- [x] 3.2 Red/green (web): un id desconocido responde `404` con `ProblemDetail` en español; verifica `ApplicationsControllerTest`.
+- [x] 3.3 Red/green (caso de uso): `GetApplicationDetail` busca la postulación y devuelve `ApplicationDetail`; verifica `GetApplicationDetailTest` con un repository en memoria.
+- [x] 3.4 Red/green (caso de uso): un id desconocido lanza `ApplicationNotFoundException`; verifica `GetApplicationDetailTest`.
+- [x] 3.5 Red/green (caso de uso): el detalle muestra envío, expectativa y motivo de cierre, o `null` si no existen; verifica `GetApplicationDetailTest`.
+- [x] 3.6 Domain: sin cambios en el agregado. Verifica que `ApplicationTest` y `ArchitectureTest` siguen en verde.
+- [x] 3.7 Adapter de persistencia: el adapter lee las postulaciones existentes con el detalle completo; verifica `ApplicationPersistenceAdapterIT` y que `ViewApplicationDetailFlowIT` (1.1) pasa a verde.
 
 ## 4. Documentación del backend
 
-- [ ] 4.1 OpenAPI: anota el endpoint con `@Operation` y `@ApiResponse` (`200`, `404`) y regenera `api/openapi.yaml`; verifica con `git diff api/openapi.yaml`.
-- [ ] 4.2 Postman: agrega «Ver detalle de una postulación» (`200`) y «Postulación inexistente» (`404`); verifica que responden lo esperado con la API arriba.
-- [ ] 4.3 Diagramas: no cambian (no hay agregado nuevo). Se revisa que `docs/diagramas/` siga al día.
-- [ ] ⏸ **Pausa 2 (Backend y API):** Swagger UI, Postman y tests del backend. Commit: `feat: add the application detail endpoint`.
+- [x] 4.1 OpenAPI: anota el endpoint con `@Operation` y `@ApiResponse` (`200`, `404`) y regenera `api/openapi.yaml`; verifica con `git diff api/openapi.yaml`.
+- [x] 4.2 Postman: agrega «Ver detalle de una postulación» (`200`) y «Postulación inexistente» (`404`); verifica que responden lo esperado con la API arriba.
+- [x] 4.3 Diagramas: no cambian (no hay agregado nuevo). Se revisa que `docs/diagramas/` siga al día.
+- [x] ⏸ **Pausa 2 (Backend y API):** Swagger UI, Postman y tests del backend. Commit: `feat: add the application detail endpoint`.
 
 ## 5. Frontend
 

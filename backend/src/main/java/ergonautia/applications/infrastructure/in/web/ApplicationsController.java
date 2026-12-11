@@ -1,7 +1,9 @@
 package ergonautia.applications.infrastructure.in.web;
 
+import ergonautia.applications.application.readmodel.ApplicationDetail;
 import ergonautia.applications.application.readmodel.ApplicationSummary;
 import ergonautia.applications.application.usecase.CloseApplication;
+import ergonautia.applications.application.usecase.GetApplicationDetail;
 import ergonautia.applications.application.usecase.ListApplications;
 import ergonautia.applications.application.usecase.RegisterSubmission;
 import ergonautia.applications.application.usecase.SetSalaryExpectation;
@@ -29,6 +31,7 @@ import org.springframework.web.bind.annotation.RestController;
 class ApplicationsController implements ApplicationsApi {
 
     private final ListApplications listApplications;
+    private final GetApplicationDetail getApplicationDetail;
     private final SetSalaryExpectation setSalaryExpectation;
     private final RegisterSubmission registerSubmission;
     private final CloseApplication closeApplication;
@@ -37,6 +40,12 @@ class ApplicationsController implements ApplicationsApi {
     @GetMapping
     public List<ApplicationSummary> list() {
         return listApplications.execute();
+    }
+
+    @Override
+    @GetMapping("/{id}")
+    public ApplicationDetail detail(@PathVariable UUID id) {
+        return getApplicationDetail.execute(id);
     }
 
     @PutMapping(path = "/{id}/salary-expectation", consumes = MediaType.APPLICATION_JSON_VALUE)
