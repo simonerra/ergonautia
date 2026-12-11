@@ -30,6 +30,8 @@ import { describeSalaryExpectation } from './salary-expectation-format';
                   @if (application.salaryExpectation; as expectation) {
                     · {{ describe(expectation) }}
                   }
+                  ·
+                  <a [routerLink]="['/postulaciones', application.id]">Detalle</a>
                   @if (!isFinal(application.status)) {
                     ·
                     <a [routerLink]="['/postulaciones', application.id, 'expectativa-sueldo']"

@@ -33,6 +33,21 @@ describe('ApplicationsPage', () => {
     expect(item.textContent).not.toContain('INTERESTED');
   });
 
+  it('links every application to its detail, whatever its status', async () => {
+    const fixture = TestBed.createComponent(ApplicationsPage);
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/applications')
+      .flush([
+        { id: '1', company: 'Acme', role: 'Backend Developer', status: 'INTERESTED', salaryExpectation: null },
+        { id: '2', company: 'Globex', role: 'Frontend Developer', status: 'CLOSED', salaryExpectation: null },
+      ]);
+    await fixture.whenStable();
+
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('a[href="/postulaciones/1"]')?.textContent).toContain('Detalle');
+    expect(page.querySelector('a[href="/postulaciones/2"]')?.textContent).toContain('Detalle');
+  });
+
   it('links to the form to register a job posting', async () => {
     const fixture = TestBed.createComponent(ApplicationsPage);
     TestBed.inject(HttpTestingController).expectOne('/api/applications').flush([]);

@@ -31,12 +31,28 @@ export interface ApplicationSummary {
   salaryExpectation: SalaryExpectation | null;
 }
 
+/** The current data of one application, as the detail page shows it; what it does not have comes as null. */
+export interface ApplicationDetail {
+  id: string;
+  company: string;
+  role: string;
+  status: string;
+  salaryExpectation: SalaryExpectation | null;
+  submission: Submission | null;
+  closingReason: ClosingReason | null;
+}
+
 @Injectable({ providedIn: 'root' })
 export class ApplicationsService {
   private readonly http = inject(HttpClient);
 
   list(): Observable<ApplicationSummary[]> {
     return this.http.get<ApplicationSummary[]>('/api/applications');
+  }
+
+  /** The current data of one application; an unknown id answers 404. */
+  getDetail(applicationId: string): Observable<ApplicationDetail> {
+    return this.http.get<ApplicationDetail>(`/api/applications/${applicationId}`);
   }
 
   /** Defines the salary expectation of an application; a new one replaces the previous one. */
