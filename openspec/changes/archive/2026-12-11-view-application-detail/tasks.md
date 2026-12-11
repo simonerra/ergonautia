@@ -44,12 +44,12 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 6. e2e y verificación final
 
-- [ ] 6.1 Green: quitar el `fixme` de 1.2 y completar el e2e: registrar un aviso, abrir su detalle y ver su estado; ajustar `close-application.spec.ts`: la fila cerrada solo conserva el enlace «Detalle»; verifica `npm test` en `e2e/`.
-- [ ] 6.2 Verificación final: `./mvnw verify`, los tests del frontend y el e2e pasan.
+- [x] 6.1 Green: quitar el `fixme` de 1.2 y completar el e2e: registrar un aviso, abrir su detalle y ver su estado; ajustar `close-application.spec.ts`: la fila cerrada solo conserva el enlace «Detalle»; verifica `npm test` en `e2e/`.
+- [x] 6.2 Verificación final: `./mvnw verify`, los tests del frontend y el e2e pasan.
 
 ## Al terminar
 
-- [ ] ⏸ **Pausa 4 (Cierre):** `/openspec-verify-change` para revisar que lo implementado calza con la spec (OpenSpec); ajustar `design.md` a la estructura final; archivar el change con `/openspec-archive`. Commit: `docs: archive the application detail view change`.
+- [x] ⏸ **Pausa 4 (Cierre):** `/openspec-verify-change` para revisar que lo implementado calza con la spec (OpenSpec); ajustar `design.md` a la estructura final; archivar el change con `/openspec-archive`. Commit: `docs: archive the application detail view change`.
 
 Después de archivar, van como lista numerada, sin casillas:
 

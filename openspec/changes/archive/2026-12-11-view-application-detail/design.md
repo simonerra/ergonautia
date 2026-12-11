@@ -25,7 +25,7 @@ Ninguno: es una consulta (query), no cambia estado. No hay términos nuevos del 
 
 ### 1. Un read model propio, `ApplicationDetail`
 
-Va en `application/readmodel`, separado de `ApplicationSummary`. Lleva empresa, puesto, estado, envío, expectativa de sueldo y motivo de cierre; lo que falta viaja como `null`.
+Va en `application/readmodel`, separado de `ApplicationSummary`. Lleva empresa, puesto, estado, envío (`SubmissionSummary`: fecha y canal), expectativa de sueldo (reutiliza `SalaryExpectationSummary` del resumen) y motivo de cierre; lo que falta viaja como `null`.
 
 - *Alternativa:* agrandar `ApplicationSummary` y reutilizarlo. Se descarta: la lista no necesita el motivo ni el canal, y cada pantalla debería poder crecer sola.
 
@@ -35,7 +35,7 @@ Va en `application/readmodel`, separado de `ApplicationSummary`. Lleva empresa, 
 
 ### 3. API
 
-`GET /api/applications/{id}` → `200` con el detalle, o `404` con `ProblemDetail` en español («No existe la postulación»). Se anota en `ApplicationsApi`. `ApplicationsErrorHandler` no cambia.
+`GET /api/applications/{id}` → `200` con el detalle, o `404` con `ProblemDetail` en español (el mensaje existente «No existe la postulación <id>»). Se anota en `ApplicationsApi`. `ApplicationsErrorHandler` no cambia.
 
 ### 4. Sin migración
 
@@ -44,7 +44,7 @@ Los datos ya están en la tabla `application`. El adapter ya sabe leerlos, así 
 ### 5. Frontend
 
 - `ApplicationsService.getDetail(id)` hace `GET /api/applications/{id}`.
-- La lista enlaza cada postulación a `/postulaciones/:id`.
+- La lista enlaza cada postulación a `/postulaciones/:id` con el enlace «Detalle», también las cerradas: es la única forma de llegar al motivo de cierre. Una fila cerrada conserva solo ese enlace (esto modifica la spec de `application-closing`: antes decía «sin enlaces»).
 - `ApplicationDetailPage` muestra los datos y «Sin registrar» donde falte uno. El motivo de cierre se ve como «Sin respuesta» o «Ya no me interesa».
 
 ## Risks / Trade-offs
