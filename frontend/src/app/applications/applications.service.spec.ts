@@ -25,4 +25,20 @@ describe('ApplicationsService', () => {
     expect(done).toBe(true);
     http.verify();
   });
+
+  it('registers the submission with POST /api/applications/{id}/submission', () => {
+    const service = TestBed.inject(ApplicationsService);
+    const http = TestBed.inject(HttpTestingController);
+    const submission = { submittedOn: '2026-12-10', channel: 'LinkedIn' };
+    let done = false;
+
+    service.registerSubmission('42', submission).subscribe(() => (done = true));
+
+    const request = http.expectOne('/api/applications/42/submission');
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual(submission);
+    request.flush(null, { status: 204, statusText: 'No Content' });
+    expect(done).toBe(true);
+    http.verify();
+  });
 });

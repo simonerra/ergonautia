@@ -76,6 +76,50 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/ProblemDetail"
+  /api/applications/{id}/submission:
+    post:
+      tags:
+      - applications-controller
+      summary: Registrar el envío
+      description: "Registra que la persona envió la postulación, con la fecha y el\
+        \ canal. La postulación pasa de Interesado a Enviada. Solo se puede registrar\
+        \ una vez."
+      operationId: registerSubmission
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmissionRequest"
+        required: true
+      responses:
+        "204":
+          description: Envío registrado.
+        "400":
+          description: "Datos inválidos: canal vacío o fecha futura. El detalle lo\
+            \ dice, en español."
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "404":
+          description: No existe la postulación.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "409":
+          description: La postulación ya fue enviada.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
   /api/applications:
     get:
       tags:
@@ -142,6 +186,14 @@ components:
       type: object
       properties:
         id:
+          type: string
+    SubmissionRequest:
+      type: object
+      properties:
+        submittedOn:
+          type: string
+          format: date
+        channel:
           type: string
     ApplicationSummary:
       type: object

@@ -2,6 +2,7 @@ package ergonautia.applications.infrastructure.in.web.api;
 
 import ergonautia.applications.application.readmodel.ApplicationSummary;
 import ergonautia.applications.infrastructure.in.web.dto.SalaryExpectationRequest;
+import ergonautia.applications.infrastructure.in.web.dto.SubmissionRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -31,4 +32,19 @@ public interface ApplicationsApi {
             content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
                     schema = @Schema(implementation = ProblemDetail.class)))
     ResponseEntity<Void> setSalaryExpectation(UUID id, SalaryExpectationRequest request);
+
+    @Operation(summary = "Registrar el envío",
+            description = "Registra que la persona envió la postulación, con la fecha y el canal. "
+                    + "La postulación pasa de Interesado a Enviada. Solo se puede registrar una vez.")
+    @ApiResponse(responseCode = "204", description = "Envío registrado.")
+    @ApiResponse(responseCode = "400", description = "Datos inválidos: canal vacío o fecha futura. El detalle lo dice, en español.",
+            content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "404", description = "No existe la postulación.",
+            content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "409", description = "La postulación ya fue enviada.",
+            content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    ResponseEntity<Void> registerSubmission(UUID id, SubmissionRequest request);
 }

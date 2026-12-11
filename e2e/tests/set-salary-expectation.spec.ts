@@ -12,6 +12,8 @@ test('defining the salary expectation of an application shows it in the list', a
   await expect(row).toContainText('(Interesado)');
 
   await row.getByRole('link', { name: 'Expectativa de sueldo' }).click();
+  // The button is disabled only once Angular has bound the form: filling earlier would be overwritten.
+  await expect(page.getByRole('button', { name: 'Guardar' })).toBeDisabled();
   await page.getByLabel('Monto mensual').fill('2500000');
   await page.getByLabel('Moneda').selectOption('CLP');
   await page.getByLabel('Bruto o líquido').selectOption('NET');

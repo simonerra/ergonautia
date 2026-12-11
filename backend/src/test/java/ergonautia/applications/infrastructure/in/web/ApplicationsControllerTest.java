@@ -2,15 +2,18 @@ package ergonautia.applications.infrastructure.in.web;
 
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import ergonautia.applications.application.exception.ApplicationNotFoundException;
 import ergonautia.applications.application.usecase.ListApplications;
+import ergonautia.applications.application.usecase.RegisterSubmission;
 import ergonautia.applications.application.usecase.SetSalaryExpectation;
 import ergonautia.applications.domain.salary.Currency;
 import ergonautia.applications.domain.salary.SalaryBasis;
+import java.time.LocalDate;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,6 +35,9 @@ class ApplicationsControllerTest {
 
     @MockitoBean
     SetSalaryExpectation setSalaryExpectation;
+
+    @MockitoBean
+    RegisterSubmission registerSubmission;
 
     @Test
     void putSalaryExpectationCallsTheUseCaseAndRespondsNoContent() throws Exception {
@@ -93,6 +99,72 @@ class ApplicationsControllerTest {
                 """)
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.detail").value("No existe la postulación " + id));
+    }
+
+    @Test
+    void postSubmissionCallsTheUseCaseAndRespondsNoContent() throws Exception {
+        UUID id = UUID.randomUUID();
+
+        postSubmission(id, """
+                { "submittedOn": "2026-12-09", "channel": "LinkedIn" }
+                """)
+                .andExpect(status().isNoContent());
+
+        verify(registerSubmission).execute(id, LocalDate.of(2026, 12, 9), "LinkedIn");
+    }
+
+    @Test
+    void anInvalidSubmissionIsABadRequestWithTheDomainMessage() throws Exception {
+        UUID id = UUID.randomUUID();
+        doThrow(new IllegalArgumentException("El canal es obligatorio"))
+                .when(registerSubmission).execute(id, LocalDate.of(2026, 12, 9), " ");
+
+        postSubmission(id, """
+                { "submittedOn": "2026-12-09", "channel": " " }
+                """)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("El canal es obligatorio"));
+    }
+
+    @Test
+    void aSubmissionBodyThatCannotBeReadIsABadRequestInSpanish() throws Exception {
+        postSubmission(UUID.randomUUID(), """
+                { "submittedOn": "ayer", "channel": "LinkedIn" }
+                """)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("El cuerpo de la petición no es válido"));
+    }
+
+    @Test
+    void anAlreadySubmittedApplicationIsAConflictWithTheDomainMessage() throws Exception {
+        UUID id = UUID.randomUUID();
+        doThrow(new IllegalStateException("La postulación ya fue enviada"))
+                .when(registerSubmission).execute(id, LocalDate.of(2026, 12, 9), "LinkedIn");
+
+        postSubmission(id, """
+                { "submittedOn": "2026-12-09", "channel": "LinkedIn" }
+                """)
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail").value("La postulación ya fue enviada"));
+    }
+
+    @Test
+    void submittingAnUnknownApplicationIsNotFound() throws Exception {
+        UUID id = UUID.randomUUID();
+        doThrow(new ApplicationNotFoundException(id))
+                .when(registerSubmission).execute(id, LocalDate.of(2026, 12, 9), "LinkedIn");
+
+        postSubmission(id, """
+                { "submittedOn": "2026-12-09", "channel": "LinkedIn" }
+                """)
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("No existe la postulación " + id));
+    }
+
+    private ResultActions postSubmission(UUID id, String body) throws Exception {
+        return mvc.perform(post("/api/applications/{id}/submission", id)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body));
     }
 
     private ResultActions putSalaryExpectation(UUID id, String body) throws Exception {

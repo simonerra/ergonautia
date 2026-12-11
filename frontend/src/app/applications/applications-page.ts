@@ -26,6 +26,10 @@ import { describeSalaryExpectation } from './salary-expectation-format';
                 ·
                 <a [routerLink]="['/postulaciones', application.id, 'expectativa-sueldo']">Expectativa de sueldo</a>
               }
+              @if (application.status === 'INTERESTED') {
+                ·
+                <a [routerLink]="['/postulaciones', application.id, 'envio']">Registrar envío</a>
+              }
             </li>
           }
         </ul>

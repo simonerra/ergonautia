@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { ApplicationsPage } from './applications/applications-page';
+import { RegisterSubmissionPage } from './applications/register-submission-page';
 import { SalaryExpectationPage } from './applications/salary-expectation-page';
 import { RegisterJobPostingPage } from './job-postings/register-job-posting-page';
 
@@ -7,4 +8,5 @@ export const routes: Routes = [
   { path: '', component: ApplicationsPage },
   { path: 'avisos/nuevo', component: RegisterJobPostingPage },
   { path: 'postulaciones/:id/expectativa-sueldo', component: SalaryExpectationPage },
+  { path: 'postulaciones/:id/envio', component: RegisterSubmissionPage },
 ];

@@ -43,7 +43,7 @@ Fuente: [`hexagonal-module.puml`](../diagramas/architecture/hexagonal-module.pum
 ```
 applications/
 ├── events/                   Domain events que otros módulos escuchan: API pública (@NamedInterface)
-├── domain/                   Aggregate, entities y value objects; un paquete por concepto (origin/, salary/)
+├── domain/                   Aggregate, entities y value objects; un paquete por concepto (origin/, salary/, submission/)
 ├── application/
 │   ├── usecase/              Un caso de uso por command o query (clases concretas)
 │   ├── readmodel/            Lo que devuelven las queries (por ejemplo, ApplicationSummary)

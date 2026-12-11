@@ -15,8 +15,8 @@ class "Postulación" as Application <<aggregate root>> {
   sinRespuesta: sí / no
 }
 class "Envío" as Submission <<value object>> {
-  fecha
-  canal
+  fecha: hoy o pasada
+  canal: texto libre
 }
 class "Origen" as Origin <<value object>> {
   tipo: aviso | invitación
