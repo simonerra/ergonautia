@@ -16,7 +16,7 @@
 
 **Non-Goals:**
 - Publicar `ApplicationClosed` (nadie lo escucha todavía).
-- Guardar la fecha de cierre: llega con el historial (#19).
+- Guardar la fecha de cierre: se decide junto con dónde mostrar el cierre (ver «Pendientes para después»).
 - Reabrir una postulación.
 
 ## Commands y domain events
@@ -56,7 +56,7 @@ Luego guarda `closingReason` y pasa a `CLOSED`. El envío, si existe, no cambia.
 
 ### 4. Caso de uso
 
-`CloseApplication.execute(UUID applicationId, ClosingReason reason)`: busca con `findById`, llama a `close` y guarda. Si no existe, lanza `ApplicationNotFoundException`.
+`CloseApplication.execute(UUID applicationId, ClosingReason reason)`: busca con `findById`, llama a `close` y guarda. Si no existe, lanza `ApplicationNotFoundException`. Se registra como bean en `infrastructure/config/ApplicationsConfiguration` (no necesita el `Clock`).
 
 ### 5. API
 
@@ -71,20 +71,21 @@ Luego guarda `closingReason` y pasa a `CLOSED`. El envío, si existe, no cambia.
 `V6__add_closing_reason_to_application.sql` agrega `closing_reason TEXT`, **nullable**, con un `CHECK` de que tiene valor si y solo si `status = 'CLOSED'`.
 
 - **Filas existentes:** ninguna está en `CLOSED` (hasta hoy no había cómo llegar ahí), así que todas quedan con `closing_reason` en `NULL` y cumplen el `CHECK`. No hay que borrar la base.
-- `ApplicationJpaEntity` mapea el motivo como `@Enumerated(EnumType.STRING)`. Un IT del adapter lo lee de vuelta, como se hizo con el envío.
+- `ApplicationJpaEntity` mapea el motivo como `@Enumerated(EnumType.STRING)` en la columna `closing_reason`. `ApplicationPersistenceAdapterIT` lo lee de vuelta, como se hizo con el envío.
+- El acceptance test (`CloseApplicationFlowIT`) pasa a verde aunque el motivo no se guarde, porque solo revisa el estado: el que prueba el motivo guardado es el IT del adapter.
 
 ### 7. Frontend
 
-- `ApplicationsService.closeApplication(id, reason)`.
-- La lista muestra «Cerrar» solo en las filas en `INTERESTED` o `SUBMITTED`, con un enlace a `/postulaciones/:id/cierre`.
+- `ApplicationsService.closeApplication(id, reason)`, con el tipo `ClosingReason = 'NO_RESPONSE' | 'NOT_INTERESTED'`.
+- La lista muestra «Cerrar» solo en las filas en `INTERESTED` o `SUBMITTED` (`canClose` en `ApplicationsPage`, la R11 vista desde la interfaz), con un enlace a `/postulaciones/:id/cierre`.
 - `CloseApplicationPage` (Reactive Forms): un `<select>` «Motivo de cierre» sin opción elegida al entrar (es obligatorio) y el botón «Cerrar postulación». Al guardar vuelve a `/`, y si la API responde un error muestra el `detail`.
 
 ## Risks / Trade-offs
 
 - **Cerrar es definitivo:** no hay reabrir. Si alguien cierra por error, la postulación queda cerrada. Se acepta por ahora; reabrir se puede proponer como story si pasa.
-- **El motivo no se ve todavía en la lista:** se guarda, pero recién se muestra con el detalle (#19).
+- **El motivo no se ve todavía:** se guarda, pero ninguna pantalla lo muestra aún.
 
 ## Pendientes para después
 
-- Mostrar el motivo y la fecha de cierre (#19).
+- Decidir si y dónde mostrar el motivo y la fecha de cierre (por ejemplo, el detalle de la #19, la lista u otra story); el motivo ya se guarda.
 - Unificar los mensajes de «estado que no admite el command», si se siguen repitiendo (viene de la #17).

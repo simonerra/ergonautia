@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-// Pending until the frontend can close an application (openspec/changes/close-application, task 10.1).
-test.fixme('closing an application shows it in the list as closed, without links', async ({ page }) => {
+test('closing an application shows it in the list as closed, without links', async ({ page }) => {
   // The e2e tests share one database: a unique company finds this test's row among the others.
   const company = `Acme ${Date.now()}`;
   await page.goto('/');

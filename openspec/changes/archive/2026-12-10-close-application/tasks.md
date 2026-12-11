@@ -69,16 +69,16 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 10. End-to-end y verificación
 
-- [ ] 10.1 [e2e] Se quita el `fixme` del e2e de la 1.2 y pasa a verde; verifica `npm test` en `e2e/` (con los puertos 8080 y 4200 libres).
-- [ ] 10.2 [verificación] Verificación final: `./mvnw verify`, los tests del frontend y el e2e pasan.
+- [x] 10.1 [e2e] Se quita el `fixme` del e2e de la 1.2 y pasa a verde; verifica `npm test` en `e2e/` (con los puertos 8080 y 4200 libres).
+- [x] 10.2 [verificación] Verificación final: `./mvnw verify`, los tests del frontend y el e2e pasan.
 
 ## Al terminar
 
 Antes de archivar (son casillas, porque ocurren mientras `tasks.md` aún está vivo):
 
-- [ ] [verificación] `/openspec-verify-change` para revisar que lo implementado calza con la spec.
-- [ ] [docs] Ajustar `design.md` a la estructura final del código.
-- [ ] [gestión] Archivar el change: sus requirements pasan a `openspec/specs/` y el change, a `openspec/changes/archive/`.
+- [x] [verificación] `/openspec-verify-change` para revisar que lo implementado calza con la spec.
+- [x] [docs] Ajustar `design.md` a la estructura final del código.
+- [x] [gestión] Archivar el change: sus requirements pasan a `openspec/specs/` y el change, a `openspec/changes/archive/`.
 
 ⏸ **Pausa 4: cierre.** Se revisa el diff completo y se hace el commit: `test: add e2e for closing an application and archive the change`.
 

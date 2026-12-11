@@ -33,7 +33,8 @@ Ninguna.
 - Reabrir una postulación cerrada.
 - La marca automática «sin respuesta» tras 3 meses (R7): aquí la persona elige el motivo a mano.
 - Retirar una postulación en proceso (`WithdrawApplication`): es otro command y otro estado (*Retirada*).
-- Mostrar el motivo o la fecha de cierre en la lista o en el detalle (#19), y separar abiertas de cerradas en la lista (#18).
+- Mostrar el motivo o la fecha de cierre: queda por decidir si y dónde (por ejemplo, el detalle de la #19, la lista u otra story); el motivo ya se guarda.
+- Separar abiertas de cerradas en la lista (#18).
 - Publicar el domain event `ApplicationClosed` a otros módulos: todavía nadie lo escucha.
 
 ## Impact
