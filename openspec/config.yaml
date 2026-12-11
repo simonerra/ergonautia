@@ -23,6 +23,10 @@ rules:
     - Nombra los commands y domain events nuevos; todos deben estar en el glosario antes de aprobar
     - Si agrega una migración de base de datos, indica qué pasa con las filas que ya existen
   tasks:
-    - Ordena las tareas outside-in (double loop TDD) - primero el acceptance test que falla, luego de afuera hacia adentro (infrastructure, application, domain)
+    - Sigue la plantilla de tasks.md de docs/03-proceso/metodologia.md
+    - Antes de empezar va en tres bloques - Gestión en GitHub, Documentación y OpenSpec
+    - "Orden - acceptance test en rojo, base de datos primero si hay migración (solo esquema), backend outside-in (web, caso de uso, domain y adapter de persistencia), documentación del backend, frontend, e2e y Al terminar"
+    - Marca con ⏸ las cuatro pausas (spec, backend y API, frontend, cierre), cada una con su mensaje de commit; si una no aplica, dilo
+    - No escribas nombres de personas ni quién es driver o navigator
     - Cada tarea es un ciclo de TDD - test que falla, código mínimo, refactor
     - Incluye un test e2e de Playwright cuando la story cambia la UI
