@@ -52,9 +52,9 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 Antes de archivar (son casillas, porque ocurren mientras `tasks.md` aún está vivo):
 
-- [ ] [verificación] `/openspec-verify-change` para revisar que lo implementado calza con la spec (OpenSpec).
-- [ ] [docs] Ajustar `design.md` a la estructura final del código.
-- [ ] [gestión] Archivar el change con `/openspec-archive` (OpenSpec).
+- [x] [verificación] `/openspec-verify-change` para revisar que lo implementado calza con la spec (OpenSpec).
+- [x] [docs] Ajustar `design.md` a la estructura final del código.
+- [x] [gestión] Archivar el change con `/openspec-archive`: sus requirements pasan a `openspec/specs/` y el change a `openspec/changes/archive/` (OpenSpec).
 
 Después de archivar (sin casillas: este archivo ya queda archivado; el avance se ve en el PR y en el board):
 

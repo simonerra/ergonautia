@@ -63,11 +63,13 @@ Si el estado no es *Interesado*, `submit` lanza `IllegalStateException("La postu
 
 ### 6. Caso de uso y port
 
-`RegisterSubmission.execute(UUID applicationId, LocalDate submittedOn, String channel)`: busca con `ApplicationRepository.findById` (ya existe), llama a `submit` y guarda. Si no existe, lanza la `ApplicationNotFoundException` que ya existe.
+`RegisterSubmission.execute(UUID applicationId, LocalDate submittedOn, String channel)`: busca con `ApplicationRepository.findById` (ya existe), llama a `submit` con la fecha de hoy del `Clock` y guarda. Si no existe, lanza la `ApplicationNotFoundException` que ya existe.
+
+- `Clock` (`Clock.systemDefaultZone()`) y `RegisterSubmission` se registran como beans en `infrastructure/config/ApplicationsConfiguration`.
 
 ### 7. API
 
-`POST /api/applications/{id}/submission` (anotado en `ApplicationsApi`) con `{ "submittedOn": "2026-12-09", "channel": "LinkedIn" }` → `204 No Content`.
+`POST /api/applications/{id}/submission` (anotado en `ApplicationsApi`) con `{ "submittedOn": "2026-12-09", "channel": "LinkedIn" }` → `204 No Content`. El body es el DTO `SubmissionRequest`, en `infrastructure/in/web/dto`.
 
 - `POST` y no `PUT`, porque no es idempotente: la segunda vez responde `409`.
 - *Alternativa:* `PATCH /api/applications/{id}` con `{ "status": "SUBMITTED" }`. Es más genérico, pero esconde el command del dominio detrás de un cambio de campo.
@@ -75,7 +77,8 @@ Si el estado no es *Interesado*, `submit` lanza `IllegalStateException("La postu
 ### 8. Frontend
 
 - Ruta `/postulaciones/:id/envio` con `RegisterSubmissionPage` (Reactive Forms): fecha con `<input type="date">`, hoy por defecto; canal de texto. Al guardar vuelve a `/`. Si la API responde con error, muestra el `detail` como en el formulario de avisos.
-- `ApplicationsService.registerSubmission(id, submittedOn, channel)`.
+- `ApplicationsService.registerSubmission(id, { submittedOn, channel })`, con la interfaz `Submission`.
+- «Hoy» se calcula en la zona horaria del navegador (`yyyy-MM-dd`), igual que el `Clock` del backend usa la zona del sistema. El canal no acepta solo espacios (`Validators.pattern(/\S/)`).
 - La lista muestra «Registrar envío» solo en las filas en `INTERESTED`.
 
 ### 9. Migración
@@ -93,4 +96,3 @@ Si el estado no es *Interesado*, `submit` lanza `IllegalStateException("La postu
 
 - Revisar el mensaje de R2 cuando exista el estado *Invitado*.
 - Unificar con R1 el mensaje de «estado que no admite el comando», si empiezan a repetirse.
-- El body va en un DTO `SubmissionRequest` dentro de `in/web/dto`.
