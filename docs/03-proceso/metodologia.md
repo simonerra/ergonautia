@@ -17,7 +17,7 @@ Cómo trabajamos en Ergonautia. El objetivo es doble: construir el producto y **
 
 - **Duran 1 día.** La *Iteration 0* es la preparación: visión, dominio, metodología, arquitectura, backlog y walking skeleton.
 - **Planning, al empezar:** se eligen del backlog las issues del día y se les asigna la iteration actual. Aparecen solas en el board, en *Por hacer*.
-- **Retrospective, al terminar:** tres preguntas: *¿qué funcionó?, ¿qué no?, ¿qué cambio?* Si sale un cambio concreto, se crea una issue o se ajusta este documento.
+- **Retrospective, al terminar:** tres preguntas: *¿qué funcionó?, ¿qué no?, ¿qué cambio?* Si sale un cambio concreto, se crea una issue o se ajusta este documento. Se hace aunque la iteration haya sido corta; si no se alcanza al final del día, es lo primero del día siguiente, antes del planning.
   Cada retro queda en [`retrospectives/iteration-NN.md`](retrospectives/), a partir de la [plantilla](retrospectives/template.md).
 - **Lo que no se terminó** pasa a la iteration siguiente.
 
@@ -56,7 +56,7 @@ Todo lo que lleva código se especifica con **OpenSpec** (SDD): la spec vive en 
 
 1. **Specify.** Se crea el change en `openspec/changes/<change>/`: `proposal.md` (por qué y qué), `specs/` (requirements con sus scenarios), `design.md` (qué cambia en el dominio y en la arquitectura) y `tasks.md` (los pasos). La IA escribe el borrador; la persona lo corrige y lo **aprueba**. Si aparece un término nuevo del dominio, entra primero al [glosario](../02-dominio/01-glosario.md); antes de aprobar se revisa que cada command y domain event nuevo esté ahí.
 2. **Acceptance test.** Un scenario se convierte en un test que falla.
-3. **TDD ping-pong.** *Red → green → refactor*, cambiando de driver en cada vuelta: uno escribe el test que falla y el otro el código mínimo para que pase. Se trabaja **outside-in** (*double loop TDD*): el acceptance test del paso 2 es el loop de afuera, y se baja capa por capa, *infrastructure → application → domain*, con tests unitarios hasta que pasa. Partir por lo que se ve da contexto para entender las capas de adentro. Nunca se escribe código de producción sin un test que falle. Las tasks se marcan en `tasks.md` a medida que se completan.
+3. **TDD.** *Red → green → refactor*: primero el test que falla y después el código mínimo para que pase. Se trabaja **outside-in** (*double loop TDD*): el acceptance test del paso 2 es el loop de afuera, y se baja capa por capa, *infrastructure → application → domain*, con tests unitarios hasta que pasa. Partir por lo que se ve da contexto para entender las capas de adentro. Nunca se escribe código de producción sin un test que falle. Las tasks se marcan en `tasks.md` a medida que se completan, siguiendo la [plantilla de `tasks.md`](#plantilla-de-tasksmd).
 4. **Archive.** El change se archiva: sus requirements pasan a `openspec/specs/`, la spec viva de lo que hace el sistema.
 5. **Review.** Pull request con su diff revisado.
 6. **Integrate.** Merge cuando se cumple la Definition of Done.
@@ -71,10 +71,35 @@ Todo lo que lleva código se especifica con **OpenSpec** (SDD): la spec vive en 
 | Paso | Driver | Navigator |
 |---|---|---|
 | Specify | IA: escribe el borrador | Persona: corrige y aprueba |
-| Acceptance test y TDD ping-pong | Rota en cada vuelta | El otro |
+| Acceptance test y TDD | IA, todo el tiempo | Persona: revisa en cada pausa |
 | Review e integrate | Persona: revisa el PR y hace merge | IA: review extra si se le pide |
 
 Las decisiones, los commits y los merges son siempre de la persona.
+
+#### Trabajo con pausas
+
+La IA avanza por las tasks sin detenerse y se detiene solo en cuatro **pausas** fijas, marcadas con ⏸ en `tasks.md`, o si algo cambiaría la spec:
+
+| Pausa | Qué revisa la persona | Commit |
+|---|---|---|
+| 1. Spec | `proposal.md`, `specs/`, `design.md` y `tasks.md`; los aprueba | `docs: propose the … change` |
+| 2. Backend y API | Los tests, Swagger UI y Postman | `feat: …` |
+| 3. Frontend | Los tests y la página en el navegador | `feat: …` |
+| 4. Cierre | Verificación final, `design.md` ajustado y change archivado | `docs: archive the … change` |
+
+- **Un commit por pausa**, que hace la persona. La IA no avanza a la pausa siguiente hasta que la persona confirma el commit de la anterior, para que no se mezclen.
+- Una pausa que no aplica (por ejemplo, la 2 en una story solo de frontend) se indica en `tasks.md` y se salta.
+
+### Plantilla de `tasks.md`
+
+1. **Antes de empezar**, en tres bloques: *Gestión en GitHub* (issue en la iteration y *En curso*, branch creada), *Documentación* (glosario) y *OpenSpec* (change aprobado y enlazado desde la issue). Termina en la pausa 1.
+2. **Acceptance test en rojo:** el test del flujo del backend o, si la story es solo de frontend, el e2e. Si hay un e2e, se escribe al principio como pendiente (`fixme`).
+3. **Base de datos primero**, si la story tiene migración: solo el esquema, pensando en las filas que ya existen.
+4. **Backend outside-in:** web → caso de uso → domain → adapter de persistencia, donde el acceptance test pasa a verde.
+5. **Documentación del backend:** OpenAPI, Postman, glosario y diagramas. Termina en la pausa 2.
+6. **Frontend.** Termina en la pausa 3.
+7. **e2e** y **verificación final.**
+8. **Al terminar:** casillas solo para verify, ajustar `design.md` y archivar; termina en la pausa 4. Los pasos después de archivar (push, PR y merge) van como lista numerada, sin casillas.
 
 ## Git
 
