@@ -41,4 +41,19 @@ describe('ApplicationsService', () => {
     expect(done).toBe(true);
     http.verify();
   });
+
+  it('closes the application with POST /api/applications/{id}/closure', () => {
+    const service = TestBed.inject(ApplicationsService);
+    const http = TestBed.inject(HttpTestingController);
+    let done = false;
+
+    service.closeApplication('42', 'NOT_INTERESTED').subscribe(() => (done = true));
+
+    const request = http.expectOne('/api/applications/42/closure');
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual({ reason: 'NOT_INTERESTED' });
+    request.flush(null, { status: 204, statusText: 'No Content' });
+    expect(done).toBe(true);
+    http.verify();
+  });
 });

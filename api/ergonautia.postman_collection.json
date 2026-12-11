@@ -301,6 +301,105 @@
               }
             }
           ]
+        },
+        {
+          "name": "Cerrar postulación",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"NOT_INTERESTED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/applications/{{applicationId}}/closure",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "applications",
+                "{{applicationId}}",
+                "closure"
+              ]
+            },
+            "description": "Cierra la postulación con su motivo: `NO_RESPONSE` (sin respuesta) o `NOT_INTERESTED` (ya no me interesa). Solo desde Interesado o Enviada; la postulación pasa a Cerrada, un estado final. Usa la variable `applicationId`, que guarda «Listar postulaciones» (corre esa petición primero, con una postulación en Interesado o Enviada). Responde 204; 400 sin motivo o con uno desconocido, 404 si no existe y 409 si está terminada o en proceso."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('responde 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cerrar dos veces",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"NO_RESPONSE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/applications/{{applicationId}}/closure",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "applications",
+                "{{applicationId}}",
+                "closure"
+              ]
+            },
+            "description": "Corre «Cerrar postulación» primero: la misma postulación ya está cerrada, así que se rechaza con 409 y el detalle en español."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('responde 409', () => pm.response.to.have.status(409));",
+                  "pm.test('explica que está terminada', () => pm.expect(pm.response.json().detail).to.eql('La postulación está terminada'));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },

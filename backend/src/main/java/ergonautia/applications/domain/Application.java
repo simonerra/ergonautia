@@ -1,5 +1,6 @@
 package ergonautia.applications.domain;
 
+import ergonautia.applications.domain.closing.ClosingReason;
 import ergonautia.applications.domain.origin.Origin;
 import ergonautia.applications.domain.salary.SalaryExpectation;
 import ergonautia.applications.domain.submission.Submission;
@@ -17,9 +18,10 @@ public final class Application {
     private ApplicationStatus status;
     private SalaryExpectation salaryExpectation;
     private Submission submission;
+    private ClosingReason closingReason;
 
     private Application(UUID id, Origin origin, String company, String role, ApplicationStatus status,
-            SalaryExpectation salaryExpectation, Submission submission) {
+            SalaryExpectation salaryExpectation, Submission submission, ClosingReason closingReason) {
         this.id = Objects.requireNonNull(id);
         this.origin = Objects.requireNonNull(origin);
         this.company = requireText(company, "company");
@@ -27,18 +29,19 @@ public final class Application {
         this.status = Objects.requireNonNull(status);
         this.salaryExpectation = salaryExpectation;
         this.submission = submission;
+        this.closingReason = closingReason;
     }
 
     /** A new application, born from a job posting of interest: it always starts interested. */
     public static Application fromJobPosting(UUID jobPostingId, String company, String role) {
         return new Application(UUID.randomUUID(), Origin.jobPosting(jobPostingId), company, role,
-                ApplicationStatus.INTERESTED, null, null);
+                ApplicationStatus.INTERESTED, null, null, null);
     }
 
     /** Rebuilds an existing application from storage. */
     public static Application restore(UUID id, Origin origin, String company, String role, ApplicationStatus status,
-            SalaryExpectation salaryExpectation, Submission submission) {
-        return new Application(id, origin, company, role, status, salaryExpectation, submission);
+            SalaryExpectation salaryExpectation, Submission submission, ClosingReason closingReason) {
+        return new Application(id, origin, company, role, status, salaryExpectation, submission, closingReason);
     }
 
     private static String requireText(String value, String name) {
@@ -74,6 +77,24 @@ public final class Application {
         this.status = ApplicationStatus.SUBMITTED;
     }
 
+    /**
+     * Closes the application with its reason: only from interested or submitted (R11), never once finished (R1).
+     * It changes the status and stores the reason together, or neither; a submission, if any, stays.
+     */
+    public void close(ClosingReason reason) {
+        if (reason == null) {
+            throw new IllegalArgumentException("Indica el motivo de cierre");
+        }
+        if (status.isFinal()) {
+            throw new IllegalStateException("La postulación está terminada");
+        }
+        if (status != ApplicationStatus.INTERESTED && status != ApplicationStatus.SUBMITTED) {
+            throw new IllegalStateException("Solo se puede cerrar una postulación interesada o enviada");
+        }
+        this.closingReason = reason;
+        this.status = ApplicationStatus.CLOSED;
+    }
+
     public UUID id() { return id; }
     public Origin origin() { return origin; }
     public String company() { return company; }
@@ -81,4 +102,5 @@ public final class Application {
     public ApplicationStatus status() { return status; }
     public SalaryExpectation salaryExpectation() { return salaryExpectation; }
     public Submission submission() { return submission; }
+    public ClosingReason closingReason() { return closingReason; }
 }

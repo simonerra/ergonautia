@@ -120,6 +120,51 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/ProblemDetail"
+  /api/applications/{id}/closure:
+    post:
+      tags:
+      - applications-controller
+      summary: Cerrar la postulación
+      description: "Cierra una postulación interesada o enviada con su motivo: NO_RESPONSE\
+        \ (sin respuesta) o NOT_INTERESTED (ya no me interesa). La postulación pasa\
+        \ a Cerrada, un estado final."
+      operationId: closeApplication
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClosureRequest"
+        required: true
+      responses:
+        "204":
+          description: Postulación cerrada.
+        "400":
+          description: "Falta el motivo o no es uno de los válidos. El detalle lo\
+            \ dice, en español."
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "404":
+          description: No existe la postulación.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "409":
+          description: "La postulación está terminada o ya está en proceso (en ese\
+            \ caso se retira, no se cierra)."
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
   /api/applications:
     get:
       tags:
@@ -195,6 +240,14 @@ components:
           format: date
         channel:
           type: string
+    ClosureRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          enum:
+          - NO_RESPONSE
+          - NOT_INTERESTED
     ApplicationSummary:
       type: object
       properties:

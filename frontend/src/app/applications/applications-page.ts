@@ -30,6 +30,10 @@ import { describeSalaryExpectation } from './salary-expectation-format';
                 ·
                 <a [routerLink]="['/postulaciones', application.id, 'envio']">Registrar envío</a>
               }
+              @if (canClose(application.status)) {
+                ·
+                <a [routerLink]="['/postulaciones', application.id, 'cierre']">Cerrar</a>
+              }
             </li>
           }
         </ul>
@@ -44,4 +48,9 @@ export class ApplicationsPage {
   protected readonly statusLabel = applicationStatusLabel;
   protected readonly isFinal = isFinalStatus;
   protected readonly describe = describeSalaryExpectation;
+
+  /** Closing is only for interested or submitted applications (R11); later on, the person withdraws. */
+  protected canClose(status: string): boolean {
+    return status === 'INTERESTED' || status === 'SUBMITTED';
+  }
 }

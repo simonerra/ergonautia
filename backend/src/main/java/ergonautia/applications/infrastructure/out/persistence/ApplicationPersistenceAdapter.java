@@ -39,6 +39,6 @@ class ApplicationPersistenceAdapter implements ApplicationRepository {
     private static Application toDomain(ApplicationJpaEntity entity) {
         return Application.restore(entity.getId(), new Origin(entity.getOriginType(), entity.getOriginId()),
                 entity.getCompany(), entity.getRole(), entity.getStatus(), entity.salaryExpectation(),
-                entity.submission());
+                entity.submission(), entity.getClosingReason());
     }
 }

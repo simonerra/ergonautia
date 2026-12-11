@@ -53,6 +53,7 @@ Los términos están agrupados por [bounded context](03-bounded-contexts.md), en
 | **Moneda** | `Currency` | En qué moneda está un monto de sueldo: por ahora CLP (peso chileno) o USD (dólar) |
 | **Bruto / líquido** | `SalaryBasis` (`GROSS` / `NET`) | Si el monto de una expectativa de sueldo es antes (bruto) o después (líquido) de descuentos legales |
 | **Adjunto** | `Attachment` | Un archivo o nota que pertenece a una postulación: la prueba técnica entregada, pantallazos de conversaciones, las respuestas enviadas en el formulario |
+| **Motivo de cierre** | `ClosingReason` (`NO_RESPONSE` / `NOT_INTERESTED`) | Por qué la persona cerró una postulación: «Sin respuesta» o «Ya no me interesa» |
 
 ### Acciones
 
@@ -60,6 +61,7 @@ Los términos están agrupados por [bounded context](03-bounded-contexts.md), en
 |---|---|---|
 | **Definir expectativa de sueldo** | `setSalaryExpectation`, `SetSalaryExpectation`, `SalaryExpectationSet` | La persona define o cambia lo que pide de sueldo en una postulación. La nueva reemplaza a la anterior |
 | **Registrar envío** | `submit`, `RegisterSubmission`, `ApplicationSubmitted` | La persona registra que envió una postulación, con su fecha y canal. La postulación pasa de *Interesado* a *Enviada* (`submitted`) |
+| **Cerrar postulación** | `close`, `CloseApplication`, `ApplicationClosed` | La persona cierra una postulación que ya no le interesa o que no tuvo respuesta, con su motivo de cierre. Solo desde *Interesado* o *Enviada*; la postulación pasa a *Cerrada* (`closed`), un estado final |
 
 ### Proceso de selección
 

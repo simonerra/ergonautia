@@ -20,6 +20,9 @@ export interface Submission {
   channel: string;
 }
 
+/** Why the person closes an application: no answer, or it no longer interests them. */
+export type ClosingReason = 'NO_RESPONSE' | 'NOT_INTERESTED';
+
 export interface ApplicationSummary {
   id: string;
   company: string;
@@ -44,5 +47,10 @@ export class ApplicationsService {
   /** Registers that the application was sent: it goes from interested to submitted, only once. */
   registerSubmission(applicationId: string, submission: Submission): Observable<void> {
     return this.http.post<void>(`/api/applications/${applicationId}/submission`, submission);
+  }
+
+  /** Closes an interested or submitted application with its reason; it becomes closed, a final status. */
+  closeApplication(applicationId: string, reason: ClosingReason): Observable<void> {
+    return this.http.post<void>(`/api/applications/${applicationId}/closure`, { reason });
   }
 }

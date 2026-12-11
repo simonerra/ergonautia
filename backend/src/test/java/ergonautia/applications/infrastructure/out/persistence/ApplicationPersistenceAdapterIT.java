@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import ergonautia.TestcontainersConfiguration;
 import ergonautia.applications.application.port.out.ApplicationRepository;
 import ergonautia.applications.domain.Application;
+import ergonautia.applications.domain.closing.ClosingReason;
 import ergonautia.applications.domain.submission.Submission;
 import java.time.LocalDate;
 import java.util.UUID;
@@ -41,5 +42,16 @@ class ApplicationPersistenceAdapterIT {
         repository.save(application);
 
         assertThat(repository.findById(application.id()).orElseThrow().submission()).isNull();
+    }
+
+    @Test
+    void readsBackTheClosingReasonThatWasSaved() {
+        Application application = Application.fromJobPosting(UUID.randomUUID(), "Acme", "Backend Developer");
+        application.close(ClosingReason.NO_RESPONSE);
+
+        repository.save(application);
+
+        assertThat(repository.findById(application.id()).orElseThrow().closingReason())
+                .isEqualTo(ClosingReason.NO_RESPONSE);
     }
 }

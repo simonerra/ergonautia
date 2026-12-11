@@ -13,6 +13,7 @@ class "Postulación" as Application <<aggregate root>> {
   id
   estado: uno de 12 fijos
   sinRespuesta: sí / no
+  motivoDeCierre: sin respuesta | ya no me interesa (solo si está cerrada)
 }
 class "Envío" as Submission <<value object>> {
   fecha: hoy o pasada
