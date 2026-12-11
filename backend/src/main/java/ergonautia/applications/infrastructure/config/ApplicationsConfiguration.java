@@ -3,6 +3,7 @@ package ergonautia.applications.infrastructure.config;
 import ergonautia.applications.application.port.out.ApplicationRepository;
 import ergonautia.applications.application.usecase.CloseApplication;
 import ergonautia.applications.application.usecase.CreateApplication;
+import ergonautia.applications.application.usecase.GetApplicationDetail;
 import ergonautia.applications.application.usecase.ListApplications;
 import ergonautia.applications.application.usecase.RegisterSubmission;
 import ergonautia.applications.application.usecase.SetSalaryExpectation;
@@ -17,6 +18,11 @@ class ApplicationsConfiguration {
     @Bean
     ListApplications listApplications(ApplicationRepository repository) {
         return new ListApplications(repository);
+    }
+
+    @Bean
+    GetApplicationDetail getApplicationDetail(ApplicationRepository repository) {
+        return new GetApplicationDetail(repository);
     }
 
     @Bean

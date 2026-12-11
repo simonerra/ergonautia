@@ -179,6 +179,35 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ApplicationSummary"
+  /api/applications/{id}:
+    get:
+      tags:
+      - applications-controller
+      summary: Ver el detalle de una postulación
+      description: "Devuelve los datos actuales de la postulación: empresa, puesto,\
+        \ estado, envío, expectativa de sueldo y motivo de cierre. Lo que la postulació\
+        n no tiene viene como null."
+      operationId: detail
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: Detalle de la postulación.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApplicationDetail"
+        "404":
+          description: No existe la postulación.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
 components:
   schemas:
     SalaryExpectationRequest:
@@ -270,4 +299,29 @@ components:
         currency:
           type: string
         basis:
+          type: string
+    ApplicationDetail:
+      type: object
+      properties:
+        id:
+          type: string
+        company:
+          type: string
+        role:
+          type: string
+        status:
+          type: string
+        salaryExpectation:
+          $ref: "#/components/schemas/SalaryExpectationSummary"
+        submission:
+          $ref: "#/components/schemas/SubmissionSummary"
+        closingReason:
+          type: string
+    SubmissionSummary:
+      type: object
+      properties:
+        submittedOn:
+          type: string
+          format: date
+        channel:
           type: string

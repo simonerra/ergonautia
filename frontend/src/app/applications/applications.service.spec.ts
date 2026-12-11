@@ -10,6 +10,29 @@ describe('ApplicationsService', () => {
     });
   });
 
+  it('gets the detail of an application with GET /api/applications/{id}', () => {
+    const service = TestBed.inject(ApplicationsService);
+    const http = TestBed.inject(HttpTestingController);
+    const detail = {
+      id: '42',
+      company: 'Acme',
+      role: 'Backend Developer',
+      status: 'INTERESTED',
+      salaryExpectation: null,
+      submission: null,
+      closingReason: null,
+    };
+    let received: unknown;
+
+    service.getDetail('42').subscribe((value) => (received = value));
+
+    const request = http.expectOne('/api/applications/42');
+    expect(request.request.method).toBe('GET');
+    request.flush(detail);
+    expect(received).toEqual(detail);
+    http.verify();
+  });
+
   it('sets the salary expectation with PUT /api/applications/{id}/salary-expectation', () => {
     const service = TestBed.inject(ApplicationsService);
     const http = TestBed.inject(HttpTestingController);
