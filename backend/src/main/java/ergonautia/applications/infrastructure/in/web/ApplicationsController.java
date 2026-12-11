@@ -1,10 +1,12 @@
 package ergonautia.applications.infrastructure.in.web;
 
 import ergonautia.applications.application.readmodel.ApplicationSummary;
+import ergonautia.applications.application.usecase.CloseApplication;
 import ergonautia.applications.application.usecase.ListApplications;
 import ergonautia.applications.application.usecase.RegisterSubmission;
 import ergonautia.applications.application.usecase.SetSalaryExpectation;
 import ergonautia.applications.infrastructure.in.web.api.ApplicationsApi;
+import ergonautia.applications.infrastructure.in.web.dto.ClosureRequest;
 import ergonautia.applications.infrastructure.in.web.dto.SalaryExpectationRequest;
 import ergonautia.applications.infrastructure.in.web.dto.SubmissionRequest;
 import java.util.List;
@@ -29,6 +31,7 @@ class ApplicationsController implements ApplicationsApi {
     private final ListApplications listApplications;
     private final SetSalaryExpectation setSalaryExpectation;
     private final RegisterSubmission registerSubmission;
+    private final CloseApplication closeApplication;
 
     @Override
     @GetMapping
@@ -48,6 +51,13 @@ class ApplicationsController implements ApplicationsApi {
     @Override
     public ResponseEntity<Void> registerSubmission(@PathVariable UUID id, @RequestBody SubmissionRequest request) {
         registerSubmission.execute(id, request.submittedOn(), request.channel());
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping(path = "/{id}/closure", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @Override
+    public ResponseEntity<Void> closeApplication(@PathVariable UUID id, @RequestBody ClosureRequest request) {
+        closeApplication.execute(id, request.reason());
         return ResponseEntity.noContent().build();
     }
 }

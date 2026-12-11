@@ -1,6 +1,7 @@
 package ergonautia.applications.infrastructure.config;
 
 import ergonautia.applications.application.port.out.ApplicationRepository;
+import ergonautia.applications.application.usecase.CloseApplication;
 import ergonautia.applications.application.usecase.CreateApplication;
 import ergonautia.applications.application.usecase.ListApplications;
 import ergonautia.applications.application.usecase.RegisterSubmission;
@@ -36,5 +37,10 @@ class ApplicationsConfiguration {
     @Bean
     RegisterSubmission registerSubmission(ApplicationRepository repository, Clock clock) {
         return new RegisterSubmission(repository, clock);
+    }
+
+    @Bean
+    CloseApplication closeApplication(ApplicationRepository repository) {
+        return new CloseApplication(repository);
     }
 }

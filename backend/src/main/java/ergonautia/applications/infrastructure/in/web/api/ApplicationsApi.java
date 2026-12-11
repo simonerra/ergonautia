@@ -1,6 +1,7 @@
 package ergonautia.applications.infrastructure.in.web.api;
 
 import ergonautia.applications.application.readmodel.ApplicationSummary;
+import ergonautia.applications.infrastructure.in.web.dto.ClosureRequest;
 import ergonautia.applications.infrastructure.in.web.dto.SalaryExpectationRequest;
 import ergonautia.applications.infrastructure.in.web.dto.SubmissionRequest;
 import io.swagger.v3.oas.annotations.Operation;
@@ -47,4 +48,19 @@ public interface ApplicationsApi {
             content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
                     schema = @Schema(implementation = ProblemDetail.class)))
     ResponseEntity<Void> registerSubmission(UUID id, SubmissionRequest request);
+
+    @Operation(summary = "Cerrar la postulación",
+            description = "Cierra una postulación interesada o enviada con su motivo: NO_RESPONSE (sin respuesta) "
+                    + "o NOT_INTERESTED (ya no me interesa). La postulación pasa a Cerrada, un estado final.")
+    @ApiResponse(responseCode = "204", description = "Postulación cerrada.")
+    @ApiResponse(responseCode = "400", description = "Falta el motivo o no es uno de los válidos. El detalle lo dice, en español.",
+            content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "404", description = "No existe la postulación.",
+            content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "409", description = "La postulación está terminada o ya está en proceso (en ese caso se retira, no se cierra).",
+            content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    ResponseEntity<Void> closeApplication(UUID id, ClosureRequest request);
 }

@@ -68,6 +68,7 @@ Fuente: [`aggregate-postulacion.puml`](../diagramas/postulaciones/aggregate-post
 - **Las referencias a otros contextos son solo identificadores**, guardados como value objects: el **Origen** cuando es un aviso (de Avisos) y el **CV enviado** (Documentos). La invitación, en cambio, vive dentro de la postulación con lo que informa el reclutador. La postulación no copia sus datos ni sus reglas.
 - **CV enviado** puede ser el CV base o uno adaptado. Su id apunta a una versión exacta: en Documentos, cada versión guardada de un CV tiene su propio id, así que si después se edita el CV, la postulación sigue mostrando lo que realmente se mandó.
 - **Envío** (fecha y canal) es un value object que aparece al registrar el envío. La fecha no puede ser futura y el canal es texto libre, obligatorio. El envío se registra **una sola vez** (R2): una segunda vez se rechaza. El aviso no va ahí sino en el **Origen**, porque la postulación ya lo conoce desde *Interesado*, antes de enviarse.
+- **Motivo de cierre** («Sin respuesta» o «Ya no me interesa») se guarda al cerrar la postulación, y solo existe si está *Cerrada*. Cerrar solo se puede desde *Interesado* o *Enviada* (R11); de *En proceso* en adelante, la persona se retira (*Retirar postulación*).
 - **Expectativa de sueldo** es un value object: monto mensual entero, moneda (CLP o USD) y si es bruto o líquido. Se puede definir mientras la postulación no esté en un estado final, y una nueva **reemplaza** a la anterior (R1 la rechaza en un estado final).
 - **Value object:** se define por sus datos y no cambia; para cambiarlo se reemplaza (la expectativa de sueldo, el feedback). **Entity:** tiene identidad propia y cambia con el tiempo (una entrevista que se reprograma).
 
@@ -108,3 +109,4 @@ Lo que el aggregate nunca permite. Cada regla será al menos un test automatizad
 | R8 | El **feedback** solo se registra en un estado final |
 | R9 | **Una postulación por empleo:** si llega una invitación para un empleo que ya tiene postulación, se registra en ella en vez de crear otra (se verifica al crear) |
 | R10 | Al pasar a un **estado final**, la etapa abierta se **cierra sola** (sin quedar superada): una postulación terminada no tiene etapas abiertas |
+| R11 | **Cerrar postulación** solo se puede desde *Interesado* o *Enviada*; de *En proceso* en adelante, la persona se retira (*Retirar postulación*) |

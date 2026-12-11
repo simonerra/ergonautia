@@ -3,6 +3,7 @@ package ergonautia.applications.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import ergonautia.applications.domain.closing.ClosingReason;
 import ergonautia.applications.domain.origin.Origin;
 import ergonautia.applications.domain.salary.Currency;
 import ergonautia.applications.domain.salary.SalaryBasis;
@@ -64,7 +65,7 @@ class ApplicationTest {
     @Test
     void rejectsTheSalaryExpectationInAFinalStatus() {
         Application application = Application.restore(UUID.randomUUID(), Origin.jobPosting(jobPostingId), "Acme",
-                "Backend Developer", ApplicationStatus.REJECTED, null, null);
+                "Backend Developer", ApplicationStatus.REJECTED, null, null, null);
 
         assertThatThrownBy(() -> application
                 .setSalaryExpectation(new SalaryExpectation(2_500_000, Currency.CLP, SalaryBasis.NET)))
@@ -120,5 +121,73 @@ class ApplicationTest {
                 .hasMessage("La postulación ya fue enviada");
         assertThat(application.submission()).isEqualTo(first);
         assertThat(application.status()).isEqualTo(ApplicationStatus.SUBMITTED);
+    }
+
+    @Test
+    void closeMovesAnInterestedApplicationToClosedWithItsReason() {
+        Application application = Application.fromJobPosting(jobPostingId, "Acme", "Backend Developer");
+
+        application.close(ClosingReason.NOT_INTERESTED);
+
+        assertThat(application.status()).isEqualTo(ApplicationStatus.CLOSED);
+        assertThat(application.closingReason()).isEqualTo(ClosingReason.NOT_INTERESTED);
+    }
+
+    @Test
+    void closeMovesASubmittedApplicationToClosedAndKeepsItsSubmission() {
+        Application application = Application.fromJobPosting(jobPostingId, "Acme", "Backend Developer");
+        Submission submission = new Submission(LocalDate.of(2026, 12, 9), "LinkedIn");
+        application.submit(submission, TODAY);
+
+        application.close(ClosingReason.NO_RESPONSE);
+
+        assertThat(application.status()).isEqualTo(ApplicationStatus.CLOSED);
+        assertThat(application.closingReason()).isEqualTo(ClosingReason.NO_RESPONSE);
+        assertThat(application.submission()).isEqualTo(submission);
+    }
+
+    @Test
+    void closeRequiresAReasonAndTheApplicationStaysTheSame() {
+        Application application = Application.fromJobPosting(jobPostingId, "Acme", "Backend Developer");
+
+        assertThatThrownBy(() -> application.close(null))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Indica el motivo de cierre");
+        assertThat(application.status()).isEqualTo(ApplicationStatus.INTERESTED);
+        assertThat(application.closingReason()).isNull();
+    }
+
+    @Test
+    void aClosedApplicationCannotBeClosedAgainAndKeepsItsReason() {
+        Application application = Application.fromJobPosting(jobPostingId, "Acme", "Backend Developer");
+        application.close(ClosingReason.NO_RESPONSE);
+
+        assertThatThrownBy(() -> application.close(ClosingReason.NOT_INTERESTED))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessage("La postulación está terminada");
+        assertThat(application.closingReason()).isEqualTo(ClosingReason.NO_RESPONSE);
+    }
+
+    @Test
+    void aRejectedApplicationCannotBeClosed() {
+        Application application = Application.restore(UUID.randomUUID(), Origin.jobPosting(jobPostingId), "Acme",
+                "Backend Developer", ApplicationStatus.REJECTED, null, null, null);
+
+        assertThatThrownBy(() -> application.close(ClosingReason.NO_RESPONSE))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessage("La postulación está terminada");
+        assertThat(application.status()).isEqualTo(ApplicationStatus.REJECTED);
+    }
+
+    @Test
+    void anApplicationInProgressCannotBeClosed() {
+        Application application = Application.restore(UUID.randomUUID(), Origin.jobPosting(jobPostingId), "Acme",
+                "Backend Developer", ApplicationStatus.IN_PROGRESS, null, null, null);
+
+        assertThatThrownBy(() -> application.close(ClosingReason.NOT_INTERESTED))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessage("Solo se puede cerrar una postulación interesada o enviada");
+        assertThat(application.status()).isEqualTo(ApplicationStatus.IN_PROGRESS);
+        assertThat(application.closingReason()).isNull();
     }
 }

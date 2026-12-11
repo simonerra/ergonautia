@@ -2,6 +2,7 @@ package ergonautia.applications.infrastructure.out.persistence;
 
 import ergonautia.applications.domain.Application;
 import ergonautia.applications.domain.ApplicationStatus;
+import ergonautia.applications.domain.closing.ClosingReason;
 import ergonautia.applications.domain.origin.OriginType;
 import ergonautia.applications.domain.salary.Currency;
 import ergonautia.applications.domain.salary.SalaryBasis;
@@ -63,6 +64,10 @@ class ApplicationJpaEntity {
     @Column(name = "submission_channel")
     private String submissionChannel;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "closing_reason")
+    private ClosingReason closingReason;
+
     @Column(name = "created_at", insertable = false, updatable = false)
     private Instant createdAt;
 
@@ -75,7 +80,7 @@ class ApplicationJpaEntity {
                 expectation == null ? null : expectation.currency(),
                 expectation == null ? null : expectation.basis(),
                 submission == null ? null : submission.submittedOn(),
-                submission == null ? null : submission.channel(), null);
+                submission == null ? null : submission.channel(), application.closingReason(), null);
     }
 
     /** The stored expectation, or null when the person has not defined one. */

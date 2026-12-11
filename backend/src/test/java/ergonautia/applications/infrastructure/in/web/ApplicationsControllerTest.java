@@ -8,9 +8,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import ergonautia.applications.application.exception.ApplicationNotFoundException;
+import ergonautia.applications.application.usecase.CloseApplication;
 import ergonautia.applications.application.usecase.ListApplications;
 import ergonautia.applications.application.usecase.RegisterSubmission;
 import ergonautia.applications.application.usecase.SetSalaryExpectation;
+import ergonautia.applications.domain.closing.ClosingReason;
 import ergonautia.applications.domain.salary.Currency;
 import ergonautia.applications.domain.salary.SalaryBasis;
 import java.time.LocalDate;
@@ -38,6 +40,9 @@ class ApplicationsControllerTest {
 
     @MockitoBean
     RegisterSubmission registerSubmission;
+
+    @MockitoBean
+    CloseApplication closeApplication;
 
     @Test
     void putSalaryExpectationCallsTheUseCaseAndRespondsNoContent() throws Exception {
@@ -159,6 +164,70 @@ class ApplicationsControllerTest {
                 """)
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.detail").value("No existe la postulación " + id));
+    }
+
+    @Test
+    void postClosureCallsTheUseCaseAndRespondsNoContent() throws Exception {
+        UUID id = UUID.randomUUID();
+
+        postClosure(id, """
+                { "reason": "NOT_INTERESTED" }
+                """)
+                .andExpect(status().isNoContent());
+
+        verify(closeApplication).execute(id, ClosingReason.NOT_INTERESTED);
+    }
+
+    @Test
+    void aClosureWithAnUnknownReasonIsABadRequestInSpanish() throws Exception {
+        postClosure(UUID.randomUUID(), """
+                { "reason": "BORED" }
+                """)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("El cuerpo de la petición no es válido"));
+    }
+
+    @Test
+    void aClosureWithoutReasonIsABadRequestWithTheDomainMessage() throws Exception {
+        UUID id = UUID.randomUUID();
+        doThrow(new IllegalArgumentException("Indica el motivo de cierre"))
+                .when(closeApplication).execute(id, null);
+
+        postClosure(id, "{}")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("Indica el motivo de cierre"));
+    }
+
+    @Test
+    void closingAFinishedApplicationIsAConflictWithTheDomainMessage() throws Exception {
+        UUID id = UUID.randomUUID();
+        doThrow(new IllegalStateException("La postulación está terminada"))
+                .when(closeApplication).execute(id, ClosingReason.NO_RESPONSE);
+
+        postClosure(id, """
+                { "reason": "NO_RESPONSE" }
+                """)
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail").value("La postulación está terminada"));
+    }
+
+    @Test
+    void closingAnUnknownApplicationIsNotFound() throws Exception {
+        UUID id = UUID.randomUUID();
+        doThrow(new ApplicationNotFoundException(id))
+                .when(closeApplication).execute(id, ClosingReason.NO_RESPONSE);
+
+        postClosure(id, """
+                { "reason": "NO_RESPONSE" }
+                """)
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("No existe la postulación " + id));
+    }
+
+    private ResultActions postClosure(UUID id, String body) throws Exception {
+        return mvc.perform(post("/api/applications/{id}/closure", id)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body));
     }
 
     private ResultActions postSubmission(UUID id, String body) throws Exception {
