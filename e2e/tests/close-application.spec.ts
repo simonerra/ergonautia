@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('closing an application shows it in the list as closed, without links', async ({ page }) => {
   // The e2e tests share one database: a unique company finds this test's row among the others.
-  const company = `Acme ${Date.now()}`;
+  const company = `Acme ${crypto.randomUUID().slice(0, 8)}`;
   await page.goto('/');
   await page.getByRole('link', { name: 'Registrar aviso' }).click();
   await page.getByLabel('Empresa').fill(company);

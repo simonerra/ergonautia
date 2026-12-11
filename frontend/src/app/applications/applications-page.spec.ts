@@ -140,4 +140,33 @@ describe('ApplicationsPage', () => {
     expect(page.querySelector('a[href="/postulaciones/3/cierre"]')).toBeNull();
     expect(page.querySelector('a[href="/postulaciones/4/cierre"]')).toBeNull();
   });
+
+  it('shows one section per status, titled with the status and how many applications it has', async () => {
+    const fixture = TestBed.createComponent(ApplicationsPage);
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/applications')
+      .flush([
+        { id: '1', company: 'Acme', role: 'Backend Developer', status: 'INTERESTED', salaryExpectation: null },
+        { id: '2', company: 'Globex', role: 'Frontend Developer', status: 'SUBMITTED', salaryExpectation: null },
+        { id: '3', company: 'Initech', role: 'QA', status: 'INTERESTED', salaryExpectation: null },
+      ]);
+    await fixture.whenStable();
+
+    const sections = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('section'));
+    const titleOf = (section: Element) =>
+      document.getElementById(section.getAttribute('aria-labelledby')!)?.textContent?.trim() ??
+      section.querySelector(`#${section.getAttribute('aria-labelledby')}`)?.textContent?.trim();
+    expect(sections.map(titleOf)).toEqual(['Interesado (2)', 'Enviada (1)']);
+    expect(sections[0].textContent).toContain('Backend Developer · Acme');
+    expect(sections[0].textContent).toContain('QA · Initech');
+    expect(sections[1].textContent).toContain('Frontend Developer · Globex');
+  });
+
+  it('shows no sections when there are no applications', async () => {
+    const fixture = TestBed.createComponent(ApplicationsPage);
+    TestBed.inject(HttpTestingController).expectOne('/api/applications').flush([]);
+    await fixture.whenStable();
+
+    expect((fixture.nativeElement as HTMLElement).querySelectorAll('section')).toHaveLength(0);
+  });
 });
