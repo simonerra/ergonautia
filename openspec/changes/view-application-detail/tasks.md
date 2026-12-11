@@ -37,14 +37,14 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 5. Frontend
 
-- [ ] 5.1 Red/green: `ApplicationsService.getDetail()` hace `GET /api/applications/{id}`; verifica `applications.service.spec.ts`.
-- [ ] 5.2 Red/green: la lista enlaza cada postulación a `/postulaciones/:id`; verifica `applications-page.spec.ts`.
-- [ ] 5.3 Red/green: `ApplicationDetailPage` muestra empresa, puesto, estado, envío, expectativa y motivo de cierre, y «Sin registrar» donde falte un dato; verifica `application-detail-page.spec.ts`.
-- [ ] ⏸ **Pausa 3 (Frontend):** tests del frontend y la página en el navegador. Commit: `feat: show the application detail page`.
+- [x] 5.1 Red/green: `ApplicationsService.getDetail()` hace `GET /api/applications/{id}`; verifica `applications.service.spec.ts`.
+- [x] 5.2 Red/green: la lista enlaza cada postulación a `/postulaciones/:id`; verifica `applications-page.spec.ts`.
+- [x] 5.3 Red/green: `ApplicationDetailPage` muestra empresa, puesto, estado, envío, expectativa y motivo de cierre, y «Sin registrar» donde falte un dato; verifica `application-detail-page.spec.ts`.
+- [x] ⏸ **Pausa 3 (Frontend):** tests del frontend y la página en el navegador. Commit: `feat: show the application detail page`.
 
 ## 6. e2e y verificación final
 
-- [ ] 6.1 Green: quitar el `fixme` de 1.2 y completar el e2e: registrar un aviso, abrir su detalle y ver su estado; verifica `npm test` en `e2e/`.
+- [ ] 6.1 Green: quitar el `fixme` de 1.2 y completar el e2e: registrar un aviso, abrir su detalle y ver su estado; ajustar `close-application.spec.ts`: la fila cerrada solo conserva el enlace «Detalle»; verifica `npm test` en `e2e/`.
 - [ ] 6.2 Verificación final: `./mvnw verify`, los tests del frontend y el e2e pasan.
 
 ## Al terminar

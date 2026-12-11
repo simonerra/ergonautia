@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('closing an application shows it in the list as closed, without links', async ({ page }) => {
+test('closing an application shows it in the list as closed, with only the detail link', async ({ page }) => {
   // The e2e tests share one database: a unique company finds this test's row among the others.
   const company = `Acme ${crypto.randomUUID().slice(0, 8)}`;
   await page.goto('/');
@@ -19,5 +19,6 @@ test('closing an application shows it in the list as closed, without links', asy
 
   await expect(page.getByRole('heading', { name: 'Postulaciones' })).toBeVisible();
   await expect(row).toContainText('(Cerrada)');
-  await expect(row.getByRole('link')).toHaveCount(0);
+  await expect(row.getByRole('link')).toHaveCount(1);
+  await expect(row.getByRole('link', { name: 'Detalle' })).toBeVisible();
 });

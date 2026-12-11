@@ -20,7 +20,7 @@ Hoy la lista muestra una postulación por línea, pero la persona no puede ver j
 
 ### Modified Capabilities
 
-Ninguna.
+- `applications/application-closing`: la fila de una postulación cerrada deja de estar «sin enlaces»: conserva «Detalle», que es el camino para ver el motivo de cierre.
 
 ## Bounded contexts y aggregates
 

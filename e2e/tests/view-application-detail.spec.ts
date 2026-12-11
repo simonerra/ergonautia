@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-// Pending until the frontend of the change exists (task 6.1 of view-application-detail).
-test.fixme('opening an application from the list shows its detail', async ({ page }) => {
+test('opening an application from the list shows its detail', async ({ page }) => {
   // The e2e tests share one database: a unique company finds this test's row among the others.
   const company = `Acme ${crypto.randomUUID().slice(0, 8)}`;
   await page.goto('/');
@@ -16,5 +15,5 @@ test.fixme('opening an application from the list shows its detail', async ({ pag
 
   await expect(page.getByRole('heading', { name: company })).toBeVisible();
   await expect(page.getByText('Interesado')).toBeVisible();
-  await expect(page.getByText('Sin registrar').first()).toBeVisible();
+  await expect(page.getByText('Sin registrar')).toHaveCount(2);
 });
