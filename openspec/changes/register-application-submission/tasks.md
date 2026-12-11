@@ -45,8 +45,8 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 8. End-to-end y cierre
 
-- [ ] 8.1 [e2e] Red/green: e2e «registrar el envío y verlo en la lista»: registrar un aviso (nombre de empresa único), registrar su envío por «LinkedIn» y ver «Enviada» sin el enlace «Registrar envío»; verifica `npm test` en `e2e/`
-- [ ] 8.2 [verificación] Verificación final: `./mvnw verify`, los tests del frontend y el e2e pasan
+- [x] 8.1 [e2e] Red/green: e2e «registrar el envío y verlo en la lista»: registrar un aviso (nombre de empresa único), registrar su envío por «LinkedIn» y ver «Enviada» sin el enlace «Registrar envío»; verifica `npm test` en `e2e/`
+- [x] 8.2 [verificación] Verificación final: `./mvnw verify`, los tests del frontend y el e2e pasan
 
 ## Al terminar
 
