@@ -14,6 +14,12 @@ export interface SalaryExpectation {
   basis: SalaryBasis;
 }
 
+/** That the person sent the application: the date (yyyy-MM-dd) and the channel. */
+export interface Submission {
+  submittedOn: string;
+  channel: string;
+}
+
 export interface ApplicationSummary {
   id: string;
   company: string;
@@ -33,5 +39,10 @@ export class ApplicationsService {
   /** Defines the salary expectation of an application; a new one replaces the previous one. */
   setSalaryExpectation(applicationId: string, expectation: SalaryExpectation): Observable<void> {
     return this.http.put<void>(`/api/applications/${applicationId}/salary-expectation`, expectation);
+  }
+
+  /** Registers that the application was sent: it goes from interested to submitted, only once. */
+  registerSubmission(applicationId: string, submission: Submission): Observable<void> {
+    return this.http.post<void>(`/api/applications/${applicationId}/submission`, submission);
   }
 }

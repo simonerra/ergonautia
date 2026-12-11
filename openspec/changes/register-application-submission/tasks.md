@@ -33,15 +33,15 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 6. Contrato de la API y documentación
 
-- [ ] 6.1 [docs] Contrato de la API: anota el endpoint en `ApplicationsApi` con `@Operation` y `@ApiResponse` (`204`, `400`, `404`, `409`); regenera `api/openapi.yaml`; verifica con `git diff api/openapi.yaml`
-- [ ] 6.2 [docs] Postman: agrega «Registrar envío» (`204`) y «Envío con fecha futura» (`400`), con sus tests básicos; verifica con la API arriba
-- [ ] 6.3 [docs] Documentación, diagramas y glosario: en `docs/02-dominio/01-glosario.md` quedan **Canal** y **Registrar envío** (primero, antes de aprobar la spec); en `docs/diagramas/postulaciones/aggregate-postulacion.puml` el Envío (fecha y canal) y su `.svg` regenerado; en `docs/02-dominio/04-postulaciones.md` queda dicho que el envío se registra una sola vez; en `docs/04-arquitectura/README.md` se agrega `domain/submission` al árbol; verifica que cada archivo se ve bien en la vista previa
+- [x] 6.1 [docs] Contrato de la API: anota el endpoint en `ApplicationsApi` con `@Operation` y `@ApiResponse` (`204`, `400`, `404`, `409`); regenera `api/openapi.yaml`; verifica con `git diff api/openapi.yaml`
+- [x] 6.2 [docs] Postman: agrega «Registrar envío» (`204`) y «Envío con fecha futura» (`400`), con sus tests básicos; verifica con la API arriba
+- [x] 6.3 [docs] Documentación, diagramas y glosario: en `docs/02-dominio/01-glosario.md` quedan **Canal** y **Registrar envío** (primero, antes de aprobar la spec); en `docs/diagramas/postulaciones/aggregate-postulacion.puml` el Envío (fecha y canal) y su `.svg` regenerado; en `docs/02-dominio/04-postulaciones.md` queda dicho que el envío se registra una sola vez; en `docs/04-arquitectura/README.md` se agrega `domain/submission` al árbol; verifica que cada archivo se ve bien en la vista previa
 
 ## 7. Frontend
 
-- [ ] 7.1 [funcionalidad] Red/green: `ApplicationsService.registerSubmission()` hace `POST /api/applications/{id}/submission`; verifica `applications.service.spec.ts`
-- [ ] 7.2 [funcionalidad] Red/green: la lista muestra «Registrar envío» solo en filas `INTERESTED`, con enlace a `/postulaciones/:id/envio`; verifica `applications-page.spec.ts`
-- [ ] 7.3 [funcionalidad y validación] Red/green: `RegisterSubmissionPage` trae la fecha de hoy, no envía sin canal, al guardar vuelve a `/` y si la API responde error muestra el `detail`; verifica `register-submission-page.spec.ts`
+- [x] 7.1 [funcionalidad] Red/green: `ApplicationsService.registerSubmission()` hace `POST /api/applications/{id}/submission`; verifica `applications.service.spec.ts`
+- [x] 7.2 [funcionalidad] Red/green: la lista muestra «Registrar envío» solo en filas `INTERESTED`, con enlace a `/postulaciones/:id/envio`; verifica `applications-page.spec.ts`
+- [x] 7.3 [funcionalidad y validación] Red/green: `RegisterSubmissionPage` trae la fecha de hoy, no envía sin canal, al guardar vuelve a `/` y si la API responde error muestra el `detail`; verifica `register-submission-page.spec.ts`
 
 ## 8. End-to-end y cierre
 
