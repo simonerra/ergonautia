@@ -21,7 +21,7 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 1. Test de afuera (loop de afuera)
 
-- [ ] 1.1 [aceptación] Red: e2e `e2e/tests/view-applications-by-status.spec.ts` «ver la postulación en el grupo de su estado»: registra un aviso con un nombre de empresa único y lo ve dentro del grupo «Interesado»; registra su envío y lo ve dentro del grupo «Enviada», ya no en «Interesado». Queda en rojo hasta la 2.2.
+- [x] 1.1 [aceptación] Red: e2e `e2e/tests/view-applications-by-status.spec.ts` «ver la postulación en el grupo de su estado»: registra un aviso con un nombre de empresa único y lo ve dentro del grupo «Interesado»; registra su envío y lo ve dentro del grupo «Enviada», ya no en «Interesado». Queda en rojo hasta la 2.2.
 
 ## Base de datos, backend y API
 
@@ -29,8 +29,8 @@ No aplican: esta story no tiene migración ni cambia el backend o la API. (⏸ L
 
 ## 2. Frontend
 
-- [ ] 2.1 [funcionalidad] Red/green: `applicationStatusOrder` (en `application-status-labels.ts`) y `groupByStatus()` (en `applications-by-status.ts`) agrupan en el orden del ciclo de vida, solo los estados con postulaciones, respetan el orden de la API dentro de cada grupo y ponen al final un estado desconocido; verifica `applications-by-status.spec.ts`.
-- [ ] 2.2 [funcionalidad] Red/green: `ApplicationsPage` muestra una sección por grupo con el título «estado (cantidad)», cada fila igual que antes, y «Aún no hay postulaciones.» sin grupos cuando no hay ninguna; verifica `applications-page.spec.ts` (los tests que ya existen siguen pasando) y el e2e de la 1.1 pasa a verde.
+- [x] 2.1 [funcionalidad] Red/green: `applicationStatusOrder` (en `application-status-labels.ts`) y `groupByStatus()` (en `applications-by-status.ts`) agrupan en el orden del ciclo de vida, solo los estados con postulaciones, respetan el orden de la API dentro de cada grupo y ponen al final un estado desconocido; verifica `applications-by-status.spec.ts`.
+- [x] 2.2 [funcionalidad] Red/green: `ApplicationsPage` muestra una sección por grupo con el título «estado (cantidad)», cada fila igual que antes, y «Aún no hay postulaciones.» sin grupos cuando no hay ninguna; verifica `applications-page.spec.ts` (los tests que ya existen siguen pasando) y el e2e de la 1.1 pasa a verde.
 
 ⏸ **Pausa 3: frontend.** Corren los tests del frontend y el e2e. Se prueba la página en el navegador (`npm start` y la API arriba): los grupos, el orden y que los enlaces sigan funcionando. Se revisa el diff y se hace el commit: `feat: group the applications by status in the list`.
 

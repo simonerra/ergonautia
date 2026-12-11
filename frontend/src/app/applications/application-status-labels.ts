@@ -13,6 +13,22 @@ export const applicationStatusLabels: Record<string, string> = {
   CLOSED: 'Cerrada',
 };
 
+/** The statuses in the order of an application's life cycle: the open ones first, then the final ones. */
+export const applicationStatusOrder: readonly string[] = [
+  'INTERESTED',
+  'INVITED',
+  'SUBMITTED',
+  'IN_PROGRESS',
+  'OFFER_RECEIVED',
+  'OFFER_ACCEPTED',
+  'HIRED',
+  'REJECTED',
+  'CANCELLED',
+  'WITHDRAWN',
+  'OFFER_DECLINED',
+  'CLOSED',
+];
+
 /** The Spanish label of a status; an unknown status is shown as it comes. */
 export function applicationStatusLabel(status: string): string {
   return applicationStatusLabels[status] ?? status;
