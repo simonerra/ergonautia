@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ergonautia: hoy</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F4B8C}a:hover{color:#243B70}
+h1,h2,.brand{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spacing:-.015em}
+.top a.t{padding:7px 12px;border-radius:8px;text-decoration:none;color:#3A4256;font-weight:500;font-size:15px}
+.top a.t:hover{background:#F3F5FA}
+.top a.t.on{background:#EEF1F8;color:#2F4B8C;font-weight:600}
+.row:hover{background:#F6F8FC}
+button{font:inherit;cursor:pointer}
+.lnk{background:none;border:0;padding:0;color:#2F4B8C;text-decoration:none;font-size:14px;font-weight:500}
+.lnk:hover{text-decoration:underline}
+input,select,textarea{font:inherit;color:#141A2E}
+th{font-size:12px;font-weight:600;color:#5B6377;text-align:left;padding:10px 12px;border-bottom:1px solid #E6E9EE;letter-spacing:.02em}
+td{padding:14px 12px;border-bottom:1px solid #EEF1F5;font-size:14px;vertical-align:middle}
+</style>
+<script src="runtime.js"></script>
+</head>
+<body>
+<template id="screen">
+<div style="position:relative;min-height:900px;background:#F6F7F9;font-family:Inter,system-ui,sans-serif;color:#141A2E">
+<header class="top" style="background:#ffffff;border-bottom:1px solid #E6E9EE"><div style="max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:20px"><a href="calendario.html" class="brand" style="display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:#141A2E;text-decoration:none"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" style="display:block"><rect width="64" height="64" rx="15" fill="#2F4B8C"></rect><path d="M11 43C22 42 42 37 42 27C42 18 30 15 24 21C17 28 19 44 31 47C38 49 45 46 51 40" fill="none" stroke="#E3A21A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>Ergonautia</a><nav style="display:flex;gap:2px;flex:1;justify-content:center;flex-wrap:wrap"><a class="t on" href="calendario.html">Calendario</a><a class="t" href="postulaciones.html">Postulaciones</a><a class="t" href="avisos.html">Avisos</a><a class="t" href="documentos.html">Documentos</a></nav><a href="configuracion.html" aria-label="Configuración" style="display:flex;padding:8px;border-radius:8px;color:#5B6377;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a><details style="position:relative"><summary style="list-style:none;cursor:pointer;padding:8px 14px;border-radius:9px;background:#2F4B8C;color:#ffffff;font-weight:500;font-size:14px;user-select:none">+ Nueva</summary><div style="position:absolute;right:0;top:calc(100% + 6px);min-width:240px;background:#fff;border:1px solid #E6E9EE;border-radius:12px;box-shadow:0 8px 24px rgba(20,26,46,.14);padding:6px;z-index:30;display:flex;flex-direction:column"><a href="avisos.html" style="padding:10px 12px;border-radius:8px;color:#141A2E;text-decoration:none;font-size:14px"><b style="font-weight:600">Registrar aviso manualmente</b><br><span style="color:#5B6377;font-size:13px">Un aviso que encontraste fuera</span></a><a href="postulaciones.html" style="padding:10px 12px;border-radius:8px;color:#141A2E;text-decoration:none;font-size:14px"><b style="font-weight:600">Postulación directa</b><br><span style="color:#5B6377;font-size:13px">Sin aviso: contacto o recomendación</span></a></div></details></div></header>
+<main style="box-sizing:border-box;max-width:1240px;margin:0 auto;padding:32px 24px 48px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;gap:10px;align-items:center"><span style="font-size:13px;color:#5B6377">Elige un día del calendario</span></div><div style="display:flex;align-items:center;gap:12px"><h1 style="flex:1;margin:0">Diciembre 2026</h1><span style="display:inline-block;padding:8px 14px;border-radius:9px;background:#ffffff;color:#3A4256;border:1px solid #D5DBE3;font-weight:600;font-size:14px;text-decoration:none">‹</span><button style="display:inline-block;padding:8px 14px;border-radius:9px;background:#ffffff;color:#3A4256;border:1px solid #D5DBE3;font-weight:600;font-size:14px;text-decoration:none" onClick="{{ goToday }}">Hoy</button><span style="display:inline-block;padding:8px 14px;border-radius:9px;background:#ffffff;color:#3A4256;border:1px solid #D5DBE3;font-weight:600;font-size:14px;text-decoration:none">›</span></div><div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start"><div style="flex:999 1 620px;min-width:0"><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr))"><template data-sc-for list="{{weekdays}}" as="w" hint-placeholder-count="7"><div style="font-size:12px;font-weight:600;color:#5B6377;padding:0 0 8px 6px">{{w}}</div></template></div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:#E6E9EE;border:1px solid #E6E9EE;border-radius:12px;overflow:hidden"><template data-sc-for list="{{cells}}" as="c" hint-placeholder-count="14"><button style="{{c.style}}" onClick="{{ c.pick }}"><span style="{{c.numStyle}}">{{c.label}}</span><template data-sc-for list="{{c.events}}" as="e" hint-placeholder-count="1"><div style="{{e.style}}">{{e.text}}</div></template></button></template></div></div><aside style="flex:1 1 300px;background:#ffffff;border:1px solid #E6E9EE;border-radius:14px;box-shadow:0 1px 2px rgba(20,26,46,.05);padding:20px 24px;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font-size:20px">{{dayTitle}}</h2><template data-sc-for list="{{dayItems}}" as="d" hint-placeholder-count="2"><div style="{{d.bar}};border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px"><h3 style="{{d.titleStyle}}">{{d.company}}</h3><template data-sc-for list="{{d.entries}}" as="en" hint-placeholder-count="1"><div style="background:#ffffff;border-radius:8px;padding:10px 12px"><div style="font-weight:600;font-size:15px">{{en.title}}</div><div style="font-size:14px;color:#5B6377;margin-top:2px">{{en.sub}}</div></div></template><a href="detalle.html" style="font-size:14px">Ver postulación</a></div></template><template data-sc-if value="{{dayEmpty}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:#5B6377">No hay nada para este día.</p></template><div style="border-top:1px solid #EEF1F5;padding-top:10px;font-size:14px"><a href="avisos.html">3 avisos nuevos</a></div></aside></div>
+</main>
+</div>
+</template>
+<script type="text/plain" id="screen-logic">
+
+const EV = {
+  3: [{ c: 'Umbrella', t: 'Cerrar la postulación', sub: 'Sin respuesta hace 3 meses' }],
+  7: [{ c: 'Acme', t: 'Entrevista técnica · 10:00', sub: 'Google Meet' }],
+  9: [{ c: 'Globex', t: 'Seguimiento', sub: 'Escribir a quien te contactó' }],
+  13: [{ c: 'Initech', t: 'Definir expectativa de sueldo', sub: 'Aún sin registrar' }, { c: 'Hooli', t: 'Seguimiento', sub: 'Pasó una semana desde el envío' }],
+  14: [{ c: 'Hooli', t: 'Entrevista con RR. HH. · 15:30', sub: 'Google Meet' }],
+  16: [{ c: 'Initech', t: 'Responder oferta', sub: 'Data Engineer' }],
+  22: [{ c: 'Acme', t: 'Seguimiento', sub: 'Pasaron dos semanas' }]
+};
+// una pareja de colores (fondo suave, texto oscuro) por empresa; hay 16 para que no se repitan
+const PAL = [
+  ['#E8EDF7', '#2F4B8C'], ['#FDE8E8', '#B4232C'], ['#E6F2E8', '#2F6B3B'], ['#FDF3DC', '#8A5A00'],
+  ['#F1E8FA', '#6B2FA0'], ['#E0F4F4', '#0F6B6B'], ['#FCE8F1', '#A3195B'], ['#EAF2D9', '#4B6B12'],
+  ['#FDE9DC', '#A6470F'], ['#E3EEFB', '#1E5AA8'], ['#EDE8E1', '#6B5239'], ['#F9E6F9', '#8A1F8A'],
+  ['#DDF3EA', '#16795A'], ['#FBF0C9', '#7A6200'], ['#E4E6FA', '#3F3FA8'], ['#F3E3E3', '#7A2E2E']
+];
+const COMPANIES = ['Acme', 'Globex', 'Initech', 'Umbrella', 'Hooli', 'Pied Piper', 'Stark Industries', 'Wayne', 'Wonka', 'Cyberdyne', 'Soylent', 'Tyrell', 'Aperture', 'Oscorp', 'Gringotts', 'Dunder'];
+const colorOf = (c) => PAL[Math.max(0, COMPANIES.indexOf(c)) % PAL.length];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { day: 13 }; }
+  renderVals() {
+    const s = this.state, TODAY = 13;
+    const cells = [{ label: '', numStyle: '', style: 'background:#FAFBFC;border:0;min-height:96px', events: [], pick: () => {} }];
+    for (let d = 1; d <= 31; d++) {
+      const sel = s.day === d, isToday = d === TODAY;
+      cells.push({
+        label: String(d),
+        numStyle: isToday ? 'background:#2F4B8C;color:#fff;border-radius:99px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-weight:600' : 'font-size:14px;color:' + (d < TODAY ? '#9AA1B1' : '#3A4256') + ';display:inline-flex;height:24px;align-items:center;padding-left:4px',
+        style: 'font:inherit;border:0;min-height:96px;text-align:left;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:0;cursor:pointer;background:' + (isToday ? '#FFFBF0' : '#fff') + (sel ? ';box-shadow:inset 0 0 0 2px #2F4B8C' : ''),
+        events: (EV[d] || []).map((e) => ({ text: e.c, style: 'font-size:12px;font-weight:600;border-radius:6px;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:' + colorOf(e.c)[0] + ';color:' + colorOf(e.c)[1] })),
+        pick: () => this.setState({ day: d })
+      });
+    }
+    const items = [];
+    (EV[s.day] || []).forEach((e) => {
+      let g = items.find((x) => x.company === e.c);
+      if (!g) { g = { company: e.c, bar: 'border-left:4px solid ' + colorOf(e.c)[1] + ';background:' + colorOf(e.c)[0], titleStyle: 'margin:0;font-size:18px;color:' + colorOf(e.c)[1], entries: [] }; items.push(g); }
+      g.entries.push({ title: e.t, sub: e.sub });
+    });
+    return {
+      weekdays: ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'], cells,
+      dayTitle: s.day === TODAY ? 'Hoy, domingo 13' : 'Diciembre ' + s.day,
+      dayItems: items, dayEmpty: items.length === 0, goToday: () => this.setState({ day: TODAY })
+    };
+  }
+}
+
+</script>
+</body>
+</html>
