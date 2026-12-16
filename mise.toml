@@ -1,3 +1,4 @@
 [tools]
 java = "temurin-25"
 node = "26"
+"npm:@fission-ai/openspec" = "2.4.1"
