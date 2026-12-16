@@ -30,6 +30,7 @@ export interface ApplicationSummary {
   role: string;
   status: string;
   salaryExpectation: SalaryExpectation | null;
+  submission: Submission | null;
 }
 
 /** The current data of one application, as the detail page shows it; what it does not have comes as null. */

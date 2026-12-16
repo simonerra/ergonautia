@@ -30,7 +30,7 @@ export class CloseApplicationPage {
     this.applications
       .closeApplication(this.applicationId, this.form.getRawValue().reason as ClosingReason)
       .subscribe({
-        next: () => this.router.navigateByUrl('/'),
+        next: () => this.router.navigateByUrl('/postulaciones'),
         error: (response: HttpErrorResponse) =>
           this.error.set(
             response.error?.detail ?? 'No se pudo cerrar la postulación. Intenta de nuevo.',

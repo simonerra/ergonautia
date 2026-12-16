@@ -88,7 +88,7 @@
                 "applications"
               ]
             },
-            "description": "Devuelve todas las postulaciones, de la más reciente a la más antigua."
+            "description": "Devuelve todas las postulaciones, de la más reciente a la más antigua. Cada una trae su envío (`submission`, con fecha y canal), o `null` si aún no se envía: el calendario lo usa para ubicar cada envío en su día."
           },
           "event": [
             {
@@ -98,6 +98,7 @@
                 "exec": [
                   "pm.test('responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('devuelve una lista', () => pm.expect(pm.response.json()).to.be.an('array'));",
+                  "pm.test('cada postulación trae su envío o null', () => pm.response.json().forEach((application) => pm.expect(application).to.have.property('submission')));",
                   "const applications = pm.response.json(); if (applications.length > 0) { pm.collectionVariables.set('applicationId', applications[0].id); }"
                 ]
               }

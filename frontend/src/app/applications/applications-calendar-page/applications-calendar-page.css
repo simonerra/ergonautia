@@ -1,0 +1,150 @@
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.calendar-toolbar h1 {
+  flex: 1;
+}
+
+.calendar-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 991px) {
+  .calendar-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.calendar {
+  overflow: hidden;
+}
+
+.calendar-weekdays,
+.calendar-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-weekday {
+  padding: 10px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.calendar-day {
+  font: inherit;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  min-height: 96px;
+  padding: 6px;
+  text-align: left;
+  background: var(--color-surface);
+  border: 0;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.calendar-week > :last-child {
+  border-right: 0;
+}
+
+button.calendar-day:hover {
+  background: #f6f8fc;
+}
+
+.calendar-empty {
+  background: #fafbfc;
+}
+
+.calendar-today {
+  background: #fffbf0;
+}
+
+.calendar-selected {
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.calendar-day-number {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.calendar-today .calendar-day-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 99px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-primary);
+}
+
+.calendar-chip {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 3px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar-more {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  padding: 0 6px;
+}
+
+.calendar-group {
+  border-left: 4px solid;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.calendar-group-title {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.calendar-entry {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.calendar-entry:hover .calendar-entry-title {
+  text-decoration: underline;
+}
+
+.calendar-entry-title {
+  font-weight: 600;
+}
+
+.calendar-entry-detail {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}

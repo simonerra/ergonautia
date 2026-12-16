@@ -33,7 +33,7 @@ export class RegisterJobPostingPage {
     }
     this.error.set(null);
     this.jobPostings.register(this.form.getRawValue()).subscribe({
-      next: () => this.router.navigateByUrl('/'),
+      next: () => this.router.navigateByUrl('/postulaciones'),
       error: (response: HttpErrorResponse) =>
         this.error.set(response.error?.detail ?? 'No se pudo guardar el aviso. Intenta de nuevo.'),
     });

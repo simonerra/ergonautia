@@ -5,7 +5,8 @@ import ergonautia.applications.domain.salary.SalaryExpectation;
 
 /** One row of the "applications by status" read model. */
 public record ApplicationSummary(String id, String company, String role, String status,
-                                 SalaryExpectationSummary salaryExpectation) {
+                                 SalaryExpectationSummary salaryExpectation,
+                                 ApplicationDetail.SubmissionSummary submission) {
 
     public static ApplicationSummary from(Application application) {
         return new ApplicationSummary(
@@ -13,7 +14,8 @@ public record ApplicationSummary(String id, String company, String role, String 
                 application.company(),
                 application.role(),
                 application.status().name(),
-                SalaryExpectationSummary.from(application.salaryExpectation()));
+                SalaryExpectationSummary.from(application.salaryExpectation()),
+                ApplicationDetail.SubmissionSummary.from(application.submission()));
     }
 
     /** What the person asks for, as the list shows it. */
