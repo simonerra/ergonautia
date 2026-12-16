@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-// Pending until the calendar exists (tasks.md 1.1); 6.1 removes the fixme.
-test.fixme('a submitted application shows on its day in the calendar and leads to its detail', async ({ page }) => {
+test('a submitted application shows on its day in the calendar and leads to its detail', async ({ page }) => {
   // The e2e tests share one database: a unique company finds this test's entry among the others.
   const company = `Acme ${crypto.randomUUID().slice(0, 8)}`;
   await page.goto('/postulaciones');
@@ -23,7 +22,7 @@ test.fixme('a submitted application shows on its day in the calendar and leads t
   // Today is selected when the calendar opens. Other tests may submit today too, so the day cell
   // can hide this company behind «+N»: the day panel lists every submission.
   const panel = page.getByRole('complementary', { name: 'Día seleccionado' });
-  const entry = panel.getByRole('link').filter({ hasText: company });
+  const entry = panel.getByRole('region', { name: company }).getByRole('link');
   await expect(entry).toContainText('Envío de la postulación');
   await expect(entry).toContainText('Backend Developer');
   await expect(entry).toContainText('LinkedIn');

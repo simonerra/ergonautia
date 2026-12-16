@@ -11,7 +11,7 @@ test('the header navigates between the existing pages', async ({ page }) => {
   await expect(page).toHaveURL('/avisos/nuevo');
 
   await header.getByRole('link', { name: 'Postulaciones' }).click();
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/postulaciones');
 
   await header.getByRole('button', { name: '+ Nueva' }).click();
   await header.getByRole('link', { name: 'Registrar aviso' }).click();
@@ -27,13 +27,17 @@ test('the header navigates between the existing pages', async ({ page }) => {
 
   await header.getByRole('link', { name: 'Ergonautia' }).click();
   await expect(page).toHaveURL('/');
+
+  await header.getByRole('link', { name: 'Postulaciones' }).click();
+  await header.getByRole('link', { name: 'Calendario' }).click();
+  await expect(page).toHaveURL('/');
 });
 
 test('the header does not link to pages that do not exist yet', async ({ page }) => {
   await page.goto('/');
   const header = page.getByRole('banner');
 
-  for (const name of ['Calendario', 'Avisos', 'Documentos', 'Configuración']) {
+  for (const name of ['Avisos', 'Documentos', 'Configuración']) {
     await expect(header.getByRole('link', { name })).toHaveCount(0);
   }
 });

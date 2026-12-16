@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('registering the submission of an application shows it in the list as submitted', async ({ page }) => {
   // The e2e tests share one database: a unique company finds this test's row among the others.
   const company = `Acme ${crypto.randomUUID().slice(0, 8)}`;
-  await page.goto('/');
+  await page.goto('/postulaciones');
   await page.getByRole('button', { name: '+ Nueva' }).click();
   await page.getByRole('link', { name: 'Registrar aviso' }).click();
   await page.getByLabel('Empresa').fill(company);
