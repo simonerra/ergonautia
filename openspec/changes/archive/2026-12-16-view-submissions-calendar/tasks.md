@@ -4,9 +4,9 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## Antes de empezar
 
-- [ ] Gestión en GitHub: la #43 en la iteration 6 y en *En curso* (WIP limit de 1); branch `43-calendario-envios` creada desde `main`.
+- [x] Gestión en GitHub: la #43 en la iteration 6 y en *En curso* (WIP limit de 1); branch `43-calendario-envios` creada desde `main`.
 - [x] Documentación: el glosario no necesita términos nuevos (ver `design.md`).
-- [ ] OpenSpec: este change aprobado y enlazado desde la #43.
+- [x] OpenSpec: este change aprobado y enlazado desde la #43.
 - [x] ⏸ **Pausa 1 (Spec):** `proposal.md`, `specs/`, `design.md` y `tasks.md` revisados y aprobados. Commit: `docs: propose the submissions calendar change`.
 
 ## 1. Acceptance test en rojo
@@ -43,17 +43,17 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 - [x] 5.8 Red/green: rutas: `''` es el calendario y `postulaciones` la lista; `AppHeader` suma «Calendario» y el logo lleva a `/`; verifica `app-header.spec.ts` y `app.spec.ts`.
 - [x] 5.9 Refactor: las páginas que volvían a `/` después de guardar (registrar aviso, expectativa de sueldo, envío y cierre) vuelven a `/postulaciones`; sus tests se ajustan y quedan en verde.
 - [x] 5.10 Documentación: `docs/04-arquitectura/` menciona las rutas del frontend (calendario como inicio) y `shared/company-color.ts`.
-- [ ] ⏸ **Pausa 3 (Frontend):** tests del frontend y el calendario en el navegador. Commit: `feat: add the submissions calendar`.
+- [x] ⏸ **Pausa 3 (Frontend):** tests del frontend y el calendario en el navegador. Commit: `feat: add the submissions calendar`.
 
 ## 6. e2e y verificación final
 
-- [ ] 6.1 Green: quitar el `fixme` de 1.1 y completar `view-submissions-calendar.spec.ts`.
-- [ ] 6.2 Ajustar los e2e existentes que abren `/` para ver la lista (`goto('/postulaciones')`) y `app-shell.spec.ts` (enlace «Calendario» y logo); verifica `npm test` en `e2e/`.
-- [ ] 6.3 Verificación final: `./mvnw verify` en `backend/`, `npm test -- --watch=false` en `frontend/` y `npm test` en `e2e/` pasan.
+- [x] 6.1 Green: quitar el `fixme` de 1.1 y completar `view-submissions-calendar.spec.ts`.
+- [x] 6.2 Ajustar los e2e existentes que abren `/` para ver la lista (`goto('/postulaciones')`) y `app-shell.spec.ts` (enlace «Calendario» y logo); verifica `npm test` en `e2e/`.
+- [x] 6.3 Verificación final: `./mvnw verify` en `backend/`, `npm test -- --watch=false` en `frontend/` y `npm test` en `e2e/` pasan.
 
 ## Al terminar
 
-- [ ] ⏸ **Pausa 4 (Cierre):** `/openspec-verify-change` para revisar que lo implementado calza con la spec; ajustar `design.md` a la estructura final; archivar el change con `/openspec-archive`. Commit: `docs: archive the submissions calendar change`.
+- [x] ⏸ **Pausa 4 (Cierre):** `/openspec-verify-change` para revisar que lo implementado calza con la spec; ajustar `design.md` a la estructura final; archivar el change con `/openspec-archive`. Commit: `docs: archive the submissions calendar change`.
 
 Después de archivar, van como lista numerada, sin casillas:
 

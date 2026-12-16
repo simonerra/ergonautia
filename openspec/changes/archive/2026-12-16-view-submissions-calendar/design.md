@@ -22,7 +22,7 @@ Ninguno. Es una consulta: no hay commands ni domain events nuevos, y el glosario
 
 ### 1. El listado trae el envío, anidado y con la misma forma del detalle
 
-`ApplicationSummary` suma `submission` (`submittedOn` y `channel`, o `null` si la postulación no se ha enviado). Es la misma forma que `ApplicationDetail`, así el frontend reutiliza el tipo `Submission`.
+`ApplicationSummary` suma `submission` (`submittedOn` y `channel`, o `null` si la postulación no se ha enviado). Es la misma forma que `ApplicationDetail`, así el frontend reutiliza el tipo `Submission`. En el backend, `ApplicationSummary` reutiliza el record `ApplicationDetail.SubmissionSummary`, igual que el detalle reutiliza `ApplicationSummary.SalaryExpectationSummary`.
 
 *Alternativas:* (a) solo `submittedOn` plano: más corto, pero el panel del día también muestra el canal y tendría que agregarse después; (b) que el frontend pida el detalle de cada postulación: N peticiones por mes, se descarta.
 
@@ -36,8 +36,8 @@ El frontend pide `GET /api/applications` una vez y arma los meses en memoria. Es
 
 - `calendar-month.ts`: dado un año, un mes y los envíos, arma las semanas de la grilla (lunes a domingo, con los días de relleno vacíos) y, por día, la lista de envíos.
 - `shared/company-color.ts`: dado el nombre de una empresa, devuelve su pareja de colores.
+- `shared/today.ts`: el token `TODAY`, que entrega el día de hoy. La página lo inyecta en vez de llamar a `new Date()`, y los tests lo reemplazan por un día fijo.
 
-El «hoy» se obtiene de una sola función inyectable, para fijarlo en los tests.
 
 ### 4. Sin librería de calendario
 
@@ -61,6 +61,7 @@ El calendario ocupa `''`. La lista pasa a `postulaciones`, sin colisión con `po
 - Cada día muestra un chip (etiqueta con el nombre de la empresa, de su color) por cada envío; si una empresa tiene dos envíos el mismo día, se muestra una vez por postulación. Se ven como máximo 3 chips; si hay más, un «+N» dice cuántos faltan, y el panel del día los lista todos.
 - El panel agrupa por empresa; cada entrada dice «Envío de la postulación», el cargo y el canal, y enlaza a `/postulaciones/:id`.
 - Un día sin envíos muestra «No hay nada para este día.»
+- Si la API no responde, la página no muestra un error propio (igual que la lista); manejarlo queda fuera de esta story.
 
 ## Risks / Trade-offs
 
