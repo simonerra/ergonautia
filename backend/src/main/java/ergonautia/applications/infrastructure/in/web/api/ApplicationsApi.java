@@ -18,6 +18,11 @@ import org.springframework.http.ResponseEntity;
 /** The contract of the Applications API for OpenAPI. The controller implements it and adds the HTTP mapping. */
 public interface ApplicationsApi {
 
+    @Operation(summary = "Listar postulaciones",
+            description = "Devuelve todas las postulaciones, de la más reciente a la más antigua, con empresa, puesto, "
+                    + "estado, expectativa de sueldo y envío (fecha y canal). Lo que la postulación no tiene viene "
+                    + "como null.")
+    @ApiResponse(responseCode = "200", description = "Lista de postulaciones; vacía si no hay ninguna.")
     List<ApplicationSummary> list();
 
     @Operation(summary = "Ver el detalle de una postulación",

@@ -7,6 +7,9 @@ import ergonautia.applications.domain.Application;
 import ergonautia.applications.domain.salary.Currency;
 import ergonautia.applications.domain.salary.SalaryBasis;
 import ergonautia.applications.domain.salary.SalaryExpectation;
+import ergonautia.applications.application.readmodel.ApplicationDetail;
+import ergonautia.applications.domain.submission.Submission;
+import java.time.LocalDate;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
@@ -32,5 +35,24 @@ class ListApplicationsTest {
 
         assertThat(listApplications.execute()).singleElement().satisfies(summary ->
                 assertThat(summary.salaryExpectation()).isNull());
+    }
+
+    @Test
+    void showsTheSubmissionOfAnApplicationThatWasSent() {
+        Application application = Application.fromJobPosting(UUID.randomUUID(), "Acme", "Backend Developer");
+        application.submit(new Submission(LocalDate.of(2026, 12, 7), "LinkedIn"), LocalDate.of(2026, 12, 16));
+        repository.save(application);
+
+        assertThat(listApplications.execute()).singleElement().satisfies(summary ->
+                assertThat(summary.submission())
+                        .isEqualTo(new ApplicationDetail.SubmissionSummary(LocalDate.of(2026, 12, 7), "LinkedIn")));
+    }
+
+    @Test
+    void showsNoSubmissionWhenTheApplicationWasNotSent() {
+        repository.save(Application.fromJobPosting(UUID.randomUUID(), "Acme", "Backend Developer"));
+
+        assertThat(listApplications.execute()).singleElement().satisfies(summary ->
+                assertThat(summary.submission()).isNull());
     }
 }

@@ -12,6 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import ergonautia.applications.application.exception.ApplicationNotFoundException;
 import ergonautia.applications.application.usecase.CloseApplication;
 import ergonautia.applications.application.readmodel.ApplicationDetail;
+import ergonautia.applications.application.readmodel.ApplicationSummary;
 import ergonautia.applications.application.readmodel.ApplicationSummary.SalaryExpectationSummary;
 import ergonautia.applications.application.usecase.GetApplicationDetail;
 import ergonautia.applications.application.usecase.ListApplications;
@@ -21,6 +22,7 @@ import ergonautia.applications.domain.closing.ClosingReason;
 import ergonautia.applications.domain.salary.Currency;
 import ergonautia.applications.domain.salary.SalaryBasis;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,6 +53,20 @@ class ApplicationsControllerTest {
 
     @MockitoBean
     CloseApplication closeApplication;
+
+    @Test
+    void listRespondsOkWithTheSubmissionOfEachApplication() throws Exception {
+        when(listApplications.execute()).thenReturn(List.of(
+                new ApplicationSummary(UUID.randomUUID().toString(), "Acme", "Backend Developer", "SUBMITTED", null,
+                        new ApplicationDetail.SubmissionSummary(LocalDate.of(2026, 12, 7), "LinkedIn")),
+                new ApplicationSummary(UUID.randomUUID().toString(), "Initech", "QA", "INTERESTED", null, null)));
+
+        mvc.perform(get("/api/applications"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].submission.submittedOn").value("2026-12-07"))
+                .andExpect(jsonPath("$[0].submission.channel").value("LinkedIn"))
+                .andExpect(jsonPath("$[1].submission").doesNotExist());
+    }
 
     @Test
     void getDetailRespondsOkWithTheDetailOfTheApplication() throws Exception {

@@ -5,13 +5,13 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 ## Antes de empezar
 
 - [ ] Gestión en GitHub: la #43 en la iteration 6 y en *En curso* (WIP limit de 1); branch `43-calendario-envios` creada desde `main`.
-- [ ] Documentación: el glosario no necesita términos nuevos (ver `design.md`).
+- [x] Documentación: el glosario no necesita términos nuevos (ver `design.md`).
 - [ ] OpenSpec: este change aprobado y enlazado desde la #43.
-- [ ] ⏸ **Pausa 1 (Spec):** `proposal.md`, `specs/`, `design.md` y `tasks.md` revisados y aprobados. Commit: `docs: propose the submissions calendar change`.
+- [x] ⏸ **Pausa 1 (Spec):** `proposal.md`, `specs/`, `design.md` y `tasks.md` revisados y aprobados. Commit: `docs: propose the submissions calendar change`.
 
 ## 1. Acceptance test en rojo
 
-- [ ] 1.1 Red (pendiente): el e2e `view-submissions-calendar.spec.ts` se escribe como `fixme`: crea una postulación, registra su envío con la fecha de hoy, abre `/` y ve la empresa en el día de hoy; elige el día y el panel muestra «Envío de la postulación» con el cargo y el canal; la entrada lleva al detalle.
+- [x] 1.1 Red (pendiente): el e2e `view-submissions-calendar.spec.ts` se escribe como `fixme`: crea una postulación, registra su envío con la fecha de hoy, abre `/` y ve la empresa en el día de hoy; elige el día y el panel muestra «Envío de la postulación» con el cargo y el canal; la entrada lleva al detalle.
 - [ ] 1.2 Red: el test de flujo `ViewSubmissionsCalendarFlowIT`: una postulación enviada aparece en `GET /api/applications` con `submission` (fecha y canal), y una sin enviar, con `submission` nulo. Falla porque el listado no trae el envío.
 
 ## 2. Base de datos
@@ -20,14 +20,14 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 3. Backend outside-in
 
-- [ ] 3.1 Red/green (web): `ApplicationsControllerTest` espera `submission` en cada elemento del listado (con datos y nulo).
-- [ ] 3.2 Red/green (caso de uso y read model): `ListApplicationsTest` espera que `ApplicationSummary` traiga el envío de la postulación; `ApplicationSummary` suma `SubmissionSummary(submittedOn, channel)`, nulo si no hay envío. Aquí 1.2 pasa a verde.
+- [x] 3.1 Red/green (web): `ApplicationsControllerTest` espera `submission` en cada elemento del listado (con datos y nulo).
+- [x] 3.2 Red/green (caso de uso y read model): `ListApplicationsTest` espera que `ApplicationSummary` traiga el envío de la postulación; `ApplicationSummary` suma `SubmissionSummary(submittedOn, channel)`, nulo si no hay envío. Aquí 1.2 pasa a verde.
 - Domain y adapter de persistencia: sin cambios (`Application` ya expone el envío y el adapter ya lo mapea).
 
 ## 4. Documentación del backend
 
 - [ ] 4.1 OpenAPI: `ApplicationsApi` documenta `submission` en el listado, con un ejemplo con envío y otro sin él; revisar en Swagger UI.
-- [ ] 4.2 Postman: la petición del listado de `api/ergonautia.postman_collection.json` muestra `submission` en su ejemplo.
+- [x] 4.2 Postman: la petición del listado de `api/ergonautia.postman_collection.json` muestra `submission` en su ejemplo.
 - Glosario y diagramas: sin cambios.
 - [ ] ⏸ **Pausa 2 (Backend y API):** tests del backend, Swagger UI y Postman. Commit: `feat: include the submission in the applications list`.
 
