@@ -86,4 +86,19 @@ Se verifican con tests de Spring Modulith y ArchUnit: si una regla se rompe, el 
 ## Frontend
 
 - Una carpeta por bounded context en `frontend/src/app/`, con las pantallas de sus read models.
+- Lo que no es de un contexto va en dos carpetas propias:
+  - `shell/`: la estructura de la aplicación, como el encabezado (`AppHeader`).
+  - `shared/`: lo que usan varias páginas, como `StatusBadge`, `FormActions` y el prefijo de la API (`apiUrl`).
+- Una carpeta por componente, con su `.ts`, su `.html` (y `.css` si tiene estilos) y su `.spec.ts`. Los servicios y las funciones de un contexto quedan en la raíz de su carpeta.
+
+```
+frontend/src/app/
+├── app.ts, app.html       Layout: el encabezado sobre la página de la ruta
+├── shell/app-header/
+├── shared/                status-badge/, form-actions/, api.ts
+├── applications/          applications-page/, application-detail-page/, … y applications.service.ts
+└── job-postings/          register-job-posting-page/ y job-postings.service.ts
+```
+
+- **Estilos:** el CSS de Bootstrap 5.3, sin su JavaScript. `styles.css` define el tema del prototipo con variables CSS y sobrescribe las de Bootstrap. Las tipografías se sirven con la aplicación (`@fontsource`).
 - Los textos salen de archivos de traducción por clave ([ADR-001](../05-decisiones/001-idioma.md)).

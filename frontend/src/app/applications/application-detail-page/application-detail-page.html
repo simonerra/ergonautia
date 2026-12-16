@@ -1,0 +1,32 @@
+<a routerLink="/" class="d-inline-block mb-3">Volver a las postulaciones</a>
+@if (detail(); as application) {
+  <h1 class="h2 mb-4">{{ application.role }} · {{ application.company }}</h1>
+  <dl class="card card-body row mx-0">
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9"><app-status-badge [status]="application.status" /></dd>
+    <dt class="col-sm-3">Envío</dt>
+    <dd class="col-sm-9">
+      @if (application.submission; as submission) {
+        {{ submission.submittedOn }} por {{ submission.channel }}
+      } @else {
+        Sin registrar
+      }
+    </dd>
+    <dt class="col-sm-3">Expectativa de sueldo</dt>
+    <dd class="col-sm-9">
+      @if (application.salaryExpectation; as expectation) {
+        {{ describe(expectation) }}
+      } @else {
+        Sin registrar
+      }
+    </dd>
+    @if (application.closingReason; as reason) {
+      <dt class="col-sm-3">Motivo de cierre</dt>
+      <dd class="col-sm-9 mb-0">{{ closingReasonLabel(reason) }}</dd>
+    }
+  </dl>
+} @else if (error(); as message) {
+  <p class="alert alert-danger" role="alert">{{ message }}</p>
+} @else {
+  <p class="text-body-secondary">Cargando…</p>
+}

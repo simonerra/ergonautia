@@ -17,7 +17,9 @@ describe('ApplicationsPage', () => {
     TestBed.inject(HttpTestingController).expectOne('/api/applications').flush([]);
     await fixture.whenStable();
 
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Aún no hay postulaciones');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'Aún no hay postulaciones',
+    );
   });
 
   it('shows each application with its status in Spanish', async () => {
@@ -27,7 +29,7 @@ describe('ApplicationsPage', () => {
       .flush([{ id: '1', company: 'Acme', role: 'Backend Developer', status: 'INTERESTED' }]);
     await fixture.whenStable();
 
-    const item = (fixture.nativeElement as HTMLElement).querySelector('li')!;
+    const item = (fixture.nativeElement as HTMLElement).querySelector('tbody tr')!;
     expect(item.textContent).toContain('Backend Developer · Acme');
     expect(item.textContent).toContain('Interesado');
     expect(item.textContent).not.toContain('INTERESTED');
@@ -38,8 +40,20 @@ describe('ApplicationsPage', () => {
     TestBed.inject(HttpTestingController)
       .expectOne('/api/applications')
       .flush([
-        { id: '1', company: 'Acme', role: 'Backend Developer', status: 'INTERESTED', salaryExpectation: null },
-        { id: '2', company: 'Globex', role: 'Frontend Developer', status: 'CLOSED', salaryExpectation: null },
+        {
+          id: '1',
+          company: 'Acme',
+          role: 'Backend Developer',
+          status: 'INTERESTED',
+          salaryExpectation: null,
+        },
+        {
+          id: '2',
+          company: 'Globex',
+          role: 'Frontend Developer',
+          status: 'CLOSED',
+          salaryExpectation: null,
+        },
       ]);
     await fixture.whenStable();
 
@@ -48,27 +62,32 @@ describe('ApplicationsPage', () => {
     expect(page.querySelector('a[href="/postulaciones/2"]')?.textContent).toContain('Detalle');
   });
 
-  it('links to the form to register a job posting', async () => {
-    const fixture = TestBed.createComponent(ApplicationsPage);
-    TestBed.inject(HttpTestingController).expectOne('/api/applications').flush([]);
-    await fixture.whenStable();
-
-    const link = (fixture.nativeElement as HTMLElement).querySelector<HTMLAnchorElement>('a[href="/avisos/nuevo"]');
-    expect(link?.textContent).toContain('Registrar aviso');
-  });
-
   it('offers to define the salary expectation only in applications that are not finished', async () => {
     const fixture = TestBed.createComponent(ApplicationsPage);
     TestBed.inject(HttpTestingController)
       .expectOne('/api/applications')
       .flush([
-        { id: '1', company: 'Acme', role: 'Backend Developer', status: 'INTERESTED', salaryExpectation: null },
-        { id: '2', company: 'Globex', role: 'Frontend Developer', status: 'REJECTED', salaryExpectation: null },
+        {
+          id: '1',
+          company: 'Acme',
+          role: 'Backend Developer',
+          status: 'INTERESTED',
+          salaryExpectation: null,
+        },
+        {
+          id: '2',
+          company: 'Globex',
+          role: 'Frontend Developer',
+          status: 'REJECTED',
+          salaryExpectation: null,
+        },
       ]);
     await fixture.whenStable();
 
     const page = fixture.nativeElement as HTMLElement;
-    const open = page.querySelector<HTMLAnchorElement>('a[href="/postulaciones/1/expectativa-sueldo"]');
+    const open = page.querySelector<HTMLAnchorElement>(
+      'a[href="/postulaciones/1/expectativa-sueldo"]',
+    );
     expect(open?.textContent).toContain('Expectativa de sueldo');
     expect(page.querySelector('a[href="/postulaciones/2/expectativa-sueldo"]')).toBeNull();
   });
@@ -88,7 +107,7 @@ describe('ApplicationsPage', () => {
       ]);
     await fixture.whenStable();
 
-    const item = (fixture.nativeElement as HTMLElement).querySelector('li')!;
+    const item = (fixture.nativeElement as HTMLElement).querySelector('tbody tr')!;
     expect(item.textContent).toContain('Pide $2.500.000 CLP líquido');
   });
 
@@ -107,7 +126,7 @@ describe('ApplicationsPage', () => {
       ]);
     await fixture.whenStable();
 
-    const item = (fixture.nativeElement as HTMLElement).querySelector('li')!;
+    const item = (fixture.nativeElement as HTMLElement).querySelector('tbody tr')!;
     expect(item.textContent).toContain('Pide $3.500.000 USD bruto');
   });
 
@@ -115,10 +134,20 @@ describe('ApplicationsPage', () => {
     const fixture = TestBed.createComponent(ApplicationsPage);
     TestBed.inject(HttpTestingController)
       .expectOne('/api/applications')
-      .flush([{ id: '1', company: 'Acme', role: 'Backend Developer', status: 'INTERESTED', salaryExpectation: null }]);
+      .flush([
+        {
+          id: '1',
+          company: 'Acme',
+          role: 'Backend Developer',
+          status: 'INTERESTED',
+          salaryExpectation: null,
+        },
+      ]);
     await fixture.whenStable();
 
-    expect((fixture.nativeElement as HTMLElement).querySelector('li')!.textContent).not.toContain('Pide');
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('tbody tr')!.textContent,
+    ).not.toContain('Pide');
   });
 
   it('offers to register the submission only in interested applications', async () => {
@@ -126,8 +155,20 @@ describe('ApplicationsPage', () => {
     TestBed.inject(HttpTestingController)
       .expectOne('/api/applications')
       .flush([
-        { id: '1', company: 'Acme', role: 'Backend Developer', status: 'INTERESTED', salaryExpectation: null },
-        { id: '2', company: 'Globex', role: 'Frontend Developer', status: 'SUBMITTED', salaryExpectation: null },
+        {
+          id: '1',
+          company: 'Acme',
+          role: 'Backend Developer',
+          status: 'INTERESTED',
+          salaryExpectation: null,
+        },
+        {
+          id: '2',
+          company: 'Globex',
+          role: 'Frontend Developer',
+          status: 'SUBMITTED',
+          salaryExpectation: null,
+        },
       ]);
     await fixture.whenStable();
 
@@ -142,15 +183,35 @@ describe('ApplicationsPage', () => {
     TestBed.inject(HttpTestingController)
       .expectOne('/api/applications')
       .flush([
-        { id: '1', company: 'Acme', role: 'Backend Developer', status: 'INTERESTED', salaryExpectation: null },
-        { id: '2', company: 'Globex', role: 'Frontend Developer', status: 'SUBMITTED', salaryExpectation: null },
+        {
+          id: '1',
+          company: 'Acme',
+          role: 'Backend Developer',
+          status: 'INTERESTED',
+          salaryExpectation: null,
+        },
+        {
+          id: '2',
+          company: 'Globex',
+          role: 'Frontend Developer',
+          status: 'SUBMITTED',
+          salaryExpectation: null,
+        },
         { id: '3', company: 'Initech', role: 'QA', status: 'CLOSED', salaryExpectation: null },
-        { id: '4', company: 'Umbrella', role: 'DevOps', status: 'IN_PROGRESS', salaryExpectation: null },
+        {
+          id: '4',
+          company: 'Umbrella',
+          role: 'DevOps',
+          status: 'IN_PROGRESS',
+          salaryExpectation: null,
+        },
       ]);
     await fixture.whenStable();
 
     const page = fixture.nativeElement as HTMLElement;
-    expect(page.querySelector<HTMLAnchorElement>('a[href="/postulaciones/1/cierre"]')?.textContent).toContain('Cerrar');
+    expect(
+      page.querySelector<HTMLAnchorElement>('a[href="/postulaciones/1/cierre"]')?.textContent,
+    ).toContain('Cerrar');
     expect(page.querySelector('a[href="/postulaciones/2/cierre"]')).not.toBeNull();
     expect(page.querySelector('a[href="/postulaciones/3/cierre"]')).toBeNull();
     expect(page.querySelector('a[href="/postulaciones/4/cierre"]')).toBeNull();
@@ -161,8 +222,20 @@ describe('ApplicationsPage', () => {
     TestBed.inject(HttpTestingController)
       .expectOne('/api/applications')
       .flush([
-        { id: '1', company: 'Acme', role: 'Backend Developer', status: 'INTERESTED', salaryExpectation: null },
-        { id: '2', company: 'Globex', role: 'Frontend Developer', status: 'SUBMITTED', salaryExpectation: null },
+        {
+          id: '1',
+          company: 'Acme',
+          role: 'Backend Developer',
+          status: 'INTERESTED',
+          salaryExpectation: null,
+        },
+        {
+          id: '2',
+          company: 'Globex',
+          role: 'Frontend Developer',
+          status: 'SUBMITTED',
+          salaryExpectation: null,
+        },
         { id: '3', company: 'Initech', role: 'QA', status: 'INTERESTED', salaryExpectation: null },
       ]);
     await fixture.whenStable();

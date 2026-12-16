@@ -1,41 +1,17 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import { JobPostingsService } from './job-postings.service';
+import { Router } from '@angular/router';
+import { FormActions } from '../../shared/form-actions/form-actions';
+import { JobPostingsService } from '../job-postings.service';
 
 /** A field with something more than spaces. */
 const notBlank = Validators.pattern(/\S/);
 
 @Component({
   selector: 'app-register-job-posting-page',
-  imports: [ReactiveFormsModule, RouterLink],
-  template: `
-    <h2>Registrar aviso de interés</h2>
-    <form [formGroup]="form" (ngSubmit)="save()">
-      <label>
-        Empresa
-        <input formControlName="company" aria-label="Empresa" required />
-      </label>
-      <label>
-        Cargo
-        <input formControlName="role" aria-label="Cargo" required />
-      </label>
-      <label>
-        Enlace
-        <input formControlName="url" aria-label="Enlace" type="url" placeholder="https://" />
-      </label>
-      <label>
-        Texto del aviso
-        <textarea formControlName="description" aria-label="Texto del aviso" rows="6"></textarea>
-      </label>
-      <button type="submit" [disabled]="form.invalid">Guardar</button>
-      <a routerLink="/">Cancelar</a>
-    </form>
-    @if (error(); as message) {
-      <p role="alert">{{ message }}</p>
-    }
-  `,
+  imports: [ReactiveFormsModule, FormActions],
+  templateUrl: './register-job-posting-page.html',
 })
 export class RegisterJobPostingPage {
   private readonly jobPostings = inject(JobPostingsService);

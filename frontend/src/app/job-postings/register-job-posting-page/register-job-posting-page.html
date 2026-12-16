@@ -1,0 +1,34 @@
+<h1 class="h2 mb-4">Registrar aviso de interés</h1>
+<form class="card card-body form-card" [formGroup]="form" (ngSubmit)="save()">
+  <label class="form-label mb-0">
+    Empresa
+    <input class="form-control mt-1" formControlName="company" aria-label="Empresa" required />
+  </label>
+  <label class="form-label mb-0">
+    Cargo
+    <input class="form-control mt-1" formControlName="role" aria-label="Cargo" required />
+  </label>
+  <label class="form-label mb-0">
+    Enlace
+    <input
+      class="form-control mt-1"
+      formControlName="url"
+      aria-label="Enlace"
+      type="url"
+      placeholder="https://"
+    />
+  </label>
+  <label class="form-label mb-0">
+    Texto del aviso
+    <textarea
+      class="form-control mt-1"
+      formControlName="description"
+      aria-label="Texto del aviso"
+      rows="6"
+    ></textarea>
+  </label>
+  <app-form-actions submitLabel="Guardar" [disabled]="form.invalid" />
+</form>
+@if (error(); as message) {
+  <p class="alert alert-danger mt-3" role="alert">{{ message }}</p>
+}

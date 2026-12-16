@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { ApplicationDetailPage } from './application-detail-page';
-import { ApplicationDetail } from './applications.service';
+import { ApplicationDetail } from '../applications.service';
 
 describe('ApplicationDetailPage', () => {
   const interested: ApplicationDetail = {
@@ -23,7 +23,10 @@ describe('ApplicationDetailPage', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideRouter([]),
-        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: convertToParamMap({ id: '42' }) } } },
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: convertToParamMap({ id: '42' }) } },
+        },
       ],
     });
   });
@@ -42,7 +45,9 @@ describe('ApplicationDetailPage', () => {
       text: page.textContent!.replace(/\s+/g, ' '),
       /** The value shown next to a label of the detail, or null when the label is not shown. */
       valueOf: (label: string) => {
-        const term = Array.from(page.querySelectorAll('dt')).find((dt) => dt.textContent?.trim() === label);
+        const term = Array.from(page.querySelectorAll('dt')).find(
+          (dt) => dt.textContent?.trim() === label,
+        );
         return term ? term.nextElementSibling!.textContent!.trim() : null;
       },
     };
@@ -70,7 +75,11 @@ describe('ApplicationDetailPage', () => {
   });
 
   it('shows the closing reason of a closed application', async () => {
-    const { valueOf } = await render({ ...interested, status: 'CLOSED', closingReason: 'NOT_INTERESTED' });
+    const { valueOf } = await render({
+      ...interested,
+      status: 'CLOSED',
+      closingReason: 'NOT_INTERESTED',
+    });
 
     expect(valueOf('Motivo de cierre')).toBe('Ya no me interesa');
   });

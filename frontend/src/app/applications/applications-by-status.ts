@@ -23,5 +23,9 @@ export function groupByStatus(applications: ApplicationSummary[]): StatusGroup[]
   };
   return [...byStatus.entries()]
     .sort(([a], [b]) => rank(a) - rank(b))
-    .map(([status, grouped]) => ({ status, label: applicationStatusLabel(status), applications: grouped }));
+    .map(([status, grouped]) => ({
+      status,
+      label: applicationStatusLabel(status),
+      applications: grouped,
+    }));
 }

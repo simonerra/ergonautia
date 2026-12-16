@@ -1,0 +1,27 @@
+<h1 class="h2 mb-4">Registrar envío</h1>
+<form class="card card-body form-card" [formGroup]="form" (ngSubmit)="save()">
+  <label class="form-label mb-0">
+    Fecha de envío
+    <input
+      class="form-control mt-1"
+      formControlName="submittedOn"
+      aria-label="Fecha de envío"
+      type="date"
+      required
+    />
+  </label>
+  <label class="form-label mb-0">
+    Canal
+    <input
+      class="form-control mt-1"
+      formControlName="channel"
+      aria-label="Canal"
+      placeholder="LinkedIn, correo, portal…"
+      required
+    />
+  </label>
+  <app-form-actions submitLabel="Guardar" [disabled]="form.invalid" />
+</form>
+@if (error(); as message) {
+  <p class="alert alert-danger mt-3" role="alert">{{ message }}</p>
+}

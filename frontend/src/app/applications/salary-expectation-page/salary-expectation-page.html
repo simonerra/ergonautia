@@ -1,0 +1,35 @@
+<h1 class="h2 mb-4">Expectativa de sueldo</h1>
+<form class="card card-body form-card" [formGroup]="form" (ngSubmit)="save()">
+  <label class="form-label mb-0">
+    Monto mensual
+    <input
+      class="form-control mt-1"
+      formControlName="amount"
+      aria-label="Monto mensual"
+      type="number"
+      min="1"
+      step="1"
+      required
+    />
+  </label>
+  <label class="form-label mb-0">
+    Moneda
+    <select class="form-select mt-1" formControlName="currency" aria-label="Moneda" required>
+      <option value="" disabled>Elige…</option>
+      <option value="CLP">CLP</option>
+      <option value="USD">USD</option>
+    </select>
+  </label>
+  <label class="form-label mb-0">
+    Bruto o líquido
+    <select class="form-select mt-1" formControlName="basis" aria-label="Bruto o líquido" required>
+      <option value="" disabled>Elige…</option>
+      <option value="GROSS">Bruto</option>
+      <option value="NET">Líquido</option>
+    </select>
+  </label>
+  <app-form-actions submitLabel="Guardar" [disabled]="form.invalid" />
+</form>
+@if (error(); as message) {
+  <p class="alert alert-danger mt-3" role="alert">{{ message }}</p>
+}

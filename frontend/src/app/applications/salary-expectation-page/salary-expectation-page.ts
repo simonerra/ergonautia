@@ -1,42 +1,14 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ApplicationsService, Currency, SalaryBasis } from './applications.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { FormActions } from '../../shared/form-actions/form-actions';
+import { ApplicationsService, Currency, SalaryBasis } from '../applications.service';
 
 @Component({
   selector: 'app-salary-expectation-page',
-  imports: [ReactiveFormsModule, RouterLink],
-  template: `
-    <h2>Expectativa de sueldo</h2>
-    <form [formGroup]="form" (ngSubmit)="save()">
-      <label>
-        Monto mensual
-        <input formControlName="amount" aria-label="Monto mensual" type="number" min="1" step="1" required />
-      </label>
-      <label>
-        Moneda
-        <select formControlName="currency" aria-label="Moneda" required>
-          <option value="" disabled>Elige…</option>
-          <option value="CLP">CLP</option>
-          <option value="USD">USD</option>
-        </select>
-      </label>
-      <label>
-        Bruto o líquido
-        <select formControlName="basis" aria-label="Bruto o líquido" required>
-          <option value="" disabled>Elige…</option>
-          <option value="GROSS">Bruto</option>
-          <option value="NET">Líquido</option>
-        </select>
-      </label>
-      <button type="submit" [disabled]="form.invalid">Guardar</button>
-      <a routerLink="/">Cancelar</a>
-    </form>
-    @if (error(); as message) {
-      <p role="alert">{{ message }}</p>
-    }
-  `,
+  imports: [ReactiveFormsModule, FormActions],
+  templateUrl: './salary-expectation-page.html',
 })
 export class SalaryExpectationPage {
   private readonly applications = inject(ApplicationsService);
@@ -67,7 +39,10 @@ export class SalaryExpectationPage {
       .subscribe({
         next: () => this.router.navigateByUrl('/'),
         error: (response: HttpErrorResponse) =>
-          this.error.set(response.error?.detail ?? 'No se pudo guardar la expectativa de sueldo. Intenta de nuevo.'),
+          this.error.set(
+            response.error?.detail ??
+              'No se pudo guardar la expectativa de sueldo. Intenta de nuevo.',
+          ),
       });
   }
 }

@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
+import { apiUrl } from '../shared/api';
 
 /** What the form sends: company and role are required; url and description are optional. */
 export interface NewJobPosting {
@@ -20,6 +21,6 @@ export class JobPostingsService {
 
   /** Marks a job posting of interest: the API saves it and creates its application. */
   register(posting: NewJobPosting): Observable<CreatedJobPosting> {
-    return this.http.post<CreatedJobPosting>('/api/job-postings', posting);
+    return this.http.post<CreatedJobPosting>(apiUrl('job-postings'), posting);
   }
 }

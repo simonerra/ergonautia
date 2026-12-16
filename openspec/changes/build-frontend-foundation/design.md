@@ -29,7 +29,8 @@ Ninguno: es solo interfaz. No hay términos nuevos para el glosario; «Postulaci
 ### 1. Dos carpetas nuevas: `shell/` y `shared/`
 
 - `frontend/src/app/shell/`: el encabezado (`AppHeader`). Es la estructura de la aplicación, no de un contexto.
-- `frontend/src/app/shared/`: lo que usan varias páginas (`StatusBadge`, la constante de la API).
+- `frontend/src/app/shared/`: lo que usan varias páginas (`StatusBadge`, `FormActions`, la constante de la API).
+- **Una carpeta por componente**, con su `.ts`, su `.html` (y `.css` si tiene estilos) y su `.spec.ts`: por ejemplo `applications/applications-page/`. Los servicios, formatos y etiquetas de un contexto quedan en la raíz de su carpeta. Las plantillas van en su propio `.html`, salvo las de una línea (`StatusBadge`).
 
 *Alternativa:* poner todo en `app/`. Se descarta: mezclaría lo común con las carpetas de los contextos.
 
@@ -56,7 +57,8 @@ El tema va en `styles.css`, después de Bootstrap, y sobrescribe sus variables C
 ### 5. Badge como componente; tabla y formularios con clases de Bootstrap
 
 - `StatusBadge` es un componente (recibe el estado y muestra su nombre en español, con `applicationStatusLabel`, como una píldora `badge rounded-pill`), porque tiene lógica y se usa en la lista y en el detalle.
-- Las tablas y los formularios usan directamente las clases de Bootstrap en cada página; no son componentes propios, porque hoy no tienen comportamiento.
+- Las tablas y los formularios usan directamente las clases de Bootstrap en cada página, más una clase propia `.form-card` para la tarjeta del formulario.
+- `FormActions` es el único componente de formulario: los botones «Guardar» (con su texto y si está deshabilitado) y «Cancelar», que se repiten igual en los cuatro formularios.
 - La lista de postulaciones pasa a una tabla de Bootstrap por cada grupo de estado, con las mismas columnas y enlaces de hoy. Ordenar y filtrar (AG Grid) es otra story.
 
 ### 6. Prefijo de la API en un solo lugar

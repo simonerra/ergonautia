@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
+import { apiUrl } from '../shared/api';
 
 export type Currency = 'CLP' | 'USD';
 
@@ -47,26 +48,29 @@ export class ApplicationsService {
   private readonly http = inject(HttpClient);
 
   list(): Observable<ApplicationSummary[]> {
-    return this.http.get<ApplicationSummary[]>('/api/applications');
+    return this.http.get<ApplicationSummary[]>(apiUrl('applications'));
   }
 
   /** The current data of one application; an unknown id answers 404. */
   getDetail(applicationId: string): Observable<ApplicationDetail> {
-    return this.http.get<ApplicationDetail>(`/api/applications/${applicationId}`);
+    return this.http.get<ApplicationDetail>(apiUrl(`applications/${applicationId}`));
   }
 
   /** Defines the salary expectation of an application; a new one replaces the previous one. */
   setSalaryExpectation(applicationId: string, expectation: SalaryExpectation): Observable<void> {
-    return this.http.put<void>(`/api/applications/${applicationId}/salary-expectation`, expectation);
+    return this.http.put<void>(
+      apiUrl(`applications/${applicationId}/salary-expectation`),
+      expectation,
+    );
   }
 
   /** Registers that the application was sent: it goes from interested to submitted, only once. */
   registerSubmission(applicationId: string, submission: Submission): Observable<void> {
-    return this.http.post<void>(`/api/applications/${applicationId}/submission`, submission);
+    return this.http.post<void>(apiUrl(`applications/${applicationId}/submission`), submission);
   }
 
   /** Closes an interested or submitted application with its reason; it becomes closed, a final status. */
   closeApplication(applicationId: string, reason: ClosingReason): Observable<void> {
-    return this.http.post<void>(`/api/applications/${applicationId}/closure`, { reason });
+    return this.http.post<void>(apiUrl(`applications/${applicationId}/closure`), { reason });
   }
 }

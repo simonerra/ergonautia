@@ -1,1 +1,67 @@
-/* You can add global styles to this file, and also import other style files */
+/* Theme: the prototype's look on top of Bootstrap (loaded before this file in angular.json). */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
+
+:root {
+  --color-primary: #2f4b8c;
+  --color-primary-rgb: 47, 75, 140;
+  --color-primary-hover: #263e75;
+  --color-background: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-text: #141a2e;
+  --color-text-muted: #5b6377;
+  --color-border: #e6e9ee;
+  --color-input-border: #d5dbe3;
+  --color-ai: #6b2fa0;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  --radius-card: 14px;
+  --radius-control: 9px;
+
+  /* Bootstrap reads these variables: pointing them to the theme restyles its classes. */
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: var(--color-primary-rgb);
+  --bs-body-bg: var(--color-background);
+  --bs-body-color: var(--color-text);
+  --bs-body-font-family: var(--font-body);
+  --bs-secondary-color: var(--color-text-muted);
+  --bs-border-color: var(--color-input-border);
+  --bs-border-radius: var(--radius-control);
+  --bs-link-color-rgb: var(--color-primary-rgb);
+  --bs-link-hover-color-rgb: var(--color-primary-rgb);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.015em;
+}
+
+/* Bootstrap writes the button colors as fixed values, so .btn-primary needs its own variables. */
+.btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+  --bs-btn-active-bg: var(--color-primary-hover);
+  --bs-btn-active-border-color: var(--color-primary-hover);
+}
+
+/* A white card with the prototype's border and radius. */
+.card {
+  --bs-card-border-color: var(--color-border);
+  --bs-card-border-radius: var(--radius-card);
+  --bs-card-bg: var(--color-surface);
+  box-shadow: 0 1px 2px rgba(20, 26, 46, 0.05);
+}
+
+/* A form inside a card, with its fields one under the other. */
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

@@ -1,8 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ApplicationsService } from './applications.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { FormActions } from '../../shared/form-actions/form-actions';
+import { ApplicationsService } from '../applications.service';
 
 /** Today in the person's time zone, as the API expects it: yyyy-MM-dd. */
 function today(): string {
@@ -13,25 +14,8 @@ function today(): string {
 
 @Component({
   selector: 'app-register-submission-page',
-  imports: [ReactiveFormsModule, RouterLink],
-  template: `
-    <h2>Registrar envío</h2>
-    <form [formGroup]="form" (ngSubmit)="save()">
-      <label>
-        Fecha de envío
-        <input formControlName="submittedOn" aria-label="Fecha de envío" type="date" required />
-      </label>
-      <label>
-        Canal
-        <input formControlName="channel" aria-label="Canal" placeholder="LinkedIn, correo, portal…" required />
-      </label>
-      <button type="submit" [disabled]="form.invalid">Guardar</button>
-      <a routerLink="/">Cancelar</a>
-    </form>
-    @if (error(); as message) {
-      <p role="alert">{{ message }}</p>
-    }
-  `,
+  imports: [ReactiveFormsModule, FormActions],
+  templateUrl: './register-submission-page.html',
 })
 export class RegisterSubmissionPage {
   private readonly applications = inject(ApplicationsService);
@@ -54,7 +38,9 @@ export class RegisterSubmissionPage {
     this.applications.registerSubmission(this.applicationId, this.form.getRawValue()).subscribe({
       next: () => this.router.navigateByUrl('/'),
       error: (response: HttpErrorResponse) =>
-        this.error.set(response.error?.detail ?? 'No se pudo registrar el envío. Intenta de nuevo.'),
+        this.error.set(
+          response.error?.detail ?? 'No se pudo registrar el envío. Intenta de nuevo.',
+        ),
     });
   }
 }

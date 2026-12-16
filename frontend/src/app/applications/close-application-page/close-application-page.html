@@ -1,0 +1,20 @@
+<h1 class="h2 mb-4">Cerrar postulación</h1>
+<form class="card card-body form-card" [formGroup]="form" (ngSubmit)="save()">
+  <label class="form-label mb-0">
+    Motivo de cierre
+    <select
+      class="form-select mt-1"
+      formControlName="reason"
+      aria-label="Motivo de cierre"
+      required
+    >
+      <option value="" disabled>Elige…</option>
+      <option value="NO_RESPONSE">Sin respuesta</option>
+      <option value="NOT_INTERESTED">Ya no me interesa</option>
+    </select>
+  </label>
+  <app-form-actions submitLabel="Cerrar postulación" [disabled]="form.invalid" />
+</form>
+@if (error(); as message) {
+  <p class="alert alert-danger mt-3" role="alert">{{ message }}</p>
+}
