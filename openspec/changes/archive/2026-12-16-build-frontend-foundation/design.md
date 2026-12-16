@@ -63,11 +63,11 @@ El tema va en `styles.css`, después de Bootstrap, y sobrescribe sus variables C
 
 ### 6. Prefijo de la API en un solo lugar
 
-`shared/api.ts` exporta `API_BASE = '/api'`. Los dos servicios lo usan. Es un cambio mecánico.
+`shared/api.ts` exporta `API_BASE = '/api'` y la función `apiUrl(path)`, que antepone el prefijo. Los dos servicios usan `apiUrl`. Es un cambio mecánico.
 
 ### 7. Migración página por página
 
-Las seis páginas se migran una a una, con sus tests en verde después de cada una. El comportamiento no cambia; solo la estructura y las clases.
+Las seis páginas se migran una a una, con sus tests en verde después de cada una. El comportamiento no cambia; solo la estructura y las clases. Un solo cambio visible: el enlace «Registrar aviso» sale de la lista y queda solo en el menú «+ Nueva», para no tener dos enlaces iguales. La lista pasa de una lista con viñetas a una tabla por estado, así que los tests (unitarios y e2e) buscan filas en vez de elementos de lista.
 
 ## Risks / Trade-offs
 

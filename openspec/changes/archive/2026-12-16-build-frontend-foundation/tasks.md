@@ -6,7 +6,7 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 - [x] Gestión en GitHub: la #40 en la iteration 6 y en *En curso* (WIP limit de 1); branch `40-base-comun-frontend` creada desde `main`.
 - [x] Documentación: el glosario no necesita términos nuevos (ver `design.md`).
-- [ ] OpenSpec: este change aprobado y enlazado desde la #40.
+- [x] OpenSpec: este change aprobado y enlazado desde la #40.
 - [x] ⏸ **Pausa 1 (Spec):** `proposal.md`, `specs/`, `design.md` y `tasks.md` revisados y aprobados. Commit: `docs: propose the frontend foundation change`.
 
 ## 1. Acceptance test en rojo
@@ -37,16 +37,16 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 - [x] 5.7 Red/green: `App` pone el encabezado sobre el `router-outlet`; verifica `app.spec.ts`.
 - [x] 5.8 Refactor: migrar las páginas una por una, con sus tests en verde después de cada una: lista (`applications-page`), detalle (`application-detail-page`), registrar aviso (`register-job-posting-page`), expectativa de sueldo (`salary-expectation-page`), envío (`register-submission-page`) y cierre (`close-application-page`). Usan las clases de Bootstrap para tablas y formularios; la lista, una tabla por grupo de estado. Las que muestran un estado usan `StatusBadge`.
 - [x] 5.9 Documentación: `docs/04-arquitectura/` explica las carpetas `shell/` y `shared/` y el uso de Bootstrap.
-- [ ] ⏸ **Pausa 3 (Frontend):** tests del frontend y las páginas en el navegador. Commit: `feat: add the frontend foundation`.
+- [x] ⏸ **Pausa 3 (Frontend):** tests del frontend y las páginas en el navegador. Commit: `feat: add the frontend foundation`.
 
 ## 6. e2e y verificación final
 
-- [ ] 6.1 Green: quitar el `fixme` de 1.1 y completar `app-shell.spec.ts`; ajustar los e2e existentes si cambió algún texto o estructura; verifica `npm test` en `e2e/`.
-- [ ] 6.2 Verificación final: `npm test -- --watch=false` en `frontend/` y `npm test` en `e2e/` pasan. El backend no cambia.
+- [x] 6.1 Green: quitar el `fixme` de 1.1 y completar `app-shell.spec.ts`; ajustar los e2e existentes si cambió algún texto o estructura; verifica `npm test` en `e2e/`.
+- [x] 6.2 Verificación final: `npm test -- --watch=false` en `frontend/` y `npm test` en `e2e/` pasan. El backend no cambia.
 
 ## Al terminar
 
-- [ ] ⏸ **Pausa 4 (Cierre):** `/openspec-verify-change` para revisar que lo implementado calza con la spec; ajustar `design.md` a la estructura final; archivar el change con `/openspec-archive`. Commit: `docs: archive the frontend foundation change`.
+- [x] ⏸ **Pausa 4 (Cierre):** `/openspec-verify-change` para revisar que lo implementado calza con la spec; ajustar `design.md` a la estructura final; archivar el change con `/openspec-archive`. Commit: `docs: archive the frontend foundation change`.
 
 Después de archivar, van como lista numerada, sin casillas:
 
