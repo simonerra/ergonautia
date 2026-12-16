@@ -79,7 +79,7 @@ describe('SalaryExpectationPage', () => {
     expect(request.request.method).toBe('PUT');
     expect(request.request.body).toEqual({ amount: 2500000, currency: 'CLP', basis: 'NET' });
     request.flush(null, { status: 204, statusText: 'No Content' });
-    expect(navigate).toHaveBeenCalledWith('/');
+    expect(navigate).toHaveBeenCalledWith('/postulaciones');
   });
 
   it('shows why the API rejected the salary expectation and stays on the form', async () => {

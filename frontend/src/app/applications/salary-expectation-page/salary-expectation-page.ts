@@ -37,7 +37,7 @@ export class SalaryExpectationPage {
         basis: basis as SalaryBasis,
       })
       .subscribe({
-        next: () => this.router.navigateByUrl('/'),
+        next: () => this.router.navigateByUrl('/postulaciones'),
         error: (response: HttpErrorResponse) =>
           this.error.set(
             response.error?.detail ??

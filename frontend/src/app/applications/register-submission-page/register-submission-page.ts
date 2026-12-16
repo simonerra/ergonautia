@@ -36,7 +36,7 @@ export class RegisterSubmissionPage {
     }
     this.error.set(null);
     this.applications.registerSubmission(this.applicationId, this.form.getRawValue()).subscribe({
-      next: () => this.router.navigateByUrl('/'),
+      next: () => this.router.navigateByUrl('/postulaciones'),
       error: (response: HttpErrorResponse) =>
         this.error.set(
           response.error?.detail ?? 'No se pudo registrar el envío. Intenta de nuevo.',

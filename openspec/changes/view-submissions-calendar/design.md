@@ -60,7 +60,7 @@ El calendario ocupa `''`. La lista pasa a `postulaciones`, sin colisión con `po
 - Una postulación aparece el día de su `submittedOn`; las que no tienen envío no aparecen.
 - Cada día muestra un chip (etiqueta con el nombre de la empresa, de su color) por cada envío; si una empresa tiene dos envíos el mismo día, se muestra una vez por postulación. Se ven como máximo 3 chips; si hay más, un «+N» dice cuántos faltan, y el panel del día los lista todos.
 - El panel agrupa por empresa; cada entrada dice «Envío de la postulación», el cargo y el canal, y enlaza a `/postulaciones/:id`.
-- Un día sin envíos muestra «No hay envíos este día.»
+- Un día sin envíos muestra «No hay nada para este día.»
 
 ## Risks / Trade-offs
 

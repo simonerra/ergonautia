@@ -1,13 +1,46 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { ApplicationsService } from './applications.service';
+import { ApplicationSummary, ApplicationsService } from './applications.service';
 
 describe('ApplicationsService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
+  });
+
+  it('lists the applications with GET /api/applications, each with its submission or null', () => {
+    const service = TestBed.inject(ApplicationsService);
+    const http = TestBed.inject(HttpTestingController);
+    const applications = [
+      {
+        id: '1',
+        company: 'Acme',
+        role: 'Backend Developer',
+        status: 'SUBMITTED',
+        salaryExpectation: null,
+        submission: { submittedOn: '2026-12-07', channel: 'LinkedIn' },
+      },
+      {
+        id: '2',
+        company: 'Initech',
+        role: 'QA',
+        status: 'INTERESTED',
+        salaryExpectation: null,
+        submission: null,
+      },
+    ];
+    let received: ApplicationSummary[] = [];
+
+    service.list().subscribe((value) => (received = value));
+
+    const request = http.expectOne('/api/applications');
+    expect(request.request.method).toBe('GET');
+    request.flush(applications);
+    expect(received[0].submission?.submittedOn).toBe('2026-12-07');
+    expect(received[1].submission).toBeNull();
+    http.verify();
   });
 
   it('gets the detail of an application with GET /api/applications/{id}', () => {

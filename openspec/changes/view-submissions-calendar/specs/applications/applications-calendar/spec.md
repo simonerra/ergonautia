@@ -73,7 +73,7 @@ El sistema SHALL mostrar, al elegir un día, un panel con los envíos de ese dí
 
 #### Scenario: Elegir un día sin envíos
 - **WHEN** la persona elige un día sin envíos
-- **THEN** el panel dice «No hay envíos este día.»
+- **THEN** el panel dice «No hay nada para este día.»
 
 ### Requirement: Color por empresa derivado del nombre
 El sistema SHALL asignar a cada empresa un color de una paleta fija de 16, calculado a partir de su nombre, sin guardarlo. La misma empresa SHALL tener siempre el mismo color, sin importar mayúsculas, tildes ni espacios sobrantes en su nombre.

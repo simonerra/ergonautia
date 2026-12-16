@@ -36,6 +36,7 @@ Hoy la página de inicio es la lista de postulaciones agrupada por estado: dice 
 - Actividades como entrevistas o pruebas técnicas: story 4. Sin ellas, el calendario solo muestra envíos.
 - Color guardado por empresa y asignado al pasar a *Enviada*: cambia el dominio y queda como mejora posterior.
 - Vista semanal o diaria, arrastrar entradas y crear algo desde el calendario.
+- Un resumen de la postulación al hacer clic en un chip (popover): queda como draft item del backlog. Hoy el clic elige el día y el panel muestra el resumen.
 - Un endpoint propio del calendario o filtrar por mes en el backend: el listado ya trae todo y la persona tiene pocas postulaciones.
 - Cambiar «Enviada» por «Postulado» u otros estados del prototipo: es la propuesta de simplificar los estados.
 

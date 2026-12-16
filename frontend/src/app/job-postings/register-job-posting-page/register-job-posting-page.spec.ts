@@ -57,7 +57,7 @@ describe('RegisterJobPostingPage', () => {
       description: '',
     });
     request.flush({ id: '42' }, { status: 201, statusText: 'Created' });
-    expect(navigate).toHaveBeenCalledWith('/');
+    expect(navigate).toHaveBeenCalledWith('/postulaciones');
   });
 
   it('shows why the API rejected the job posting and stays on the form', async () => {

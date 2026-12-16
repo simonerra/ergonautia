@@ -18,7 +18,7 @@ describe('FormActions', () => {
     const submit = element.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     expect(submit.textContent?.trim()).toBe('Guardar');
     expect(submit.disabled).toBe(false);
-    expect(element.querySelector('a[href="/"]')?.textContent?.trim()).toBe('Cancelar');
+    expect(element.querySelector('a[href="/postulaciones"]')?.textContent?.trim()).toBe('Cancelar');
   });
 
   it('disables the submit button while the form is invalid', async () => {

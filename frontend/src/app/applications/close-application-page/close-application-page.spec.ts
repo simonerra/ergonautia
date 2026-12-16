@@ -66,7 +66,7 @@ describe('CloseApplicationPage', () => {
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual({ reason: 'NOT_INTERESTED' });
     request.flush(null, { status: 204, statusText: 'No Content' });
-    expect(navigate).toHaveBeenCalledWith('/');
+    expect(navigate).toHaveBeenCalledWith('/postulaciones');
   });
 
   it('shows why the API rejected the closing and stays on the form', async () => {

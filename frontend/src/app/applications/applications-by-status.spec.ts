@@ -2,7 +2,14 @@ import { groupByStatus } from './applications-by-status';
 import { ApplicationSummary } from './applications.service';
 
 function application(id: string, status: string): ApplicationSummary {
-  return { id, company: `Company ${id}`, role: 'Developer', status, salaryExpectation: null };
+  return {
+    id,
+    company: `Company ${id}`,
+    role: 'Developer',
+    status,
+    salaryExpectation: null,
+    submission: null,
+  };
 }
 
 describe('groupByStatus', () => {

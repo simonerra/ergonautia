@@ -74,7 +74,7 @@ describe('RegisterSubmissionPage', () => {
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual({ submittedOn: '2026-12-01', channel: 'LinkedIn' });
     request.flush(null, { status: 204, statusText: 'No Content' });
-    expect(navigate).toHaveBeenCalledWith('/');
+    expect(navigate).toHaveBeenCalledWith('/postulaciones');
   });
 
   it('shows why the API rejected the submission and stays on the form', async () => {

@@ -12,7 +12,7 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 ## 1. Acceptance test en rojo
 
 - [x] 1.1 Red (pendiente): el e2e `view-submissions-calendar.spec.ts` se escribe como `fixme`: crea una postulación, registra su envío con la fecha de hoy, abre `/` y ve la empresa en el día de hoy; elige el día y el panel muestra «Envío de la postulación» con el cargo y el canal; la entrada lleva al detalle.
-- [ ] 1.2 Red: el test de flujo `ViewSubmissionsCalendarFlowIT`: una postulación enviada aparece en `GET /api/applications` con `submission` (fecha y canal), y una sin enviar, con `submission` nulo. Falla porque el listado no trae el envío.
+- [x] 1.2 Red: el test de flujo `ViewSubmissionsCalendarFlowIT`: una postulación enviada aparece en `GET /api/applications` con `submission` (fecha y canal), y una sin enviar, con `submission` nulo. Falla porque el listado no trae el envío.
 
 ## 2. Base de datos
 
@@ -26,23 +26,23 @@ Cada tarea es un ciclo de TDD: **red** (el test falla), **green** (código míni
 
 ## 4. Documentación del backend
 
-- [ ] 4.1 OpenAPI: `ApplicationsApi` documenta `submission` en el listado, con un ejemplo con envío y otro sin él; revisar en Swagger UI.
+- [x] 4.1 OpenAPI: `ApplicationsApi` documenta `submission` en el listado, con un ejemplo con envío y otro sin él; revisar en Swagger UI.
 - [x] 4.2 Postman: la petición del listado de `api/ergonautia.postman_collection.json` muestra `submission` en su ejemplo.
 - Glosario y diagramas: sin cambios.
-- [ ] ⏸ **Pausa 2 (Backend y API):** tests del backend, Swagger UI y Postman. Commit: `feat: include the submission in the applications list`.
+- [x] ⏸ **Pausa 2 (Backend y API):** tests del backend, Swagger UI y Postman. Commit: `feat: include the submission in the applications list`.
 
 ## 5. Frontend
 
-- [ ] 5.1 Red/green: `ApplicationSummary` en `applications.service.ts` suma `submission: Submission | null`; verifica `applications.service.spec.ts`.
-- [ ] 5.2 Red/green: `shared/company-color.ts` devuelve una pareja de colores de la paleta de 16 a partir del nombre; mismo nombre (sin importar mayúsculas, tildes ni espacios) da el mismo color; verifica `company-color.spec.ts`.
-- [ ] 5.3 Red/green: `calendar-month.ts` arma las semanas de un mes de lunes a domingo, con celdas vacías de relleno (diciembre de 2026 empieza en martes); verifica `calendar-month.spec.ts`.
-- [ ] 5.4 Red/green: `calendar-month.ts` reparte los envíos por día; las postulaciones sin envío y las de otro mes no aparecen; la fecha `yyyy-MM-dd` no cambia de día por el huso horario; verifica `calendar-month.spec.ts`.
-- [ ] 5.5 Red/green: `ApplicationsCalendarPage` muestra el mes de hoy con hoy destacado y seleccionado, y los chips de empresa con su color (máximo 3 y «+N»); el «hoy» se inyecta para fijarlo en el test; verifica `applications-calendar-page.spec.ts`.
-- [ ] 5.6 Red/green: «Mes anterior», «Mes siguiente» y «Hoy»; al cambiar de mes el panel dice «Elige un día del calendario»; verifica `applications-calendar-page.spec.ts`.
-- [ ] 5.7 Red/green: el panel del día agrupa por empresa, cada entrada con «Envío de la postulación», cargo y canal, y enlaza a `/postulaciones/:id`; un día vacío dice «No hay envíos este día.»; verifica `applications-calendar-page.spec.ts`.
-- [ ] 5.8 Red/green: rutas: `''` es el calendario y `postulaciones` la lista; `AppHeader` suma «Calendario» y el logo lleva a `/`; verifica `app-header.spec.ts` y `app.spec.ts`.
-- [ ] 5.9 Refactor: las páginas que volvían a `/` después de guardar (registrar aviso, expectativa de sueldo, envío y cierre) vuelven a `/postulaciones`; sus tests se ajustan y quedan en verde.
-- [ ] 5.10 Documentación: `docs/04-arquitectura/` menciona las rutas del frontend (calendario como inicio) y `shared/company-color.ts`.
+- [x] 5.1 Red/green: `ApplicationSummary` en `applications.service.ts` suma `submission: Submission | null`; verifica `applications.service.spec.ts`.
+- [x] 5.2 Red/green: `shared/company-color.ts` devuelve una pareja de colores de la paleta de 16 a partir del nombre; mismo nombre (sin importar mayúsculas, tildes ni espacios) da el mismo color; verifica `company-color.spec.ts`.
+- [x] 5.3 Red/green: `calendar-month.ts` arma las semanas de un mes de lunes a domingo, con celdas vacías de relleno (diciembre de 2026 empieza en martes); verifica `calendar-month.spec.ts`.
+- [x] 5.4 Red/green: `calendar-month.ts` reparte los envíos por día; las postulaciones sin envío y las de otro mes no aparecen; la fecha `yyyy-MM-dd` no cambia de día por el huso horario; verifica `calendar-month.spec.ts`.
+- [x] 5.5 Red/green: `ApplicationsCalendarPage` muestra el mes de hoy con hoy destacado y seleccionado, y los chips de empresa con su color (máximo 3 y «+N»); el «hoy» se inyecta para fijarlo en el test; verifica `applications-calendar-page.spec.ts`.
+- [x] 5.6 Red/green: «Mes anterior», «Mes siguiente» y «Hoy»; al cambiar de mes el panel dice «Elige un día del calendario»; verifica `applications-calendar-page.spec.ts`.
+- [x] 5.7 Red/green: el panel del día agrupa por empresa, cada entrada con «Envío de la postulación», cargo y canal, y enlaza a `/postulaciones/:id`; un día vacío dice «No hay nada para este día.»; verifica `applications-calendar-page.spec.ts`.
+- [x] 5.8 Red/green: rutas: `''` es el calendario y `postulaciones` la lista; `AppHeader` suma «Calendario» y el logo lleva a `/`; verifica `app-header.spec.ts` y `app.spec.ts`.
+- [x] 5.9 Refactor: las páginas que volvían a `/` después de guardar (registrar aviso, expectativa de sueldo, envío y cierre) vuelven a `/postulaciones`; sus tests se ajustan y quedan en verde.
+- [x] 5.10 Documentación: `docs/04-arquitectura/` menciona las rutas del frontend (calendario como inicio) y `shared/company-color.ts`.
 - [ ] ⏸ **Pausa 3 (Frontend):** tests del frontend y el calendario en el navegador. Commit: `feat: add the submissions calendar`.
 
 ## 6. e2e y verificación final

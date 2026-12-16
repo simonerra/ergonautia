@@ -1,0 +1,98 @@
+<div class="calendar-toolbar">
+  <h1 class="h2 mb-0">{{ title() }}</h1>
+  <div class="calendar-nav">
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      aria-label="Mes anterior"
+      (click)="previousMonth()"
+    >
+      ‹
+    </button>
+    <button type="button" class="btn btn-outline-secondary" (click)="goToToday()">Hoy</button>
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      aria-label="Mes siguiente"
+      (click)="nextMonth()"
+    >
+      ›
+    </button>
+  </div>
+</div>
+
+<div class="calendar-layout">
+  <div class="calendar card">
+    <div class="calendar-weekdays">
+      @for (weekday of weekdays; track weekday) {
+        <div class="calendar-weekday">{{ weekday }}</div>
+      }
+    </div>
+    @for (week of weeks(); track $index) {
+      <div class="calendar-week">
+        @for (cell of week; track $index) {
+          @if (cell; as day) {
+            <button
+              type="button"
+              class="calendar-day"
+              [class.calendar-today]="day.date === todayDate"
+              [class.calendar-selected]="day.date === selected()?.date"
+              [attr.aria-pressed]="day.date === selected()?.date"
+              (click)="select(day)"
+            >
+              <span class="calendar-day-number">{{ day.day }}</span>
+              @let submissions = submissionsOn(day.date);
+              @for (application of submissions.slice(0, visibleChips); track application.id) {
+                <span
+                  class="calendar-chip"
+                  [style.background]="color(application.company).background"
+                  [style.color]="color(application.company).text"
+                  >{{ application.company }}</span
+                >
+              }
+              @if (submissions.length > visibleChips) {
+                <span class="calendar-more">+{{ submissions.length - visibleChips }}</span>
+              }
+            </button>
+          } @else {
+            <div class="calendar-day calendar-empty"></div>
+          }
+        }
+      </div>
+    }
+  </div>
+
+  <aside class="calendar-panel card card-body" aria-label="Día seleccionado">
+    @if (selected()) {
+      <h2 class="h5">{{ selectedTitle() }}</h2>
+      @for (group of selectedGroups(); track group.company) {
+        <section
+          class="calendar-group"
+          [attr.aria-label]="group.company"
+          [style.border-left-color]="color(group.company).text"
+          [style.background]="color(group.company).background"
+        >
+          <h3 class="calendar-group-title" [style.color]="color(group.company).text">
+            {{ group.company }}
+          </h3>
+          <ul class="list-unstyled mb-0">
+            @for (application of group.applications; track application.id) {
+              <li>
+                <a [routerLink]="['/postulaciones', application.id]" class="calendar-entry">
+                  <span class="calendar-entry-title">Envío de la postulación</span>
+                  <span class="calendar-entry-detail"
+                    >{{ application.role }} · {{ application.submission?.channel }}</span
+                  >
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      } @empty {
+        <p class="text-body-secondary mb-0">No hay nada para este día.</p>
+      }
+    } @else {
+      <p class="text-body-secondary mb-0">Elige un día del calendario</p>
+    }
+  </aside>
+</div>

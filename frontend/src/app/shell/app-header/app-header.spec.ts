@@ -12,6 +12,7 @@ describe('AppHeader', () => {
       providers: [
         provideRouter([
           { path: '', component: EmptyPage },
+          { path: 'postulaciones', component: EmptyPage },
           { path: 'avisos/nuevo', component: EmptyPage },
           { path: 'postulaciones/:id', component: EmptyPage },
         ]),
@@ -36,10 +37,11 @@ describe('AppHeader', () => {
     )!;
   }
 
-  it('shows the logo, the link to Postulaciones and the «+ Nueva» button', async () => {
+  it('shows the logo, the links to Calendario and Postulaciones and the «+ Nueva» button', async () => {
     const { element } = await render();
 
     expect(link(element, 'Ergonautia')).toBeDefined();
+    expect(link(element, 'Calendario')).toBeDefined();
     expect(link(element, 'Postulaciones')).toBeDefined();
     expect(newButton(element)).toBeDefined();
   });
@@ -47,12 +49,12 @@ describe('AppHeader', () => {
   it('does not link to pages that do not exist yet', async () => {
     const { element } = await render();
 
-    for (const name of ['Calendario', 'Avisos', 'Documentos', 'Configuración']) {
+    for (const name of ['Avisos', 'Documentos', 'Configuración']) {
       expect(link(element, name)).toBeUndefined();
     }
   });
 
-  it('takes the logo and Postulaciones to the list', async () => {
+  it('takes the logo and Calendario to the calendar, the home page', async () => {
     const { fixture, element, router } = await render();
     await router.navigateByUrl('/postulaciones/42');
 
@@ -60,10 +62,20 @@ describe('AppHeader', () => {
     await fixture.whenStable();
     expect(router.url).toBe('/');
 
-    await router.navigateByUrl('/avisos/nuevo');
-    link(element, 'Postulaciones')!.click();
+    await router.navigateByUrl('/postulaciones');
+    link(element, 'Calendario')!.click();
     await fixture.whenStable();
     expect(router.url).toBe('/');
+  });
+
+  it('takes Postulaciones to the list', async () => {
+    const { fixture, element, router } = await render();
+    await router.navigateByUrl('/avisos/nuevo');
+
+    link(element, 'Postulaciones')!.click();
+    await fixture.whenStable();
+
+    expect(router.url).toBe('/postulaciones');
   });
 
   it('opens and closes the «+ Nueva» menu', async () => {
