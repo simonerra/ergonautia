@@ -12,7 +12,10 @@ describe('CloseApplicationPage', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideRouter([]),
-        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: convertToParamMap({ id: '42' }) } } },
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: convertToParamMap({ id: '42' }) } },
+        },
       ],
     });
   });
@@ -80,7 +83,9 @@ describe('CloseApplicationPage', () => {
       );
     await fixture.whenStable();
 
-    expect(page.querySelector('[role="alert"]')?.textContent).toContain('La postulación está terminada');
+    expect(page.querySelector('[role="alert"]')?.textContent).toContain(
+      'La postulación está terminada',
+    );
     expect(navigate).not.toHaveBeenCalled();
   });
 });

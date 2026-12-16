@@ -12,7 +12,10 @@ describe('RegisterSubmissionPage', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideRouter([]),
-        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: convertToParamMap({ id: '42' }) } } },
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: convertToParamMap({ id: '42' }) } },
+        },
       ],
     });
   });
@@ -21,7 +24,8 @@ describe('RegisterSubmissionPage', () => {
     const fixture = TestBed.createComponent(RegisterSubmissionPage);
     await fixture.whenStable();
     const page = fixture.nativeElement as HTMLElement;
-    const field = (label: string) => page.querySelector<HTMLInputElement>(`[aria-label="${label}"]`)!;
+    const field = (label: string) =>
+      page.querySelector<HTMLInputElement>(`[aria-label="${label}"]`)!;
     const type = async (label: string, value: string) => {
       field(label).value = value;
       field(label).dispatchEvent(new Event('input'));
@@ -64,7 +68,9 @@ describe('RegisterSubmissionPage', () => {
     await type('Canal', 'LinkedIn');
     await submit();
 
-    const request = TestBed.inject(HttpTestingController).expectOne('/api/applications/42/submission');
+    const request = TestBed.inject(HttpTestingController).expectOne(
+      '/api/applications/42/submission',
+    );
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual({ submittedOn: '2026-12-01', channel: 'LinkedIn' });
     request.flush(null, { status: 204, statusText: 'No Content' });
@@ -85,7 +91,9 @@ describe('RegisterSubmissionPage', () => {
       );
     await fixture.whenStable();
 
-    expect(page.querySelector('[role="alert"]')?.textContent).toContain('La postulación ya fue enviada');
+    expect(page.querySelector('[role="alert"]')?.textContent).toContain(
+      'La postulación ya fue enviada',
+    );
     expect(navigate).not.toHaveBeenCalled();
   });
 });

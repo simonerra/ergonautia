@@ -35,7 +35,9 @@ describe('groupByStatus', () => {
   });
 
   it('only has groups for the statuses with applications', () => {
-    expect(groupByStatus([application('1', 'INTERESTED')]).map((group) => group.status)).toEqual(['INTERESTED']);
+    expect(groupByStatus([application('1', 'INTERESTED')]).map((group) => group.status)).toEqual([
+      'INTERESTED',
+    ]);
     expect(groupByStatus([])).toEqual([]);
   });
 

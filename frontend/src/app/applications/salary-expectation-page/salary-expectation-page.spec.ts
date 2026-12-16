@@ -12,7 +12,10 @@ describe('SalaryExpectationPage', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideRouter([]),
-        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: convertToParamMap({ id: '42' }) } } },
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: convertToParamMap({ id: '42' }) } },
+        },
       ],
     });
   });
@@ -22,7 +25,9 @@ describe('SalaryExpectationPage', () => {
     await fixture.whenStable();
     const page = fixture.nativeElement as HTMLElement;
     const fill = async (label: string, value: string, event: 'input' | 'change') => {
-      const field = page.querySelector<HTMLInputElement | HTMLSelectElement>(`[aria-label="${label}"]`)!;
+      const field = page.querySelector<HTMLInputElement | HTMLSelectElement>(
+        `[aria-label="${label}"]`,
+      )!;
       field.value = value;
       field.dispatchEvent(new Event(event));
       await fixture.whenStable();
@@ -68,7 +73,9 @@ describe('SalaryExpectationPage', () => {
     await choose('Bruto o líquido', 'NET');
     await submit();
 
-    const request = TestBed.inject(HttpTestingController).expectOne('/api/applications/42/salary-expectation');
+    const request = TestBed.inject(HttpTestingController).expectOne(
+      '/api/applications/42/salary-expectation',
+    );
     expect(request.request.method).toBe('PUT');
     expect(request.request.body).toEqual({ amount: 2500000, currency: 'CLP', basis: 'NET' });
     request.flush(null, { status: 204, statusText: 'No Content' });
@@ -91,7 +98,9 @@ describe('SalaryExpectationPage', () => {
       );
     await fixture.whenStable();
 
-    expect(page.querySelector('[role="alert"]')?.textContent).toContain('La postulación está terminada');
+    expect(page.querySelector('[role="alert"]')?.textContent).toContain(
+      'La postulación está terminada',
+    );
     expect(navigate).not.toHaveBeenCalled();
   });
 });

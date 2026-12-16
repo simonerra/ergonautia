@@ -1,0 +1,33 @@
+<header class="app-header">
+  <div class="app-header-content container-xl">
+    <a routerLink="/" class="app-header-brand" (click)="closeMenu()">Ergonautia</a>
+    <nav class="app-header-nav" aria-label="Principal">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="app-header-link"
+        (click)="closeMenu()"
+        >Postulaciones</a
+      >
+    </nav>
+    <div class="app-header-new">
+      <button
+        type="button"
+        class="btn btn-primary"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="new-menu"
+        (click)="toggleMenu()"
+      >
+        + Nueva
+      </button>
+      @if (menuOpen()) {
+        <div id="new-menu" class="app-header-menu">
+          <a routerLink="/avisos/nuevo" class="app-header-menu-item" (click)="closeMenu()"
+            >Registrar aviso</a
+          >
+        </div>
+      }
+    </div>
+  </div>
+</header>

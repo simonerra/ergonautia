@@ -1,17 +1,27 @@
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 
+@Component({ template: '<h2>Página de prueba</h2>' })
+class TestPage {}
+
 describe('App', () => {
-  it('renders the product name', async () => {
+  it('shows the header above the page of the route', async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([])],
+      providers: [provideRouter([{ path: '', component: TestPage }])],
     }).compileComponents();
 
     const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
     await fixture.whenStable();
 
-    expect((fixture.nativeElement as HTMLElement).querySelector('h1')?.textContent).toContain('Ergonautia');
+    const element = fixture.nativeElement as HTMLElement;
+    const header = element.querySelector('header');
+    const main = element.querySelector('main');
+    expect(header?.textContent).toContain('Ergonautia');
+    expect(main?.textContent).toContain('Página de prueba');
+    expect(header!.compareDocumentPosition(main!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
